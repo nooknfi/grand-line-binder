@@ -1,0 +1,18 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.grandline.binder'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.grandline.binder'
+        minSdk 26
+        targetSdk 34
+        // Version comes from APP_VERSION in index.html, so the page and the app always match
+        def html = file('src/main/assets/index.html')
+        def m = html.exists() ? (html.text =~ /APP_VERSION='(\d+)\.(\d+)\.(\d+)'/) : null
+        def ver = (m != null && m.find()) ? [m.group(1) as int, m.group(2) as int, m.group(3) as int] : [1, 0, 0]
+        versionCode ver[0] * 10000 + ver[1] * 100 + ver[2]
+        versionName ver.join('.')
+    }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.debug } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
