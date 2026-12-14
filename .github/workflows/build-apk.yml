@@ -1,0 +1,28 @@
+name: Build Android app
+on:
+  push:
+    paths: ['index.html', 'android/**', '.github/workflows/build-apk.yml']
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use the latest page in the app
+        run: |
+          cp index.html android/app/src/main/assets/index.html
+          echo "APP_VERSION=$(grep -oP "APP_VERSION='\K[0-9.]+" index.html)" >> $GITHUB_ENV
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.7' }
+      - name: Build APK
+        working-directory: android
+        run: gradle :app:assembleRelease --no-daemon
+      - name: Name the APK with its version
+        run: cp android/app/build/outputs/apk/release/*.apk "GrandLineBinder-v${APP_VERSION}.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GrandLineBinder-v${{ env.APP_VERSION }}
+          path: GrandLineBinder-v*.apk
