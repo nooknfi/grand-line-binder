@@ -297,13 +297,14 @@ dialog::backdrop{background:rgba(3,8,20,.75)}
 {
 /* App owner: paste your free Firebase project's Web API key and project ID here (see SETUP-ACCOUNTS.md). Leave blank for offline-only. */
 /* App version: bump this for every release (major.minor.patch). The Android build reads it from here. */
-const APP_VERSION='1.2.0';
+const APP_VERSION='1.2.1';
 const CHANGELOG=[
+ ['1.2.1','2026-12-14',['Accounts are on: create a free account to back up your binder and sync it between the web page and the app']],
  ['1.2.0','2026-12-14',['Starter decks section: box art, mark the decks you own, and every card inside each deck with its special versions (parallels, full arts) shown first']],
  ['1.1.0','2026-12-14',['Deck tools: test hand, buy missing cards on TCGplayer, share a deck as a picture or link, colored cost curve','Wishlist, plus “Missing” lists for sets and decks with what they cost','Tournament decks: top lists from Limitless TCG, copy one into your decks with one tap','Card scanner: point the camera at a card to add it','Import your collection from Collectr, the TCGplayer app or any CSV','Banned list now updates itself from the official site']],
  ['1.0.0','2026-12-14',['First numbered release','Every set, promo, shop/limited and DON!! card with pictures, in English and 6 other languages (all shown in English)','Owned / copies tracking, light and dark mode, offline mode that catches up when you reconnect','Live updates when new sets and cards come out','Market prices and collection value','Fast search across all sets or one set','Accounts and sync between the page and the app (ready to switch on)','Deck builder: Leader colors, 50-card count, 4-copy limit, banned cards and banned pairs blocked']]
 ];
-const FIREBASE={apiKey:'',projectId:''};
+const FIREBASE={apiKey:'AIzaSyB01DeQeHWMkH056Uqbe-VBrEIfHW3lYs0',projectId:'grand-line-binder-bff3c'};
 /* Prices, DON!! cards and newly listed sets come from TCGplayer through TCGCSV. The daily bot saves them to market/market.json next to this page.
    If the page is hosted somewhere else, put the bot's file address here, e.g. https://raw.githubusercontent.com/YOU/grand-line-binder/main/market/market.json */
 const MARKET_URL='';
