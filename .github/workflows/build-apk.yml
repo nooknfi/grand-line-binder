@@ -1,7 +1,7 @@
 name: Build Android app
 on:
   push:
-    paths: ['index.html', 'android/**', '.github/workflows/build-apk.yml']
+    paths: ['index.html', 'music/**', 'android/**', '.github/workflows/build-apk.yml']
   workflow_dispatch:
 jobs:
   build:
@@ -11,6 +11,7 @@ jobs:
       - name: Use the latest page in the app
         run: |
           cp index.html android/app/src/main/assets/index.html
+          if [ -d music ]; then mkdir -p android/app/src/main/assets/music && cp music/*.mp3 android/app/src/main/assets/music/; fi
           echo "APP_VERSION=$(grep -oP "APP_VERSION='\K[0-9.]+" index.html)" >> $GITHUB_ENV
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: '17' }
