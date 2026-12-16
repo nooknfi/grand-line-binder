@@ -126,10 +126,12 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        // close an open card / sidebar first, otherwise leave the app
+        // Back steps through the app: closes a window or the side menu, then goes to the previous page.
+        // Only when there is nothing left to go back to does it leave the app.
         web.evaluateJavascript(
-            "(function(){var d=document.getElementById('dlg');if(d&&d.open){d.close();return 1}" +
-            "var a=document.getElementById('side');if(a&&a.classList.contains('open')){a.classList.remove('open');return 1}return 0})()",
+            "(function(){try{if(window.glbBack)return window.glbBack()?1:0;" +
+            "var d=document.getElementById('dlg');if(d&&d.open){d.close();return 1}" +
+            "var a=document.getElementById('side');if(a&&a.classList.contains('open')){a.classList.remove('open');return 1}}catch(e){}return 0})()",
             v -> { if (!"1".equals(v)) MainActivity.super.onBackPressed(); });
     }
 
