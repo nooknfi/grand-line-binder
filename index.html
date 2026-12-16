@@ -53,6 +53,10 @@ select.hbtn{appearance:none;padding-right:14px}
 .wbox .link{color:#f6c343}
 @media(max-width:600px){.wall{--cw:92px;gap:12px}.wrow{gap:12px}.wbox{padding:22px 16px}}
 #welcome[hidden]{display:none}
+#musBtn{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:2;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);padding:8px 14px 8px 10px;border-radius:999px;background:rgba(7,14,34,.72);border:1px solid rgba(246,195,67,.45);color:#f6c343;font:600 13px/1.2 inherit;backdrop-filter:blur(6px);cursor:pointer}
+#musBtn .mi{font-size:17px;width:20px;text-align:center}
+#musBtn .mt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#musBtn.off{color:#c9d1e3;border-color:rgba(255,255,255,.25)}
 .wbox{width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px}
 .wbox h1{font-family:Bangers,Impact,sans-serif;font-weight:400;font-size:46px;line-height:1;margin:0;text-align:center;color:var(--goldink);letter-spacing:1px}
 .wbox h2{margin:6px 0 4px;font-size:26px}
@@ -77,6 +81,19 @@ aside,main{grid-row:3}
 aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:12px 10px 40px}
 .totals{background:var(--panel2);border-radius:var(--r);padding:12px;margin-bottom:12px}
 .totals b{font-size:22px}
+.sgrp{border-radius:12px;margin:6px 0}
+.sgrp>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:10px 10px;border-radius:10px;cursor:pointer;font-weight:700;font-size:13.5px;user-select:none}
+.sgrp>summary::-webkit-details-marker{display:none}
+.sgrp>summary::before{content:'';width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .15s;margin:0 4px 0 2px;flex:none}
+.sgrp[open]>summary::before{transform:rotate(45deg)}
+.sgrp>summary:hover{background:var(--panel2)}
+.sgrp .gname{flex:1;min-width:0}
+.sgrp .gcur{display:block;font-size:11.5px;font-weight:600;color:var(--goldink);margin-top:1px}
+.sgrp[open] .gcur{display:none}
+.sgrp.cur:not([open])>summary{box-shadow:inset 3px 0 0 var(--gold);background:var(--panel2)}
+.sgrp .gmeta{font-size:11.5px;font-weight:600;color:var(--mute);white-space:nowrap}
+.sgrp[open]{background:color-mix(in srgb,var(--panel2) 45%,transparent);padding-bottom:4px}
+.sgrp>.set{width:calc(100% - 8px);margin-left:4px}
 .grp{font-size:12px;font-weight:700;color:var(--mute);margin:16px 8px 6px;text-transform:none}
 .set{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:10px;margin-bottom:2px}
 .set:hover{background:var(--panel2)}
@@ -113,6 +130,7 @@ select.chip{appearance:none;padding-right:13px}
 .qty{display:flex;align-items:center;justify-content:space-between;margin-top:7px;background:var(--well);border-radius:8px}
 .qty button{width:40px;height:34px;font-size:20px;font-weight:700;color:var(--goldink)}
 .qty b{font-size:15px}
+.qty button:disabled{opacity:.3;cursor:default}
 .own{position:absolute;top:7px;right:7px;width:32px;height:32px;border-radius:50%;background:var(--ov);border:2px solid var(--mute);display:grid;place-items:center}
 .card:not(.miss) .own{background:var(--green);border-color:#fff}
 .tag{position:absolute;top:7px;left:7px;font-size:10.5px;font-weight:700;background:var(--red);color:#fff;border-radius:6px;padding:1px 6px}
@@ -120,6 +138,19 @@ select.chip{appearance:none;padding-right:13px}
 .more{display:flex;justify-content:center;margin:22px 0}
 .scope{position:static;padding:0;margin-bottom:8px}.scope .note{flex:none}
 .ver{opacity:.7;font-size:12px}
+#scanOv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scanbar{position:absolute;left:0;right:0;bottom:44px;display:flex;justify-content:center;align-items:center;gap:14px}
+.shut{width:66px;height:66px;border-radius:50%;background:#fff;border:5px solid rgba(255,255,255,.45);background-clip:padding-box;box-shadow:0 2px 10px rgba(0,0,0,.5)}.shut:disabled{opacity:.35}
+#scanTorch{position:absolute;right:12px;bottom:0}#scanTorch.on{background:var(--gold);color:#1a1300}
+.scanv .guide{display:none}
+.scanres{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;margin:12px 0}.scanres .shot{width:120px;border-radius:8px;display:block;box-shadow:0 4px 14px rgba(0,0,0,.4)}.scanres h3{margin:2px 0 6px}
+.usepic{display:block;width:100%;margin-top:6px;height:34px;border-radius:8px;background:var(--panel2);color:var(--ink);font-weight:700;font-size:13px}
+.mytag{position:absolute;left:8px;bottom:118px;z-index:2;background:#2f7fe0;color:#fff;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:8px}
+.fix{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.fix summary{cursor:pointer;color:var(--mute);font-weight:700;font-size:14px}
+.nopic{aspect-ratio:600/838;display:grid;place-items:center;background:var(--well);border-radius:12px;color:var(--mute)}
+.addc{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:start}.addpic{display:flex;flex-direction:column;gap:8px}.addpic img,.addpic span{width:100%;aspect-ratio:600/838;object-fit:cover;border-radius:10px;background:var(--well);display:grid;place-items:center;color:var(--mute);font-size:13px}
+.addf{display:flex;flex-direction:column;gap:4px}.addf input,.addf select{height:42px;border-radius:9px;border:1px solid var(--line);background:var(--well);color:var(--ink);padding:0 10px;font:inherit;font-size:16px}.addf label{font-size:13px;color:var(--mute);margin-top:6px}.addf .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:600px){.addc{grid-template-columns:minmax(0,1fr)}.addpic{max-width:180px}.scanres{grid-template-columns:90px minmax(0,1fr)}.scanres .shot{width:90px}}
 .boxgrid .bimg{display:block;background:#fff;border-radius:10px 10px 0 0;overflow:hidden}.boxgrid .bimg img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
 .card.boxt.miss .bimg img{filter:grayscale(.6) opacity(.75)}
 .sthead{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:start;margin:10px 0 18px}.stbox{background:#fff;border-radius:14px;overflow:hidden}.stbox img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
@@ -130,7 +161,7 @@ select.chip{appearance:none;padding-right:13px}
 .dsum{font-size:12px;line-height:1.5}
 a.btn{text-decoration:none;display:inline-grid;place-items:center}
 @media(max-width:600px){.drow{gap:6px}.drow .btn{height:36px;font-size:13px;padding:0 11px}}
-.wrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px;align-items:center}.wrow .btn{height:40px;font-size:14px;display:inline-grid;place-items:center;text-decoration:none}
+.brow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px;align-items:center}.brow .btn{height:40px;font-size:14px;display:inline-grid;place-items:center;text-decoration:none}
 .wtag{position:absolute;left:8px;top:8px;background:#e5403a;color:#fff;font-size:12px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .wdeck{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:14px}.wdh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.wdh b{font-size:17px;margin-right:auto}.wdh .btn{height:36px;font-size:13.5px;display:inline-grid;place-items:center;text-decoration:none}
 .hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:10px 0}.hand img{width:100%;aspect-ratio:600/838;object-fit:cover;border-radius:7px;display:block}.hand .img{padding:0}.hand.life img{filter:brightness(.85)}
@@ -141,12 +172,16 @@ a.btn{text-decoration:none;display:inline-grid;place-items:center}
 .scan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
 .scanv{position:relative;background:#000;border-radius:14px;overflow:hidden;aspect-ratio:3/4;max-height:72vh}.scanv video{width:100%;height:100%;object-fit:cover;display:block}
 .guide{position:absolute;left:50%;top:50%;height:82%;aspect-ratio:600/838;transform:translate(-50%,-50%);border:3px solid var(--gold);border-radius:12px;box-shadow:0 0 0 2000px rgba(0,0,0,.35)}
-.scanmsg{position:absolute;left:0;right:0;bottom:10px;text-align:center;color:#fff;font-weight:700;text-shadow:0 1px 4px #000;padding:0 10px}
+.scanmsg{position:absolute;left:0;right:0;top:10px;text-align:center;color:#fff;font-weight:700;text-shadow:0 1px 4px #000;padding:0 10px}
 .chk{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:14.5px}.chk input{width:18px;height:18px}
 .badrows{max-height:160px;overflow:auto;font-size:12.5px}
 #impTxt{width:100%;min-height:110px;margin:8px 0}
 @media(max-width:800px){.scan{grid-template-columns:minmax(0,1fr)}.scanv{max-height:60vh;margin:0 auto;width:100%}}
 @media(max-width:600px){.march{grid-template-columns:64px minmax(0,1fr)}.march img{width:64px}.mlist{font-size:13px}}.whatsnew{margin:4px 0 8px}.whatsnew summary{cursor:pointer}.whatsnew ul{margin:4px 0 10px;padding-left:18px}
+.sideacct{margin:18px 4px 0;padding:12px;border-radius:12px;background:var(--panel2);display:flex;flex-direction:column;gap:2px}
+.sideacct b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sideacct .em{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sideacct .btn{margin-top:8px;width:100%}
 .sidever{display:block;text-align:center;font-size:11.5px;color:var(--mute);padding:14px 0 4px}
 .decklink{margin-bottom:8px;background:var(--panel2)}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
@@ -297,8 +332,15 @@ dialog::backdrop{background:rgba(3,8,20,.75)}
 {
 /* App owner: paste your free Firebase project's Web API key and project ID here (see SETUP-ACCOUNTS.md). Leave blank for offline-only. */
 /* App version: bump this for every release (major.minor.patch). The Android build reads it from here. */
-const APP_VERSION='1.2.1';
+const APP_VERSION='1.6.2';
 const CHANGELOG=[
+ ['1.6.2','2026-12-15',['Fixed: the scanner said it added a copy when you already had 4','Fixed: sign-in music kept playing after switching to another app; it now pauses and picks up again when you come back','Fixed: signing out now turns the camera off and doesn\'t leave the last person\'s decks or wishlist on screen','The camera also turns off when you leave the app']],
+ ['1.6.1','2026-12-15',['New "Sign out / switch account" button at the bottom of the side menu, showing who is signed in','Signing out takes you back to the sign-in screen so someone else can sign in','Warns you before signing out if your latest changes haven\'t reached your account yet']],
+ ['1.6.0','2026-12-15',['Music on the sign-in screen: We Are!, Pirate Rap and Binks\' Brew play in a random order and keep looping','Tap the ♪ button in the corner to turn the music off or on (the app remembers); it fades out when you go into your binder']],
+ ['1.5.0','2026-12-15',['Cleaner sidebar: each kind of set (booster packs, extra boosters, starter decks…) is now a drop-down that shows how many sets it holds and how much you own','Drop-downs start closed; a closed one shows which of its sets you are viewing, and the app remembers the ones you open']],
+ ['1.4.0','2026-12-15',['Copies now top out at 4 per card (a full playset) and 10 per DON!! card','The + button greys out once you reach the limit; imports and older saved counts are trimmed to fit']],
+ ['1.3.1','2026-12-15',['Fixed: rows of buttons (scanner, wishlist, share, import) slowly sliding to the left','Scanner no longer shows a play-button picture before the camera starts']],
+ ['1.3.0','2026-12-15',['New card scanner: finds the card in the camera or photo, straightens it, reads the number and checks the picture. Live green outline, shutter button and light','Type a number any way (OP01-016, op1-16, OP01016) or a name to find a card','Fix sets yourself: remove wrong cards (with an undo), add missing cards, and use your own photo for any card. Your fixes sync with your account']],
  ['1.2.1','2026-12-14',['Accounts are on: create a free account to back up your binder and sync it between the web page and the app']],
  ['1.2.0','2026-12-14',['Starter decks section: box art, mark the decks you own, and every card inside each deck with its special versions (parallels, full arts) shown first']],
  ['1.1.0','2026-12-14',['Deck tools: test hand, buy missing cards on TCGplayer, share a deck as a picture or link, colored cost curve','Wishlist, plus “Missing” lists for sets and decks with what they cost','Tournament decks: top lists from Limitless TCG, copy one into your decks with one tap','Card scanner: point the camera at a card to add it','Import your collection from Collectr, the TCGplayer app or any CSV','Banned list now updates itself from the official site']],
@@ -371,16 +413,22 @@ async function data(path,force){
 /* ---------- state ---------- */
 const S={allLoaded:Promise.resolve(),raw:{},enDone:{},enPacks:{},en:null,mode:ls.get('glb.mode','auto'),lang:ls.get('glb.lang','english'),packs:[],cur:ls.get('glb.cur',null),cards:{},filter:ls.get('glb.filter',{own:'all',color:'',rarity:'',cat:'',sort:'id'}),col:ls.get('glb.col',{}),gen:ls.get('glb.gen',{}),acct:ls.get('glb.acct',null),last:ls.get('glb.last',0),index:{},q:''};
 const key=id=>String(id).startsWith('DON-')?'don:'+id:S.lang+':'+id;
-const qty=id=>(S.col[key(id)]||{}).q||0;
+const maxQ=id=>String(id).startsWith('DON-')?10:4; // 4 = a full playset; DON!! cards go to 10
+const qty=id=>Math.min(maxQ(id),(S.col[key(id)]||{}).q||0);
+function capCol(){let ch=0;const now=Date.now();for(const k in S.col){if(k.startsWith('box:'))continue;const m=k.startsWith('don:')?10:4,o=S.col[k];if((o.q||0)>m){S.col[k]={...o,q:m,t:now};ch++}}if(ch)ls.set('glb.col',S.col);return ch}
 let saveT=null;
 function setQty(id,n){
- n=Math.max(0,Math.min(999,n|0));
+ const mx=maxQ(id);if((n|0)>mx){toast(mx==4?'4 copies is a full playset — that\'s the most you can track':'10 is the most DON!! cards you can track');if(qty(id)>=mx)return}
+ n=Math.max(0,Math.min(mx,n|0));
  S.col[key(id)]={...(S.col[key(id)]||{}),q:n,t:Date.now()};
  clearTimeout(saveT);saveT=setTimeout(()=>ls.set('glb.col',S.col),150);
  refreshCard(id);updateRows(id);renderHeroCounts();queueSync();
 }
 window.addEventListener('pagehide',()=>ls.set('glb.col',S.col));
+document.addEventListener('click',e=>{const sm=e.target.closest&&e.target.closest('.sgrp>summary');if(!sm)return;const d=sm.parentNode;S.gopen=S.gopen||ls.get('glb.gopen',{});S.gopen[d.dataset.g]=d.open?0:1;ls.set('glb.gopen',S.gopen)},true); // remember the drop-downs you open
+capCol(); // trims any card saved above the limit by an older version
 function updateRows(id){
+ clearTimeout(S.grT);S.grT=setTimeout(()=>{for(const d of document.querySelectorAll('.sgrp')){let o=0,t=0;for(const p of S.packs)if(p.g==d.dataset.g){const c=countSet(p.id);if(c){o+=c[0];t+=c[1]}}const m=d.querySelector('.gmeta');if(m&&t)m.textContent=m.textContent.replace(/ · <?\d+%$/,'')+' · '+(o&&o/t<.01?'<1':Math.round(o/t*100))+'%'}},200);
  for(const pid in S.cards){if(!S.cards[pid].some(c=>c.id==id))continue;const b=document.querySelector('.set[data-set="'+CSS.escape(pid)+'"]');if(!b)continue;const c=countSet(pid);b.querySelector('.note').textContent=c[0]+' / '+c[1];const i=b.querySelector('.bar i');if(i)i.style.width=Math.round(c[0]/c[1]*100)+'%'}
  let u=0,t=0;for(const k in S.col)if(k.startsWith(S.lang+':')&&S.col[k].q>0){u++;t+=S.col[k].q}
  $('#totOwned').textContent=u;$('#totCopies').textContent=t;
@@ -542,7 +590,13 @@ async function loadPacks(force){
  S.packs=Object.values(p).map(packInfo).sort((a,b)=>GROUPS.findIndex(x=>x[0]==a.g)-GROUPS.findIndex(x=>x[0]==b.g)||b.n-a.n||String(b.id).localeCompare(a.id));
  return S.packs;
 }
+/* each set shown = the official list minus cards you removed, plus cards you added */
 async function loadCards(pid,force){
+ const r=await loadCardsRaw(pid,force),bk=S.lang+':'+pid;
+ if(!S.base[bk]||r!==S.vw[bk])S.base[bk]=r;
+ const v=viewOf(pid);S.vw[bk]=v;S.cards[pid]=v;return v;
+}
+async function loadCardsRaw(pid,force){
  if(S.extra&&S.extra[pid])return S.cards[pid]=S.extra[pid];
  if(S.cards[pid]&&!force)return S.cards[pid];
  const native=NATIVE_EN.includes(S.lang),mk='m:'+S.lang+':'+pid;
@@ -590,13 +644,19 @@ function renderSets(){
  let h='';
  for(const[g,name]of GROUPS){
   const ps=S.packs.filter(p=>p.g==g);if(!ps.length)continue;
-  h+=`<div class="grp">${esc(name)}</div>`;
+  // each group is a drop-down; the one holding the open set always starts open
+  const gs=S.gopen||(S.gopen=ls.get('glb.gopen',{})),hasCur=ps.some(p=>p.id==S.cur);
+  let go=0,gt=0;for(const p of ps){const c=countSet(p.id);if(c){go+=c[0];gt+=c[1]}}
+  const curP=hasCur?ps.find(p=>p.id==S.cur):null;
+  h+=`<details class="sgrp${hasCur?' cur':''}" data-g="${esc(g)}"${gs[g]?' open':''}><summary><span class="gname">${esc(name)}${curP?`<small class="gcur">Viewing ${esc(curP.label||curP.title)}</small>`:''}</span><span class="gmeta">${ps.length} set${ps.length==1?'':'s'}${gt?' · '+(go&&go/gt<.01?'<1':Math.round(go/gt*100))+'%':''}</span></summary>`;
   for(const p of ps){
    const c=countSet(p.id),pct=c?Math.round(c[0]/c[1]*100):0;
    h+=`<button class="set${S.cur==p.id?' on':''}" data-set="${esc(p.id)}"><div class="row"><span class="lbl">${esc(p.label||'—')}</span><span class="note">${c?c[0]+' / '+c[1]:''}</span></div><div class="nm">${esc(p.title)}</div>${c?`<div class="bar"><i style="width:${pct}%"></i></div>`:''}</button>`;
   }
+  h+='</details>';
  }
- $('#sets').innerHTML=(h||'<p class="note">No sets found.</p>')+`<span class="sidever">Grand Line Binder v${APP_VERSION}</span>`;
+
+ $('#sets').innerHTML=(h||'<p class="note">No sets found.</p>')+sideAcct()+`<span class="sidever">Grand Line Binder v${APP_VERSION}</span>`;
  let u=0,t=0;for(const k in S.col)if(k.startsWith(S.lang+':')&&S.col[k].q>0){u++;t+=S.col[k].q}
  $('#totOwned').textContent=u;$('#totCopies').textContent=t;
  $('#langName').textContent=(LANGS.find(l=>l[0]==S.lang)||[,''])[1];
@@ -607,13 +667,13 @@ function renderSets(){
 /* ---------- card tiles ---------- */
 function rarityShort(r){return{Common:'C',Uncommon:'UC',Rare:'R',SuperRare:'SR',SecretRare:'SEC',Leader:'L',Special:'SP',TreasureRare:'TR',Promo:'P'}[r]||r||''}
 function tile(c){
- const n=qty(c.id),alt=/_[pt]\d+/.test(c.id)||/Gold|Alternate/.test(c.id.startsWith('DON-')?c.name:''),img=c.img_full_url||c.img_url||'',pt=priceTag(c);
+ const n=qty(c.id),alt=/_[pt]\d+/.test(c.id)||/Gold|Alternate/.test(c.id.startsWith('DON-')?c.name:''),img=c.img_full_url||c.img_url||'',pt=priceTag(c),up=S.upic&&S.upic[key(c.id)];
  return `<div class="card${n?'':' miss'}" data-id="${esc(c.id)}">
- <button class="img" data-open="${esc(c.id)}" aria-label="${esc(unent(c.name))}"><span class="ph">${esc(c.id)}<br>${esc(unent(c.name))}</span><img data-src="${esc(im(img,330))}" data-o="${esc(img)}" alt="" onload="this.previousElementSibling.style.visibility='hidden'" onerror="imgFail(this)"></button>
+ <button class="img" data-open="${esc(c.id)}" aria-label="${esc(unent(c.name))}"><span class="ph">${esc(c.id.replace(/_u\w+/,''))}<br>${esc(unent(c.name))}</span>${up?`<img src="${up}" alt="" onload="this.previousElementSibling.style.visibility='hidden'">`:img?`<img data-src="${esc(im(img,330))}" data-o="${esc(img)}" alt="" onload="this.previousElementSibling.style.visibility='hidden'" onerror="imgFail(this)">`:''}</button>${up?'<span class="mytag">MY PHOTO</span>':''}
  ${alt?`<span class="tag">${c.id.startsWith('DON-')&&/Gold/.test(c.name)?'GOLD':'ALT ART'}</span>`:''}${(S.col[key(c.id)]||{}).w?'<span class="wtag" title="On your wishlist">♥</span>':''}
  <button class="own" data-tog="${esc(c.id)}" aria-label="Toggle owned">${n?'<svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" stroke="#fff" stroke-width="2.4" fill="none"/></svg>':''}</button>
- <div class="meta"><div class="id"><span>${esc(c.id.startsWith('DON-')?c.from:c.id.replace(/_p(\d+)/,' ★$1').replace(/_t\d+/,' ★'))}</span><span>${esc(rarityShort(c.rarity))}</span></div><div class="n">${esc(unent(c.name))}</div>${pt?`<div class="pr">${esc(pt)}</div>`:''}
- <div class="qty"><button data-d="-1" data-q="${esc(c.id)}" aria-label="Remove one">−</button><b>${n}</b><button data-d="1" data-q="${esc(c.id)}" aria-label="Add one">+</button></div></div></div>`;
+ <div class="meta"><div class="id"><span>${esc(c.id.startsWith('DON-')?c.from:c.id.replace(/_p(\d+)/,' ★$1').replace(/_t\d+/,' ★').replace(/_u\w+/,' ✎'))}</span><span>${esc(rarityShort(c.rarity))}</span></div><div class="n">${esc(unent(c.name))}</div>${pt?`<div class="pr">${esc(pt)}</div>`:''}
+ <div class="qty"><button data-d="-1" data-q="${esc(c.id)}" aria-label="Remove one">−</button><b>${n}</b><button data-d="1" data-q="${esc(c.id)}" aria-label="Add one"${n>=maxQ(c.id)?' disabled title="Full playset"':''}>+</button></div></div></div>`;
 }
 function refreshCard(id){
  document.querySelectorAll('.card[data-id="'+CSS.escape(id)+'"]').forEach(el=>{
@@ -621,7 +681,7 @@ function refreshCard(id){
  });
  if($('#dlg').open&&$('#dlg').dataset.id==id)openCard(id);
 }
-function findCard(id){for(const p in S.cards){const c=S.cards[p].find(x=>x.id==id);if(c)return c}const i=S.index[S.lang];if(i&&i[id])return eng({...i[id],id,img_full_url:i[id].img_url});return null}
+function findCard(id){for(const p in S.cards){const c=S.cards[p].find(x=>x.id==id);if(c)return c}for(const b in S.base){if(!b.startsWith(S.lang+':'))continue;const c=S.base[b].find(x=>x.id==id);if(c)return c}const i=S.index[S.lang];if(i&&i[id])return eng({...i[id],id,img_full_url:i[id].img_url});return null}
 
 /* ---------- set view ---------- */
 function applyFilters(list){
@@ -647,11 +707,11 @@ function applyFilters(list){
  else if(f.sort=='price')l.sort((a,b)=>((priceOf(b)||{}).v||0)-((priceOf(a)||{}).v||0));
  return l;
 }
-function filterBar(list){
+function filterBar(list,nHid){
  const f=S.filter,rar=[...new Set(list.map(c=>c.rarity).filter(Boolean))],cats=[...new Set(list.map(c=>c.category).filter(Boolean))];
  const ch=(k,v,t)=>`<button class="chip${f[k]==v?' on':''}" data-f="${k}" data-v="${v}">${t}</button>`;
  const sel=(k,opts,t)=>`<select class="chip" data-fs="${k}" aria-label="${t}"><option value="">${t}</option>${opts.map(o=>`<option${f[k]==o?' selected':''} value="${esc(o)}">${esc(o)}</option>`).join('')}</select>`;
- return `<div class="filters">${ch('own','all','All')}${ch('own','own','Owned')}${ch('own','miss','Missing')}${ch('own','dupe','Duplicates')}
+ return `<div class="filters">${ch('own','all','All')}${ch('own','own','Owned')}${ch('own','miss','Missing')}${ch('own','dupe','Duplicates')}${nHid?ch('own','hid','Hidden ('+nHid+')'):''}
  ${list.some(c=>c.from)?sel('from',[...new Set(list.map(c=>c.from))],'From any set'):sel('color',COLORS,'Any color')}${sel('rarity',rar,'Any rarity')}${sel('cat',cats,'Any type')}
  <select class="chip" data-fs="art" aria-label="Art"><option value="">All arts</option><option value="base"${f.art=='base'?' selected':''}>Base only</option><option value="alt"${f.art=='alt'?' selected':''}>Alt arts only</option>${list.some(c=>/^P-/.test(c.id))?`<option value="pnum"${f.art=='pnum'?' selected':''}>P- numbered promos</option><option value="reprint"${f.art=='reprint'?' selected':''}>Promo versions of set cards</option>`:''}</select>
  <select class="chip" data-fs="sort" aria-label="Sort"><option value="id">Sort: number</option><option value="name"${f.sort=='name'?' selected':''}>Sort: name</option><option value="cost"${f.sort=='cost'?' selected':''}>Sort: cost</option><option value="qty"${f.sort=='qty'?' selected':''}>Sort: quantity</option><option value="price"${f.sort=='price'?' selected':''}>Sort: price</option></select></div>`;
@@ -672,12 +732,13 @@ async function openSet(pid,quiet){
  drawSet();renderSets();
 }
 function drawSet(){
- const pid=S.cur,p=S.packs.find(x=>x.id==pid),all=S.cards[pid]||[],l=applyFilters(all);
+ const pid=S.cur,p=S.packs.find(x=>x.id==pid),hid=hiddenOf(pid);if(S.filter.own=='hid'&&!hid.length)S.filter.own='all';
+ const all=S.filter.own=='hid'?hid:S.cards[pid]||[],l=applyFilters(all);
  if(p.g=='PROMO'&&(S.filter.sort||'id')=='id')l.sort((a,b)=>(/^P-/.test(b.id)?1:0)-(/^P-/.test(a.id)?1:0));
  const main=$('#main'),st=main.scrollTop;
  main.innerHTML=`<div class="hero"><div><div class="sub">${esc(p.prefix)}</div><h1>${esc(p.label&&!p.title.toUpperCase().includes(p.label.toUpperCase())?p.label+' · ':'')}${esc(p.title)}</h1><div class="sub" id="heroCount"></div></div>
- <div class="big"><button class="btn alt" id="saveSet"><span class="lg">Save pictures offline</span><span class="sm">Save offline</span></button><button class="btn alt" id="ownAll"><span class="lg">Mark all owned</span><span class="sm">Own all</span></button><div class="ring" id="ring"><span>0%</span></div></div></div>
- ${filterBar(all)}<div class="grid" id="grid">${l.map(tile).join('')||'<div class="empty">No cards match these filters.</div>'}</div>`;
+ <div class="big"><button class="btn alt" id="saveSet"><span class="lg">Save pictures offline</span><span class="sm">Save offline</span></button><button class="btn alt" id="addCardBtn"><span class="lg">+ Add a card</span><span class="sm">+ Card</span></button><button class="btn alt" id="ownAll"><span class="lg">Mark all owned</span><span class="sm">Own all</span></button><div class="ring" id="ring"><span>0%</span></div></div></div>
+ ${filterBar(S.cards[pid]||[],hid.length)}${S.filter.own=='hid'?'<p class="note">Cards you removed from this set. Open one and tap “Put back in the set” to restore it.</p>':''}<div class="grid" id="grid">${l.map(tile).join('')||'<div class="empty">No cards match these filters.</div>'}</div>`;
  main.scrollTop=st;renderHeroCounts();
 }
 
@@ -756,13 +817,14 @@ function openCard(id){
  const n=qty(id),d=$('#dlg'),pack=S.packs.find(p=>p.id==c.pack_id);
  const kv=[['Card',c.id],['Rarity',c.rarity],['Type',c.category],['Color',(c.colors||[]).join(' / ')],['Cost',c.cost],['Power',c.power],['Counter',c.counter],['Attribute',(c.attributes||[]).join(', ')]].filter(x=>x[1]!=null&&x[1]!=='');
  d.dataset.id=id;
- d.innerHTML=`<button class="x" data-close aria-label="Close">×</button><div class="dlg"><div><img data-src="${esc(im(c.img_full_url||c.img_url,640))}" data-o="${esc(c.img_full_url||c.img_url)}" alt="${esc(unent(c.name))}" onerror="imgFail(this)"></div>
+ const up=S.upic[key(id)];
+ d.innerHTML=`<button class="x" data-close aria-label="Close">×</button><div class="dlg"><div>${up?`<img src="${up}" alt="${esc(unent(c.name))}">`:c.img_full_url||c.img_url?`<img data-src="${esc(im(c.img_full_url||c.img_url,640))}" data-o="${esc(c.img_full_url||c.img_url)}" alt="${esc(unent(c.name))}" onerror="imgFail(this)">`:'<div class="nopic">No picture yet</div>'}</div>
  <div><div class="note">${esc(pack?(pack.label||'')+' · '+pack.title:'')}</div><h2>${esc(unent(c.name))}</h2><div class="note">${esc((c.types||[]).join(' / '))}</div>
  <div class="kv">${kv.map(([k,v])=>`<div><small>${k}</small>${esc(v)}</div>`).join('')}</div>
  ${c.effect?`<div class="eff">${esc(unent(c.effect))}</div>`:''}${priceTable(c)}${c.trigger?`<div class="eff" style="margin-top:8px"><b>Trigger</b> ${esc(unent(c.trigger))}</div>`:''}
- <div class="bigqty"><div class="qty"><button data-d="-1" data-q="${esc(id)}" aria-label="Remove one">−</button><b>${n}</b><button data-d="1" data-q="${esc(id)}" aria-label="Add one">+</button></div>
+ <div class="bigqty"><div class="qty"><button data-d="-1" data-q="${esc(id)}" aria-label="Remove one">−</button><b>${n}</b><button data-d="1" data-q="${esc(id)}" aria-label="Add one"${n>=maxQ(id)?' disabled title="Full playset"':''}>+</button></div>
  <button class="btn${n?' alt':''}" data-tog="${esc(id)}">${n?'Owned ✓ — remove':'I have this card'}</button><button class="btn ghost" data-wish="${esc(id)}">${wished(id)?'♥ On your wishlist':'♡ Add to wishlist'}</button></div>
- <p class="note">Tracking the ${esc((LANGS.find(l=>l[0]==S.lang)||[,''])[1]).replace(/ cards$/,'')} printing${NATIVE_EN.includes(S.lang)?'':' · text shown in English'}.</p></div></div>`;
+ <p class="note">Tracking the ${esc((LANGS.find(l=>l[0]==S.lang)||[,''])[1]).replace(/ cards$/,'')} printing${NATIVE_EN.includes(S.lang)?'':' · text shown in English'}${c.custom?' · a card you added':''}.</p>${c.id.startsWith('DON-')?'':fixPanel(c)}</div></div>`;
  if(!d.open)d.showModal();
 }
 
@@ -922,7 +984,7 @@ function addCard(d,n,delta){
  d.t=Date.now();saveDecks();drawDeck(true);
 }
 /* ----- screens ----- */
-const dkImg=(c,w=260)=>im(c.img_full_url||c.img_url,w);
+const dkImg=(c,w=260)=>(S.upic&&S.upic[key(c.id)])||im(c.img_full_url||c.img_url,w);
 async function openDecks(){
  S.cur='__decks';S.q='';$('#q').value='';renderSets();$('#side').classList.remove('open');
  $('#main').innerHTML='<div class="loading"><i class="spin"></i>Loading decks…</div>';
@@ -1057,7 +1119,7 @@ async function openWish(keep){
  let body='';
  if(S.wtab=='wish'){
   const l=wishList(),items=l.map(c=>[c,1]);
-  body=l.length?`${priceLine(items,'on your wishlist')}<div class="row wrow">${buyBtn(items.map(([c,q])=>[pidOf(c),q]),'Buy all on TCGplayer')}<button class="btn alt" data-wclear>Clear wishlist</button></div><div class="grid">${l.map(tile).join('')}</div>`
+  body=l.length?`${priceLine(items,'on your wishlist')}<div class="row brow">${buyBtn(items.map(([c,q])=>[pidOf(c),q]),'Buy all on TCGplayer')}<button class="btn alt" data-wclear>Clear wishlist</button></div><div class="grid">${l.map(tile).join('')}</div>`
    :'<div class="empty">Your wishlist is empty. Open any card and tap “Add to wishlist”.</div>';
  }else if(S.wtab=='sets'){
   const packs=S.packs.filter(p=>(S.cards[p.id]||[]).length);
@@ -1065,13 +1127,13 @@ async function openWish(keep){
   const list=(S.cards[S.wset]||[]).filter(c=>!qty(c.id)&&(S.walt||!/_[pt]\d/.test(c.id)));
   const items=list.map(c=>[c,1]);
   body=`<div class="filters"><select class="chip" data-wset aria-label="Set">${packs.map(p=>`<option value="${esc(p.id)}"${p.id==S.wset?' selected':''}>${esc((p.label?p.label+' · ':'')+p.title)}</option>`).join('')}</select><button class="chip${S.walt?' on':''}" data-walt>Include alt arts</button></div>
-  ${list.length?`${priceLine(items,'missing from this set')}<div class="row wrow">${buyBtn(items.map(([c,q])=>[pidOf(c),q]),'Buy the missing cards')}</div><div class="grid">${list.slice(0,S.wShow||240).map(tile).join('')}</div>${list.length>(S.wShow||240)?`<div class="more"><button class="btn alt" data-wmore>Show more</button></div>`:''}`:'<div class="empty">You have every card in this set. Nice!</div>'}`;
+  ${list.length?`${priceLine(items,'missing from this set')}<div class="row brow">${buyBtn(items.map(([c,q])=>[pidOf(c),q]),'Buy the missing cards')}</div><div class="grid">${list.slice(0,S.wShow||240).map(tile).join('')}</div>${list.length>(S.wShow||240)?`<div class="more"><button class="btn alt" data-wmore>Show more</button></div>`:''}`:'<div class="empty">You have every card in this set. Nice!</div>'}`;
  }else{
   const own=ownByNum(),ds=liveDecks(),all={};
   const blocks=ds.map(d=>{const miss=Object.entries(d.cards).map(([n,q])=>[cardByNum(n),Math.max(0,q-(own[n]||0)),n]).filter(x=>x[0]&&x[1]>0);for(const [c,q,n] of miss)all[n]=[c,Math.max(q,(all[n]||[,0])[1])];
    return`<div class="wdeck"><div class="wdh"><b>${esc(d.name)}</b>${miss.length?buyBtn(miss.map(([c,q])=>[pidOf(c),q]),'Buy missing','alt'):''}<button class="link" data-dk-open="${esc(d.id)}">Open deck</button></div>${miss.length?priceLine(miss,'missing')+`<div class="dcards">${miss.map(([c,q,n])=>`<div class="dc"><button class="img" data-open="${esc(c.id)}"><img src="${esc(dkImg(c))}" alt="${esc(unent(c.name))}" loading="lazy"><span class="qn">need ${q}</span></button><div class="dq"><span>${esc(unent(c.name))}</span></div></div>`).join('')}</div>`:'<p class="note">✓ You own every card for this deck.</p>'}</div>`});
   const tot=Object.values(all);
-  body=ds.length?`${tot.length?`<div class="row wrow">${buyBtn(tot.map(([c,q])=>[pidOf(c),q]),'Buy everything missing for all decks')}</div><p class="note">Cards used in more than one deck are counted once.</p>`:''}${blocks.join('')}`:'<div class="empty">No decks yet. Build one in the Decks section.</div>';
+  body=ds.length?`${tot.length?`<div class="row brow">${buyBtn(tot.map(([c,q])=>[pidOf(c),q]),'Buy everything missing for all decks')}</div><p class="note">Cards used in more than one deck are counted once.</p>`:''}${blocks.join('')}`:'<div class="empty">No decks yet. Build one in the Decks section.</div>';
  }
  $('#main').innerHTML=`<div class="hero"><div><div class="sub">Shopping list</div><h1>Wishlist & missing cards</h1><div class="sub">Prices are TCGplayer market prices for English cards.</div></div></div>
  <div class="filters">${tab('wish','Wishlist')}${tab('sets','Missing from a set')}${tab('decks','Missing for my decks')}</div>${body}`;
@@ -1091,7 +1153,7 @@ function testHand(reset){
  <div class="hand">${t.hand.map(n=>{const c=cardByNum(n);return c?`<button class="img" data-open="${esc(c.id)}"><img src="${esc(dkImg(c,300))}" alt="${esc(unent(c.name))}"></button>`:''}).join('')}</div>
  <p class="note"><button class="link" data-th="peek">${t.peek?'Hide':'Peek at'} your ${t.life.length} Life cards</button></p>
  ${t.peek?`<div class="hand life">${t.life.map(n=>{const c=cardByNum(n);return c?`<img src="${esc(dkImg(c,200))}" alt="${esc(unent(c.name))}">`:''}).join('')}</div>`:''}
- <div class="row wrow"><button class="btn" data-th="draw"${t.pile.length?'':' disabled'}>Draw a card</button><button class="btn alt" data-th="mull"${t.mull||t.hand.length!==5?' disabled':''}>Mulligan</button><button class="btn alt" data-th="new">New hand</button></div></div>`;
+ <div class="row brow"><button class="btn" data-th="draw"${t.pile.length?'':' disabled'}>Draw a card</button><button class="btn alt" data-th="mull"${t.mull||t.hand.length!==5?' disabled':''}>Mulligan</button><button class="btn alt" data-th="new">New hand</button></div></div>`;
  if(!dl.open)dl.showModal();
 }
 const b64u=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -1100,7 +1162,7 @@ function shareLink(d){const base=SHARE_URL||(location.protocol.startsWith('http'
 function openShare(){
  const d=S.decks[S.dk];if(!d)return;const link=shareLink(d),dl=$('#dlg');dl.dataset.id='';
  dl.innerHTML=`<button class="x" data-close aria-label="Close">×</button><div class="pad"><h2>Share “${esc(d.name)}”</h2>
- <div class="row wrow"><button class="btn" data-sh="img">Share as a picture</button>${link?'<button class="btn alt" data-sh="link">Copy link</button>':''}<button class="btn alt" data-sh="text">Copy list</button></div>
+ <div class="row brow"><button class="btn" data-sh="img">Share as a picture</button>${link?'<button class="btn alt" data-sh="link">Copy link</button>':''}<button class="btn alt" data-sh="text">Copy list</button></div>
  ${link?'<p class="note">Anyone who opens the link can add the deck to their own Grand Line Binder.</p>':'<p class="note">Links need the page to be online (GitHub Pages). See the README. The picture and the list work everywhere.</p>'}
  <textarea readonly>${esc(deckText(d))}</textarea></div>`;
  if(!dl.open)dl.showModal();
@@ -1162,7 +1224,7 @@ function viewMeta(k){
  const miss=rows.map(([c,q,n])=>[c,Math.max(0,q-(own[n]||0))]).filter(x=>x[1]>0);
  const dl=$('#dlg');dl.dataset.id='';
  dl.innerHTML=`<button class="x" data-close aria-label="Close">×</button><div class="pad"><h2>${esc(A.colors)} ${esc(A.name)}</h2><p class="note">${esc(l.place)} · ${esc(l.player)} · ${esc(l.event)} · ${esc(l.date)}</p>
- <div class="row wrow"><button class="btn" data-meta="${esc(k)}" data-mc>Copy to my decks</button>${miss.length?buyBtn(miss.map(([c,q])=>[pidOf(c),q]),`Buy the ${miss.reduce((s,x)=>s+x[1],0)} cards I'm missing`,'alt'):'<span class="note">✓ You own every card</span>'}</div>
+ <div class="row brow"><button class="btn" data-meta="${esc(k)}" data-mc>Copy to my decks</button>${miss.length?buyBtn(miss.map(([c,q])=>[pidOf(c),q]),`Buy the ${miss.reduce((s,x)=>s+x[1],0)} cards I'm missing`,'alt'):'<span class="note">✓ You own every card</span>'}</div>
  <div class="dcards">${L?`<div class="dc"><button class="img" data-open="${esc(L.id)}"><img src="${esc(dkImg(L))}" alt=""><span class="qn">Leader</span></button></div>`:''}${rows.map(([c,q])=>`<div class="dc"><button class="img" data-open="${esc(c.id)}"><img src="${esc(dkImg(c))}" alt="${esc(unent(c.name))}" loading="lazy"><span class="qn">×${q}</span></button></div>`).join('')}</div></div>`;
  if(!dl.open)dl.showModal();
 }
@@ -1172,7 +1234,7 @@ function copyMeta(k){
  saveDecks();if($('#dlg').open)$('#dlg').close();S.dkTab='mine';openDeck(id);toast(checkDeck(S.decks[id]).ok?'Deck copied · legal and ready':'Deck copied · see the checklist');
 }
 
-/* ----- card scanner: reads the card number with the camera ----- */
+/* ----- card scanner: finds the card, straightens it, reads the number, then checks the picture ----- */
 const TESS='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
 let ocrW=null;
 async function getOcr(){
@@ -1185,8 +1247,9 @@ async function getOcr(){
 function findNums(t){
  t=String(t).toUpperCase().replace(/[–—_~=]/g,'-');const out=[];
  const D={O:'0',Q:'0',D:'0',I:'1',L:'1',T:'1',S:'5',B:'8',Z:'2',G:'6'},dig=s=>s.replace(/[OQDILTSBZG]/g,ch=>D[ch]);
- for(const m of t.matchAll(/(PRB|OP|0P|ST|5T|EB|E8|P)\s?([0-9OQDILTSBZG]{2})?\s?-\s?([0-9OQDILTSBZG]{3})/g)){
-  const pre={'0P':'OP','5T':'ST','E8':'EB'}[m[1]]||m[1],n=pre+(m[2]?dig(m[2]):'')+'-'+dig(m[3]);
+ for(const m of t.matchAll(/(PRB|OP|0P|ST|5T|57|S7|EB|E8|P)\s?([0-9OQDILTSBZG]{2})?(\s?-\s?|\s)([0-9OQDILTSBZG]{3})/g)){
+  if(!m[2]&&!m[3].includes('-'))continue; // "P 105" in the middle of text isn't a promo number
+  const pre={'0P':'OP','5T':'ST','57':'ST','S7':'ST','E8':'EB'}[m[1]]||m[1],n=pre+(m[2]?dig(m[2]):'')+'-'+dig(m[4]);
   if(!out.includes(n)&&cardByNum(n))out.push(n);
  }
  if(!out.length)for(const m of t.matchAll(/(?:^|[^A-Z0-9])[O0Q]\s?([0-9OQDILTSBZG]{2})\s?-\s?([0-9OQDILTSBZG]{3})/g)){const n='OP'+dig(m[1])+'-'+dig(m[2]);if(!out.includes(n)&&cardByNum(n))out.push(n)} // "OP" read as "O"
@@ -1220,68 +1283,258 @@ function cropTo(src,sx,sy,sw,sh,w,invert){
  const k=255/Math.max(1,hi-lo);for(let i=0;i<p.length;i+=4){let v=(p[i]-lo)*k;if(invert)v=255-v;p[i]=p[i+1]=p[i+2]=v}
  x.putImageData(d,0,0);return c;
 }
-/* src: an image/canvas showing one card, roughly filling it */
-async function readCard(src,quick){
- const w=await getOcr(),W=src.videoWidth||src.naturalWidth||src.width,H=src.videoHeight||src.naturalHeight||src.height;
- const tries=[[W*.35,H*.86,W*.65,H*.14,900],[0,H*.84,W,H*.16,1100],[W*.35,H*.86,W*.65,H*.14,900,1]];
- if(!quick)tries.push([0,H*.7,W,H*.3,1100],[0,0,W,H,900]);
- for(const [sx,sy,sw,sh,cw,inv] of tries){
-  const {data}=await w.recognize(cropTo(src,sx,sy,sw,sh,cw,inv));const f=findNums(data.text);if(f.length)return f[0];
- }
- return null;
+/* reads the number area of a straightened card; returns the number (if any) and the raw text */
+/* enlarged + sharpened number area (needs OpenCV; plain crop otherwise) */
+function sharpTo(src,sx,sy,sw,sh,cw,inv){
+ const cv=S.cvx;if(!cv)return cropTo(src,sx,sy,sw,sh,cw,inv);
+ const c=document.createElement('canvas');c.width=cw;c.height=Math.round(cw*sh/sw);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(src,sx,sy,sw,sh,0,0,c.width,c.height);
+ const m=cv.imread(c),g=new cv.Mat(),b=new cv.Mat();cv.cvtColor(m,g,cv.COLOR_RGBA2GRAY);cv.GaussianBlur(g,b,new cv.Size(0,0),2.2);cv.addWeighted(g,1.8,b,-.8,0,g);cv.normalize(g,g,0,255,cv.NORM_MINMAX);if(inv)cv.bitwise_not(g,g);cv.imshow(c,g);[m,g,b].forEach(z=>z.delete());return c;
 }
-function scanHit(n,auto,id){
- const prints=printsOf(n);if(id){const i=prints.findIndex(c=>c.id==id);if(i>0)prints.unshift(...prints.splice(i,1))}
+async function readNum(card,quick){
+ const w=await getOcr(),W=card.width,H=card.height;let text='';
+ const tries=[[0,W*.35,H*.86,W*.65,H*.14,900],[1,W*.35,H*.86,W*.65,H*.14,1300],[0,0,H*.84,W,H*.16,1100]];
+ if(!quick)tries.push([1,W*.45,H*.9,W*.55,H*.085,1600],[1,W*.45,H*.9,W*.55,H*.085,1600,1],[0,W*.35,H*.86,W*.65,H*.14,900,1],[0,0,H*.7,W,H*.3,1100]);
+ for(const [sh,sx,sy,sw,shh,cw,inv] of tries){const img=sh?sharpTo(card,sx,sy,sw,shh,cw,inv):cropTo(card,sx,sy,sw,shh,cw,inv);const {data}=await w.recognize(img);text+=data.text+' ';const f=findNums(data.text);if(f.length)return{n:f[0],text}}
+ return{n:null,text};
+}
+/* card numbers that fit a partly read number, e.g. "...-016" or "?01-016" */
+function partialNums(text){
+ const t=String(text).toUpperCase(),D={O:'0',Q:'0',D:'0',I:'1',L:'1',S:'5',B:'8',Z:'2',G:'6'},dig=s=>s.replace(/[OQDILSBZG]/g,ch=>D[ch]);
+ const out=new Set();
+ for(const m of t.matchAll(/([0-9OQDILSBZG]{2})?(?:\s?-\s?|\s)([0-9OQDILSBZG]{3})\b/g)){
+  if((m[2].match(/\d/g)||[]).length<2)continue; // needs real digits, not just look-alike letters
+  const set=m[1]?dig(m[1]):'',n=dig(m[2]);if(!/^\d{3}$/.test(n))continue;
+  for(const c of pool())if(num(c.id).endsWith('-'+n)&&(!set||num(c.id).includes(set+'-'+n)))out.add(num(c.id));
+ }
+ return [...out].slice(0,40);
+}
+/* picks the closest-looking card among several numbers (base art first, then that card's other arts) */
+async function bestAmong(card,nums){
+ const t=thumbOf(card),cs=nums.map(n=>cardByNum(n)).filter(Boolean);
+ const ths=await Promise.all(cs.map(cardThumb));let best=null;
+ cs.forEach((c,i)=>{const th=ths[i];if(!th)return;let d=0;for(let j=0;j<t.length;j++)d+=(t[j]-th[j])**2;d/=t.length;if(!best||d<best.d)best={n:num(c.id),id:c.id,d}});
+ if(!best||best.d>1.15)return null;
+ const b=await bestMatch(card,best.n).catch(()=>null);return b||best;
+}
+/* ----- finding the card in a photo or camera frame (OpenCV) ----- */
+const CVJS='https://cdn.jsdelivr.net/npm/@techstark/opencv-js@4.11.0-release.1/dist/opencv.js';
+let cvP=null;
+function loadCV(){
+ if(cvP)return cvP;
+ cvP=new Promise((res,rej)=>{
+  const ready=()=>{const c=window.cv;return c&&c.Mat&&c.imread};
+  const wait=()=>{
+   const c=window.cv;if(c&&typeof c.then=='function'&&!c.Mat){c.then(m=>{window.cv=m;res({cv:m})},()=>{cvP=null;rej(new Error('init'))});return} // newer builds start as a promise
+   let n=0;const t=setInterval(()=>{if(ready()){clearInterval(t);res({cv:window.cv})}else if(++n>600){clearInterval(t);cvP=null;rej(new Error('timeout'))}},100)};
+  if(ready())return res({cv:window.cv});
+  const s=document.createElement('script');s.src=CVJS;s.async=true;s.onload=wait;s.onerror=()=>{cvP=null;rej(new Error('load'))};document.head.appendChild(s);
+ });
+ return cvP;
+}
+async function getCV(){if(S.cvx)return S.cvx;try{S.cvx=(await loadCV()).cv}catch{S.cvx=null}return S.cvx}
+const dist2=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function orderPts(p){
+ const s=p.map(q=>q.x+q.y),d=p.map(q=>q.y-q.x);
+ let o=[p[s.indexOf(Math.min(...s))],p[d.indexOf(Math.min(...d))],p[s.indexOf(Math.max(...s))],p[d.indexOf(Math.max(...d))]];
+ const w=(dist2(o[0],o[1])+dist2(o[3],o[2]))/2,h=(dist2(o[0],o[3])+dist2(o[1],o[2]))/2;
+ if(w>h)o=[o[3],o[0],o[1],o[2]]; // card lying sideways: turn it upright
+ return o;
+}
+function rectPts(r){const a=r.angle*Math.PI/180,c=Math.cos(a)/2,s=Math.sin(a)/2,w=r.size.width,h=r.size.height,x=r.center.x,y=r.center.y;
+ return[{x:x-c*w+s*h,y:y-s*w-c*h},{x:x+c*w+s*h,y:y+s*w-c*h},{x:x+c*w-s*h,y:y+s*w+c*h},{x:x-c*w-s*h,y:y-s*w+c*h}]}
+/* returns the 4 corners of the most card-like shape in a small canvas, or null */
+function findQuad(cv,can){
+ const src=cv.imread(can),g=new cv.Mat(),e=new cv.Mat(),cs=new cv.MatVector(),h=new cv.Mat(),A=can.width*can.height;let best=null;
+ try{
+  cv.cvtColor(src,g,cv.COLOR_RGBA2GRAY);cv.GaussianBlur(g,g,new cv.Size(5,5),0);
+  const k=cv.Mat.ones(3,3,cv.CV_8U);
+  const scan=()=>{
+   cv.findContours(e,cs,h,cv.RETR_LIST,cv.CHAIN_APPROX_SIMPLE);
+   for(let i=0;i<cs.size();i++){
+    const c=cs.get(i),a=cv.contourArea(c);
+    if(a>A*.08&&a<A*.97){
+     const ap=new cv.Mat();cv.approxPolyDP(c,ap,.02*cv.arcLength(c,true),true);
+     const four=ap.rows==4&&cv.isContourConvex(ap);
+     let pts=[];if(four)for(let j=0;j<4;j++)pts.push({x:ap.data32S[j*2],y:ap.data32S[j*2+1]});else pts=rectPts(cv.minAreaRect(c));
+     ap.delete();
+     const q=orderPts(pts),w=(dist2(q[0],q[1])+dist2(q[3],q[2]))/2,hh=(dist2(q[0],q[3])+dist2(q[1],q[2]))/2,ar=w/hh,fill=a/(w*hh);
+     if(ar>.5&&ar<.9&&fill>.8){const sc=a*(four?1:.6)*(1-Math.abs(ar-.716));if(!best||sc>best.sc)best={q,sc}}
+    }
+    c.delete();
+   }
+  };
+  for(const [lo,hi] of [[30,100],[60,180],[15,50]]){cv.Canny(g,e,lo,hi);cv.dilate(e,e,k);scan();if(best)break}
+  if(!best)for(const t of [cv.THRESH_BINARY,cv.THRESH_BINARY_INV]){cv.threshold(g,e,0,255,t+cv.THRESH_OTSU);cv.morphologyEx(e,e,cv.MORPH_CLOSE,k);scan();if(best)break}
+  k.delete();
+ }finally{src.delete();g.delete();e.delete();cs.delete();h.delete()}
+ return best&&best.q;
+}
+function warpTo(cv,srcCan,q,W=900,H=1257){
+ const s=cv.imread(srcCan),d=new cv.Mat(),from=cv.matFromArray(4,1,cv.CV_32FC2,q.flatMap(p=>[p.x,p.y])),to=cv.matFromArray(4,1,cv.CV_32FC2,[0,0,W,0,W,H,0,H]);
+ const M=cv.getPerspectiveTransform(from,to);cv.warpPerspective(s,d,M,new cv.Size(W,H),cv.INTER_LINEAR,cv.BORDER_REPLICATE,new cv.Scalar());
+ const out=document.createElement('canvas');cv.imshow(out,d);[s,d,from,to,M].forEach(m=>m.delete());return out;
+}
+function toCanvas(img,max){const W=img.naturalWidth||img.videoWidth||img.width,H=img.naturalHeight||img.videoHeight||img.height,sc=Math.min(1,max/Math.max(W,H)),c=document.createElement('canvas');c.width=Math.round(W*sc);c.height=Math.round(H*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c}
+function rot180(c){const o=document.createElement('canvas');o.width=c.width;o.height=c.height;const x=o.getContext('2d');x.translate(o.width,o.height);x.rotate(Math.PI);x.drawImage(c,0,0);return o}
+/* no outline found: take the biggest card-shaped area from the middle */
+function centerCard(big,W=900){const r=600/838;let w=big.width,h=w/r;if(h>big.height){h=big.height;w=h*r}const c=document.createElement('canvas');c.width=W;c.height=Math.round(W/r);c.getContext('2d').drawImage(big,(big.width-w)/2,(big.height-h)/2,w,h,0,0,c.width,c.height);return c}
+/* straightened card from any picture; .found says whether the card's edges were found */
+const cardSize=q=>{const w=Math.min(1600,Math.max(900,Math.round((dist2(q[0],q[1])+dist2(q[3],q[2]))/2)));return[w,Math.round(w*838/600)]};
+async function cardFrom(img){
+ const big=toCanvas(img,3200),cv=await getCV();
+ if(cv){try{const sc=600/Math.max(big.width,big.height),sm=toCanvas(big,600),q=findQuad(cv,sm);if(q){const Q=q.map(p=>({x:p.x/sc,y:p.y/sc})),c=warpTo(cv,big,Q,...cardSize(Q));c.found=true;return c}}catch(e){}}
+ return centerCard(big);
+}
+/* reads a straightened card both ways up, then falls back to the picture when only part of the number was read */
+async function identify(card,quick){
+ let raw='';
+ for(const c of [card,rot180(card)]){
+  const r=await readNum(c,quick);raw+=r.text+' ';
+  if(r.n){let b=null;try{b=await bestMatch(c,r.n)}catch{}return{n:b?b.n:r.n,id:b&&b.id,card:c,raw}}
+  if(quick)break;
+ }
+ const part=partialNums(raw);
+ if(part.length){const b=await bestAmong(card,part).catch(()=>null);if(b)return{n:b.n,id:b.id,card,raw,guess:true}}
+ return{n:null,card,raw};
+}
+const shotOf=c=>{const o=document.createElement('canvas');o.width=600;o.height=838;o.getContext('2d').drawImage(c,0,0,600,838);return o.toDataURL('image/jpeg',.85)};
+const seenText=raw=>{const t=String(raw).toUpperCase().replace(/[^A-Z0-9-]+/g,' ').trim().split(' ').filter(x=>x.length>=3&&/\d/.test(x)).slice(0,3).join(' ');return t?` (it read “${esc(t)}”)`:''};
+
+/* ----- results ----- */
+function scanHit(n,auto,id,res){
  const box=$('#scanHit');if(!box)return;
- if(!prints.length){box.innerHTML=`<p class="note">Found ${esc(n)}, but it isn't in your ${esc((LANGS.find(l=>l[0]==S.lang)||[,''])[1])} list.</p>`;return}
+ if(res&&res.card)S.shot=shotOf(res.card);else if(!res)S.shot=S.shot||null;
+ const shot=res&&res.card?`<img class="shot" src="${S.shot}" alt="Your photo">`:'';
+ const prints=n?printsOf(n):[];
+ if(!prints.length){
+  box.innerHTML=`<div class="scanres">${shot}<div><h3>${n?esc(n)+' isn’t in your list':'Couldn’t tell which card this is'}</h3><p class="note">${res?seenText(res.raw):''} Try more light, hold the phone flat above the card, or type the number above.</p>
+  ${S.shot?`<button class="btn alt" data-addcard="${esc(n||'')}">Add it as a new card with this photo</button>`:''}</div></div>`;return}
+ prints.sort((a,b)=>(b.id==id)-(a.id==id)||(b.id==n)-(a.id==n));
  const pick=prints.find(c=>c.id==id)||prints.find(c=>c.id==n)||prints[0];
- if(auto&&S.scanAuto){setQty(pick.id,qty(pick.id)+1);S.scanLog.unshift(pick.id)}
- box.innerHTML=`<h3>${esc(n)} · ${esc(unent(prints[0].name))}</h3><p class="note">${S.scanAuto&&auto?`Added 1 copy of ${pick.id==n?'the regular art':'the art that matches your card best'}. `:''}${id&&prints.length>1?'The closest-looking art is first. ':''}Tap + on the art you have${prints.length>1?' (there are '+prints.length+' versions)':''}.</p><div class="grid">${prints.map(tile).join('')}</div>`;
- 
+ const added=auto&&S.scanAuto&&!(res&&res.guess)&&S.lastAdded!==n; // the same card stays in view: add it once
+ if(auto)S.lastAdded=n;
+ const full=added&&qty(pick.id)>=maxQ(pick.id);
+ if(added&&!full){setQty(pick.id,qty(pick.id)+1);S.scanLog.unshift(pick.id)}
+ box.innerHTML=`<div class="scanres">${shot}<div><h3>${esc(n)} · ${esc(unent(prints[0].name))}</h3>
+ <p class="note">${res&&res.guess?'<b>Best guess from the picture</b>: check it’s right. ':''}${full?`You already have a full playset (${maxQ(pick.id)}) of this art, so nothing was added. `:added?`Added 1 copy of ${pick.id==n?'the regular art':'the art that matches best'}. `:''}${prints.length>1?'The closest-looking art is first. ':''}Tap + on the art you have.${S.shot?' If the picture online is wrong, tap “Use my photo”.':''}</p></div></div>
+ <div class="grid">${prints.map(c=>`<div class="stc">${tile(c)}${S.shot?`<button class="usepic" data-usepic="${esc(c.id)}">Use my photo</button>`:''}</div>`).join('')}</div>`;
  if(navigator.vibrate)try{navigator.vibrate(60)}catch{}
 }
+/* typed numbers in any common form: OP01-016, op1-16, OP01016, op01 016, P-1, st1 12; or a card name */
+function parseTyped(v){
+ const s=String(v).toUpperCase().replace(/[–—_]/g,'-').replace(/\s+/g,' ').trim(),m=s.replace(/ /g,'-').match(/^(PRB|OP|ST|EB|P)-?(\d{1,2})?-?(\d{1,3})?$/);
+ if(!m)return[];const [,pre,a,b]=m,pad=(x,n)=>String(+x).padStart(n,'0'),out=[];
+ if(pre=='P'){const d=(a||'')+(b||'');if(d)out.push('P-'+pad(d,3))}
+ else if(a&&b)out.push(pre+pad(a,2)+'-'+pad(b,3));
+ else if(a&&!b&&a.length==2)out.push(pre+a+'-');
+ const raw=s.replace(/[^0-9]/g,'');
+ if(pre!='P'&&raw.length>=3&&!/-| /.test(s.slice(pre.length).trim())){
+  for(const k of [1,2])if(raw.length>k)out.push(pre+pad(raw.slice(0,k),2)+'-'+pad(raw.slice(k),3));
+ }
+ return[...new Set(out)].filter(n=>n.endsWith('-')?pool().some(c=>num(c.id).startsWith(n)):cardByNum(n));
+}
+function lookupTyped(){
+ const v=$('#scanNum').value.trim();if(!v)return;
+ const nums=parseTyped(v);
+ if(nums.length==1&&!nums[0].endsWith('-'))return scanHit(nums[0],false);
+ let hits=[];
+ if(nums.length){for(const n of nums){if(n.endsWith('-'))hits.push(...pool().filter(c=>num(c.id).startsWith(n)));else hits.push(...printsOf(n))}}
+ else{const phrase=norm(v),toks=[...new Set(phrase.split(' ').filter(Boolean))],seen=new Set();
+  for(const fz of [false,true]){for(const p of S.packs)for(const c of S.cards[p.id]||[]){if(seen.has(c.id))continue;if(scoreCard(hayOf(c,p),toks,phrase,fz)){seen.add(c.id);hits.push(c)}}if(hits.length)break}}
+ const box=$('#scanHit');
+ box.innerHTML=hits.length?`<h3>${hits.length>120?'First 120 of ':''}${hits.length} card${hits.length==1?'':'s'} for “${esc(v)}”</h3><div class="grid">${hits.slice(0,120).map(c=>`<div class="stc">${tile(c)}${S.shot?`<button class="usepic" data-usepic="${esc(c.id)}">Use my photo</button>`:''}</div>`).join('')}</div>`
+  :`<p class="note">No card matches “${esc(v)}”. Card numbers look like OP01-016, ST01-012, EB01-001 or P-001.</p>`;
+}
+/* ----- scanner screen ----- */
 async function openScanner(){
- S.cur='__scan';S.scanLog=S.scanLog||[];renderSets();$('#side').classList.remove('open');
+ S.cur='__scan';S.scanLog=S.scanLog||[];if(S.scanAuto==null)S.scanAuto=false;renderSets();$('#side').classList.remove('open');
  await S.allLoaded;
- $('#main').innerHTML=`<div class="hero"><div><div class="sub">Add cards with your camera</div><h1>Scan cards</h1><div class="sub">Fill the frame with one card so the card number at the bottom right (like OP01-016) is sharp and well lit. The first scan downloads the reader (about 3 MB). Tiny numbers on some full-art cards can be hard to read; type those in.</div></div></div>
- <div class="scan"><div class="scanv"><video id="scanV" playsinline muted></video><div class="guide"></div><div class="scanmsg" id="scanMsg">Camera is off</div></div>
- <div class="scanside"><div class="row wrow"><button class="btn" id="scanStart">Start camera</button><label class="btn alt">Use a photo<input type="file" accept="image/*" id="scanFile" hidden></label></div>
+ $('#main').innerHTML=`<div class="hero"><div><div class="sub">Add cards with your camera</div><h1>Scan cards</h1><div class="sub">Lay one card on a plain, darker surface and hold the phone flat above it. A green outline means the scanner has found the card.</div></div></div>
+ <div class="scan"><div class="scanv"><video id="scanV" playsinline muted poster="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="></video><canvas id="scanOv"></canvas><div class="scanmsg" id="scanMsg">Camera is off</div>
+  <div class="scanbar"><button class="shut" id="scanShot" aria-label="Scan now" disabled></button><button class="chip" id="scanTorch" hidden>Light</button></div></div>
+ <div class="scanside"><div class="row brow"><button class="btn" id="scanStart">Start camera</button><label class="btn alt">Use a photo<input type="file" accept="image/*" id="scanFile" hidden></label></div>
  <label class="chk"><input type="checkbox" id="scanAuto"${S.scanAuto?' checked':''}> Add 1 copy automatically when a card is found</label>
- <div class="row wrow"><input class="chip lsearch" id="scanNum" placeholder="Or type a number, e.g. OP01-016" autocapitalize="characters"><button class="btn alt" id="scanGo">Find</button></div>
+ <div class="row brow"><input class="chip lsearch" id="scanNum" placeholder="Or type a number or name: OP01-016, op1-16, Nami" autocapitalize="characters"><button class="btn alt" id="scanGo">Find</button></div>
  <div id="scanHit"></div></div></div>`;
+ getCV();getOcr().catch(()=>{}); // start downloading the helpers early
+}
+function drawOv(q,sc){
+ const v=$('#scanV'),ov=$('#scanOv');if(!v||!ov)return;const r=v.getBoundingClientRect();ov.width=r.width;ov.height=r.height;const x=ov.getContext('2d');x.clearRect(0,0,ov.width,ov.height);if(!q)return;
+ const s=Math.max(r.width/v.videoWidth,r.height/v.videoHeight),ox=(r.width-v.videoWidth*s)/2,oy=(r.height-v.videoHeight*s)/2;
+ x.strokeStyle='#2fe07a';x.lineWidth=4;x.beginPath();q.forEach((p,i)=>{const X=p.x/sc*s+ox,Y=p.y/sc*s+oy;i?x.lineTo(X,Y):x.moveTo(X,Y)});x.closePath();x.stroke();
+}
+function frameOf(v){const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);return c}
+async function readFrame(q,sc){
+ const v=$('#scanV'),msg=$('#scanMsg'),frame=frameOf(v),cv=S.cvx;
+ let card;if(cv&&q){const Q=q.map(p=>({x:p.x/sc,y:p.y/sc}));card=warpTo(cv,frame,Q,...cardSize(Q))}
+ else{const r=v.getBoundingClientRect(),s=Math.max(r.width/v.videoWidth,r.height/v.videoHeight),gh=r.height*.82/s,gw=gh*600/838;const c=document.createElement('canvas');c.width=900;c.height=1257;c.getContext('2d').drawImage(frame,(v.videoWidth-gw)/2,(v.videoHeight-gh)/2,gw,gh,0,0,900,1257);card=c}
+ msg.textContent='Reading the card…';
+ const res=await identify(card,true);
+ if(res.n){msg.textContent='Found '+res.n;scanHit(res.n,true,res.id,res);return true}
+ msg.textContent='Couldn’t read it yet. More light, or move a little closer.';return false;
 }
 async function startCam(){
  const v=$('#scanV'),msg=$('#scanMsg');
- try{S.scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:3840},height:{ideal:2160},advanced:[{focusMode:'continuous'}]},audio:false})}
- catch(e){msg.textContent=location.protocol=='file:'&&!window.AndroidBridge?'Your browser blocks the camera for files opened from your computer. Use “Use a photo”, the app, or the online page.':'Camera not available or permission denied. You can use “Use a photo” instead.';return}
- v.srcObject=S.scanStream;await v.play().catch(()=>{});$('#scanStart').textContent='Stop camera';
+ try{S.scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false})}
+ catch(e){msg.textContent=!navigator.mediaDevices?'This browser can’t use the camera here. Use “Use a photo” instead.':location.protocol=='file:'&&!window.AndroidBridge?'Your browser blocks the camera for files opened from your computer. Use “Use a photo”, the app, or the online page.':/NotAllowed|Permission/i.test(e.name+e.message)?'Camera permission was denied. Allow the camera in your phone’s settings for this app or browser, then try again.':'Couldn’t start the camera ('+esc(e.name||'error')+'). Use “Use a photo” instead.';return}
+ v.srcObject=S.scanStream;await v.play().catch(()=>{});$('#scanStart').textContent='Stop camera';$('#scanShot').disabled=false;
+ const tr=S.scanStream.getVideoTracks()[0],cap=tr&&tr.getCapabilities?tr.getCapabilities():{};
+ if(cap.torch)$('#scanTorch').hidden=false;
+ try{if(cap.focusMode&&cap.focusMode.includes('continuous'))await tr.applyConstraints({advanced:[{focusMode:'continuous'}]})}catch{}
  msg.textContent='Loading the card reader…';
- try{await getOcr()}catch{msg.textContent='Could not load the card reader. Check your internet connection.';stopCam();return}
- msg.textContent='Looking for a card…';
- let last='',same=0,cool={};
+ const [cv]=await Promise.all([getCV(),getOcr().catch(()=>null)]);
+ if(!ocrW){msg.textContent='Could not load the card reader. Check your internet connection.';return}
+ msg.textContent=cv?'Point the camera at one card':'Line the card up with the frame';
+ const small=document.createElement('canvas');let last=null,steady=0,cool=0;S.gone=0;S.lastAdded=null;
  while(S.scanStream&&S.cur=='__scan'&&document.contains(v)){
-  if(v.videoWidth){
-   const g=v.parentElement.querySelector('.guide').getBoundingClientRect(),r=v.getBoundingClientRect();
-   const sc=Math.max(r.width/v.videoWidth,r.height/v.videoHeight),ox=(r.width-v.videoWidth*sc)/2,oy=(r.height-v.videoHeight*sc)/2;
-   const sx=(g.left-r.left-ox)/sc,sy=(g.top-r.top-oy)/sc,sw=g.width/sc,sh=g.height/sc;
-   const card=document.createElement('canvas');card.width=Math.round(sw);card.height=Math.round(sh);card.getContext('2d').drawImage(v,sx,sy,sw,sh,0,0,card.width,card.height);
-   let n=null;try{n=await readCard(card,true)}catch{}
-   if(n&&n==last)same++;else same=0;last=n||'';
-   if(n&&same>=1&&(!cool[n]||Date.now()-cool[n]>4000)){msg.textContent='Checking the picture…';let b=null;try{b=await bestMatch(card,n)}catch{}const f=b?b.n:n;cool[n]=cool[f]=Date.now();msg.textContent='Found '+f;scanHit(f,true,b&&b.id);same=0}
-   else if(!n)msg.textContent='Looking for a card…';
+  if(v.videoWidth&&!S.scanBusy){
+   const sc=480/Math.max(v.videoWidth,v.videoHeight);small.width=Math.round(v.videoWidth*sc);small.height=Math.round(v.videoHeight*sc);small.getContext('2d').drawImage(v,0,0,small.width,small.height);
+   let q=null;if(cv){try{q=findQuad(cv,small)}catch{}}
+   drawOv(q,sc);
+   if(cv){
+    if(q&&last&&q.every((p,i)=>dist2(p,last[i])<small.width*.025))steady++;else steady=0;last=q;
+    if(!q){msg.textContent='Point the camera at one card';if(++S.gone>4)S.lastAdded=null}else S.gone=0;
+    if(!q){}
+    else if(steady<2)msg.textContent='Hold still…';
+    else if(Date.now()>cool){S.scanBusy=true;const ok=await readFrame(q,sc).catch(()=>false);S.scanBusy=false;steady=0;cool=Date.now()+(ok?2500:900)}
+   }else if(Date.now()>cool){S.scanBusy=true;const ok=await readFrame(null,1).catch(()=>false);S.scanBusy=false;cool=Date.now()+(ok?4000:600)}
   }
-  await new Promise(r=>setTimeout(r,350));
+  await new Promise(r=>setTimeout(r,180));
  }
  stopCam();
 }
-function stopCam(){if(S.scanStream){S.scanStream.getTracks().forEach(t=>t.stop());S.scanStream=null}const b=$('#scanStart');if(b)b.textContent='Start camera';const m=$('#scanMsg');if(m&&S.cur=='__scan')m.textContent='Camera is off'}
-async function scanPhoto(file){
- const msg=$('#scanMsg');msg.textContent='Reading the photo…';
- const img=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=URL.createObjectURL(file)});
- if(!img){msg.textContent='That photo could not be opened';return}
- try{const n=await readCard(img,false);if(n){let b=null;try{b=await bestMatch(img,n)}catch{}const f=b?b.n:n;msg.textContent='Found '+f;scanHit(f,false,b&&b.id)}else msg.textContent='No card number found. Try a closer, sharper photo of one card.'}
- catch{msg.textContent='Could not load the card reader. Check your internet connection.'}
+async function scanShot(){
+ const v=$('#scanV'),msg=$('#scanMsg');if(!S.scanStream||S.scanBusy)return;S.scanBusy=true;msg.textContent='Taking a sharp picture…';
+ try{
+  let img=null;const tr=S.scanStream.getVideoTracks()[0];
+  if(window.ImageCapture){try{const blob=await new ImageCapture(tr).takePhoto();img=await createImageBitmap(blob)}catch{}}
+  if(!img)img=frameOf(v);
+  await readPicture(img);
+ }finally{S.scanBusy=false}
 }
+async function readPicture(img){
+ const msg=$('#scanMsg');msg.textContent='Finding the card…';
+ try{
+  await getOcr();const card=await cardFrom(img);msg.textContent=card.found?'Reading the card…':'Couldn’t see the card’s edges; reading the middle of the photo…';
+  const res=await identify(card,false);
+  if(res.n){msg.textContent='Found '+res.n;scanHit(res.n,false,res.id,res)}
+  else{msg.textContent='No card number found';scanHit(null,false,null,res)}
+ }catch(e){msg.textContent='Could not load the card reader. Check your internet connection.'}
+}
+function stopCam(){if(S.scanStream){S.scanStream.getTracks().forEach(t=>t.stop());S.scanStream=null}const b=$('#scanStart');if(b)b.textContent='Start camera';const s=$('#scanShot');if(s)s.disabled=true;drawOv(null);const m=$('#scanMsg');if(m&&S.cur=='__scan')m.textContent='Camera is off'}
+async function scanPhoto(file){
+ const img=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=URL.createObjectURL(file)});
+ if(!img){$('#scanMsg').textContent='That photo could not be opened';return}
+ await readPicture(img);
+}
+async function toggleTorch(){const tr=S.scanStream&&S.scanStream.getVideoTracks()[0];if(!tr)return;S.torch=!S.torch;try{await tr.applyConstraints({advanced:[{torch:S.torch}]});$('#scanTorch').classList.toggle('on',S.torch)}catch{toast('This camera has no light')}}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('#scanShot,#scanTorch,[data-usepic],[data-addcard]');if(!t)return;
+ if(t.id=='scanShot')return scanShot();
+ if(t.id=='scanTorch')return toggleTorch();
+ if(t.dataset.usepic){if(S.shot)setPic(t.dataset.usepic,S.shot).then(()=>toast('Your photo is now this card’s picture'));return}
+ if(t.dataset.addcard!==undefined)return openAddCard({num:t.dataset.addcard,pic:S.shot});
+});
 
 /* ----- import a collection from another app (CSV) ----- */
 function parseCSV(t){
@@ -1325,9 +1578,9 @@ function openImport(){
  const dl=$('#dlg');dl.dataset.id='';
  dl.innerHTML=`<button class="x" data-close aria-label="Close">×</button><div class="pad"><h2>Import from another app</h2>
  <p class="note">Export your collection as a CSV file from Collectr, the TCGplayer app, another tracker or a spreadsheet, then open it here. Each row needs a card number (like OP01-016) or a TCGplayer product ID. A quantity column is used if there is one. Cards go into your ${esc((LANGS.find(l=>l[0]==S.lang)||[,''])[1])}; switch language first to import into another.</p>
- <div class="row wrow"><label class="btn">Choose CSV file<input type="file" accept=".csv,.txt,text/csv,text/plain" id="impCsv" hidden></label></div>
+ <div class="row brow"><label class="btn">Choose CSV file<input type="file" accept=".csv,.txt,text/csv,text/plain" id="impCsv" hidden></label></div>
  <textarea id="impTxt" placeholder="…or paste the CSV text here"></textarea>
- <div class="row wrow"><button class="btn alt" id="impCheck">Check it</button></div><div id="impRes"></div></div>`;
+ <div class="row brow"><button class="btn alt" id="impCheck">Check it</button></div><div id="impRes"></div></div>`;
  if(!dl.open)dl.showModal();
 }
 async function checkImport(){
@@ -1338,11 +1591,11 @@ async function checkImport(){
  ${m.bad.length?`<ul class="note badrows">${m.bad.slice(0,12).map(x=>`<li>${esc(x)}</li>`).join('')}${m.bad.length>12?`<li>…and ${m.bad.length-12} more</li>`:''}</ul>`:''}
  <label class="chk"><input type="radio" name="impMode" value="add" checked> Add these to the copies I already have</label>
  <label class="chk"><input type="radio" name="impMode" value="set"> Set my counts to the file's numbers</label>
- <div class="row wrow"><button class="btn" id="impGo">Import ${m.copies} cards</button></div>`;
+ <div class="row brow"><button class="btn" id="impGo">Import ${m.copies} cards</button></div>`;
 }
 function applyImport(){
  const m=S.imp;if(!m)return;const add=(document.querySelector('[name=impMode]:checked')||{}).value!=='set',now=Date.now();
- for(const [id,q] of Object.entries(m.got)){const k=key(id),o=S.col[k]||{};S.col[k]={...o,q:Math.min(999,(add?(o.q||0):0)+q),t:now}}
+ for(const [id,q] of Object.entries(m.got)){const k=key(id),o=S.col[k]||{};S.col[k]={...o,q:Math.min(maxQ(id),(add?(o.q||0):0)+q),t:now}}
  ls.set('glb.col',S.col);queueSync();renderSets();if(S.cur&&S.cards[S.cur]&&!S.q)drawSet();else if(S.cur=='__stats')openStats();
  $('#dlg').close();toast(`Imported ${m.copies} cards`);S.imp=null;
 }
@@ -1365,7 +1618,7 @@ document.addEventListener('click',e=>{
  if(t.dataset.meta){return t.hasAttribute('data-mv')?viewMeta(t.dataset.meta):copyMeta(t.dataset.meta)}
  if(t.dataset.scan!==undefined)return openScanner();
  if(t.id=='scanStart')return S.scanStream?stopCam():startCam();
- if(t.id=='scanGo'){const v=$('#scanNum').value.toUpperCase().trim(),f=findNums(v);return f.length?scanHit(f[0],false):toast('No card with that number')}
+ if(t.id=='scanGo')return lookupTyped();
  if(t.id=='impApp')return openImport();
  if(t.id=='impCheck')return checkImport();
  if(t.id=='impGo')return applyImport();
@@ -1379,7 +1632,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='scanNum')$('#scanGo').click()});
 window.glbToast=m=>toast(m);
-window.__glb2={lookalikes,bestMatch,printsOf,useMarket,BAN,isBanned,openWish,openScanner,openStats,openCard,qty,wished,openDeck,openDecks,$,matchImport,parseCSV,findNums,buyUrl,pidOf,ownByNum,wishList,setWish,metaView,copyMeta,deckPicture,readCard,getOcr,shareLink,parseBan,parseMetaList};
+window.__glb2={openSet,setQty,welcome,doSync,stopCam,lookalikes,bestMatch,printsOf,useMarket,BAN,isBanned,openWish,openScanner,openStats,openCard,qty,wished,openDeck,openDecks,$,matchImport,parseCSV,findNums,buyUrl,pidOf,ownByNum,wishList,setWish,metaView,copyMeta,deckPicture,getOcr,shareLink,parseBan,parseMetaList};
 
 
 /* ---------- starter decks: the boxed product, ownership, and every card inside ---------- */
@@ -1463,6 +1716,109 @@ document.addEventListener('click',e=>{
 
 document.addEventListener('click',e=>{if(S.cur=='__std'&&e.target.closest('[data-q],[data-tog]'))setTimeout(()=>{if(S.cur=='__std'&&!$('#dlg').open)openStarter(S.stg,true)},60)});
 Object.assign(window.__glb2,{openStarters,openStarter,stList,stCards,boxQ});
+/* ---------- your own fixes: remove wrong cards from a set, add missing ones, use your own pictures ---------- */
+S.ov=ls.get('glb.ov',{});S.upic={};S.base={};S.vw={};
+function saveOv(){ls.set('glb.ov',S.ov);queueSync()}
+const isHidden=id=>{const e=S.ov['h:'+key(id)];return!!(e&&e.v)};
+function customFor(pid){
+ const out=[];
+ for(const k in S.ov){if(!k.startsWith('a:'))continue;const e=S.ov[k];if(e.del||e.set!==pid||e.lang!==S.lang)continue;
+  out.push({id:e.id,name:e.name,rarity:e.rarity||'',category:e.category||'',colors:e.color?[e.color]:[],types:[],pack_id:pid,custom:1,img_full_url:''})}
+ return out.sort((a,b)=>a.id.localeCompare(b.id));
+}
+const viewOf=pid=>(S.base[S.lang+':'+pid]||[]).filter(c=>!isHidden(c.id)).concat(customFor(pid));
+const hiddenOf=pid=>(S.base[S.lang+':'+pid]||[]).filter(c=>isHidden(c.id));
+function refreshViews(){for(const pid in S.cards){const bk=S.lang+':'+pid;if(S.base[bk]){S.cards[pid]=S.vw[bk]=viewOf(pid)}}}
+function redraw(){renderSets();if(S.cur&&S.cards[S.cur]&&!S.q)drawSet();else if(S.cur=='__std')openStarter(S.stg,true);else if(S.cur=='__wish')openWish(true)}
+function hideCard(id,on){S.ov['h:'+key(id)]={v:on?1:0,t:Date.now()};saveOv();refreshViews();if($('#dlg').open)$('#dlg').close();redraw();toast(on?'Removed from this set. Find it again under the “Hidden” filter.':'Card is back in the set')}
+/* pictures you add are stored on this device and, with an account, in your cloud binder */
+async function loadPics(){for(const k in S.ov){if(!k.startsWith('p:')||!S.ov[k].v)continue;const pk=k.slice(2),d=await cget('upic:'+pk);if(d&&d.d)S.upic[pk]=d.d}}
+async function setPic(id,data){const k=key(id),t=Date.now();await cput('upic:'+k,{d:data,t});S.upic[k]=data;S.ov['p:'+k]={v:1,t};saveOv();refreshCard(id);if(S.cur=='__deck')drawDeck(true)}
+async function delPic(id){const k=key(id);await cput('upic:'+k,null);delete S.upic[k];S.ov['p:'+k]={v:0,t:Date.now()};saveOv();refreshCard(id)}
+/* turns any photo into a straight card picture (finds the card's edges when it can) */
+async function picFrom(file){
+ const img=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=URL.createObjectURL(file)});
+ if(!img)throw new Error('bad image');
+ const card=await cardFrom(img);return shotOf(card);
+}
+/* ----- add a card that is missing from a set ----- */
+function openAddCard(pre={}){
+ const dl=$('#dlg');dl.dataset.id='';
+ const sets=S.packs.filter(p=>!p.extra),cur=pre.set||(S.cards[S.cur]?S.cur:(sets[0]||{}).id);
+ S.newPic=pre.pic||null;
+ const guess=pre.num?cardByNum(pre.num):null;
+ dl.innerHTML=`<button class="x" data-close aria-label="Close">×</button><div class="pad"><h2>Add a card</h2>
+ <p class="note">For a card that’s missing or listed wrong. It’s added to your binder only.</p>
+ <div class="addc"><div class="addpic">${S.newPic?`<img src="${S.newPic}" alt="">`:'<span>No picture yet</span>'}<label class="btn alt">${S.newPic?'Change picture':'Add a picture'}<input type="file" accept="image/*" id="acPic" hidden></label></div>
+ <div class="addf">
+  <label for="acSet">Set</label><select id="acSet">${sets.map(p=>`<option value="${esc(p.id)}"${p.id==cur?' selected':''}>${esc((p.label?p.label+' · ':'')+p.title)}</option>`).join('')}</select>
+  <label for="acNum">Card number</label><input id="acNum" value="${esc(pre.num||'')}" placeholder="e.g. OP01-016" autocapitalize="characters">
+  <label for="acName">Name</label><input id="acName" value="${esc(guess?unent(guess.name):'')}" placeholder="Card name">
+  <div class="two"><div><label for="acRar">Rarity</label><select id="acRar">${['','C','UC','R','SR','SEC','L','SP','TR','P'].map(r=>`<option${guess&&rarityShort(guess.rarity)==r?' selected':''}>${r}</option>`).join('')}</select></div>
+  <div><label for="acCat">Type</label><select id="acCat">${['','Leader','Character','Event','Stage','DON!!'].map(r=>`<option${guess&&guess.category==r?' selected':''}>${r}</option>`).join('')}</select></div></div>
+  <p class="err" id="acErr" hidden></p>
+  <div class="row brow"><button class="btn" id="acSave">Add card</button></div></div></div></div>`;
+ if(!dl.open)dl.showModal();
+}
+async function saveAddCard(){
+ const name=$('#acName').value.trim(),n=$('#acNum').value.toUpperCase().replace(/\s+/g,'').trim(),set=$('#acSet').value,err=$('#acErr');
+ if(!name&&!n){err.hidden=false;err.textContent='Give the card a name or a number.';return}
+ const cid=Date.now().toString(36)+Math.random().toString(36).slice(2,5),id=(/^[A-Z]+\d*-\d{3}$/.test(n)?n:'X')+'_u'+cid;
+ S.ov['a:'+cid]={id,set,lang:S.lang,num:n,name:name||n,rarity:$('#acRar').value,category:$('#acCat').value,t:Date.now()};saveOv();
+ if(S.newPic)await setPic(id,S.newPic);
+ await loadCards(set);refreshViews();$('#dlg').close();
+ if(S.cur=='__scan'){toast('Card added to your binder');setQty(id,1)}else{openSet(set,true);toast('Card added')}
+}
+function deleteCustom(id){for(const k in S.ov)if(k.startsWith('a:')&&S.ov[k].id==id){S.ov[k]={...S.ov[k],del:1,t:Date.now()}}saveOv();setQty(id,0);refreshViews();$('#dlg').close();redraw();toast('Card deleted')}
+/* fix-it panel inside the card window */
+function fixPanel(c){
+ const has=!!S.upic[key(c.id)];
+ return`<details class="fix"${S.fixOpen?' open':''}><summary>Something wrong with this card?</summary>
+ <div class="row brow"><label class="btn alt">${has?'Change my picture':'Use my own picture'}<input type="file" accept="image/*" data-picfor="${esc(c.id)}" hidden></label>
+ ${has?`<button class="btn alt" data-picdel="${esc(c.id)}">Remove my picture</button>`:''}
+ ${c.custom?`<button class="btn alt" data-cdel="${esc(c.id)}">Delete this card</button>`:isHidden(c.id)?`<button class="btn alt" data-unhide="${esc(c.id)}">Put back in the set</button>`:`<button class="btn alt" data-hide="${esc(c.id)}">Remove from this set</button>`}</div>
+ <p class="note">These changes only affect your binder${S.acct?' and sync to your other devices':''}. Removed cards stay under the set’s “Hidden” filter in case you change your mind.</p></details>`;
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-hide],[data-unhide],[data-picdel],[data-cdel],#addCardBtn,#acSave');if(!t)return;
+ if(t.dataset.hide)return hideCard(t.dataset.hide,true);
+ if(t.dataset.unhide)return hideCard(t.dataset.unhide,false);
+ if(t.dataset.picdel)return delPic(t.dataset.picdel).then(()=>toast('Back to the normal picture'));
+ if(t.dataset.cdel)return deleteCustom(t.dataset.cdel);
+ if(t.id=='addCardBtn')return openAddCard({set:S.cur});
+ if(t.id=='acSave')return saveAddCard();
+});
+document.addEventListener('change',async e=>{
+ const t=e.target;
+ if(t.dataset.picfor&&t.files[0]){const id=t.dataset.picfor;toast('Straightening your photo…');try{const d=await picFrom(t.files[0]);await setPic(id,d);S.fixOpen=true;if($('#dlg').open)openCard(id);S.fixOpen=false;toast('Your photo is now this card’s picture')}catch{toast('That photo could not be used')}}
+ if(t.id=='acPic'&&t.files[0]){try{S.newPic=await picFrom(t.files[0]);const b=document.querySelector('.addpic');b.innerHTML=`<img src="${S.newPic}" alt=""><label class="btn alt">Change picture<input type="file" accept="image/*" id="acPic" hidden></label>`}catch{toast('That photo could not be used')}}
+});
+/* ----- syncing pictures: one small document per picture next to your binder ----- */
+const picUrl=k=>docUrl()+'/pics/'+encodeURIComponent(k.replace(/[^\w:.-]/g,'_'));
+async function syncPics(){
+ if(!S.acct||!FB_ON)return;
+ const sent=ls.get('glb.picSent',{}),auth={Authorization:'Bearer '+await token()};let changed=false;
+ for(const k in S.ov){
+  if(!k.startsWith('p:'))continue;const e=S.ov[k],pk=k.slice(2);if(sent[k]===e.t)continue;
+  if(e.v){
+   const loc=await cget('upic:'+pk);
+   if(loc&&loc.d&&loc.t>=e.t){
+    const r=await fetch(picUrl(pk),{method:'PATCH',headers:{...auth,'Content-Type':'application/json'},body:JSON.stringify({fields:{d:{stringValue:loc.d},t:{integerValue:String(loc.t)}}})});
+    if(r.status==403)return picRulesNote();if(!r.ok)continue;
+   }else{
+    const r=await fetch(picUrl(pk),{headers:auth});if(r.status==403)return picRulesNote();if(!r.ok)continue;
+    const j=await r.json(),d=j.fields&&j.fields.d&&j.fields.d.stringValue;if(!d)continue;
+    await cput('upic:'+pk,{d,t:e.t});S.upic[pk]=d;changed=true;
+   }
+  }else{const r=await fetch(picUrl(pk),{method:'DELETE',headers:auth});if(r.status==403)return picRulesNote();delete S.upic[pk];changed=true}
+  sent[k]=e.t;ls.set('glb.picSent',sent);
+ }
+ if(changed)redraw();
+}
+function picRulesNote(){if(!S.picNoted){S.picNoted=1;console.warn('Picture sync needs the updated Firestore rules (see SETUP-ACCOUNTS.md)')}}
+loadPics().then(()=>{if(Object.keys(S.upic).length)redraw()});
+Object.assign(window.__glb2,{hideCard,setPic,delPic,openAddCard,isHidden,viewOf,hiddenOf,parseTyped,lookupTyped,identify,cardFrom,findQuad,getCV,readNum,partialNums,syncPics,scanHit,S});
+
 /* ---------- accounts & sync (Firebase: free email sign-in + database) ---------- */
 let syncT=null,syncing=false;
 const FB_ON=!!(FIREBASE.apiKey&&FIREBASE.projectId);
@@ -1487,12 +1843,12 @@ async function pull(){
  const r=await fetch(docUrl(),{headers:{Authorization:'Bearer '+await token()}});
  if(r.status==404)return{col:{},ut:null};
  if(!r.ok)throw new Error('DB '+r.status);
- const j=await r.json();let col={},decks={};try{const o=JSON.parse(j.fields.data.stringValue);col=o.col||{};decks=o.decks||{}}catch{}
- return{col,decks,ut:j.updateTime,name:j.fields.name&&j.fields.name.stringValue};
+ const j=await r.json();let col={},decks={},ov={};try{const o=JSON.parse(j.fields.data.stringValue);col=o.col||{};decks=o.decks||{};ov=o.ov||{}}catch{}
+ return{col,decks,ov,ut:j.updateTime,name:j.fields.name&&j.fields.name.stringValue};
 }
-async function push(col,ut,decks){
+async function push(col,ut,decks,ov){
  const q=ut?'?currentDocument.updateTime='+encodeURIComponent(ut):'?currentDocument.exists=false';
- const body={fields:{data:{stringValue:JSON.stringify({v:1,col,decks:decks||{}})},name:{stringValue:S.acct.name||''},email:{stringValue:S.acct.email||''},updated:{timestampValue:new Date().toISOString()}}};
+ const body={fields:{data:{stringValue:JSON.stringify({v:1,col,decks:decks||{},ov:ov||{}})},name:{stringValue:S.acct.name||''},email:{stringValue:S.acct.email||''},updated:{timestampValue:new Date().toISOString()}}};
  const r=await fetch(docUrl()+q,{method:'PATCH',headers:{Authorization:'Bearer '+await token(),'Content-Type':'application/json'},body:JSON.stringify(body)});
  if(r.status==400||r.status==404||r.status==409)return false; // someone else saved first: pull again
  if(!r.ok)throw new Error('DB '+r.status);return true;
@@ -1504,13 +1860,13 @@ async function doSync(manual){
   let done=false;
   for(let i=0;i<4&&!done;i++){
    const rem=await pull();if(rem.name&&!S.acct.name){S.acct.name=rem.name;ls.set('glb.acct',S.acct);applyAcctBtn()}const merged=merge(S.col,rem.col);
-   const mdecks=merge(S.decks||{},rem.decks||{});
-   const before=JSON.stringify(S.col)+JSON.stringify(S.decks);S.col=merged;ls.set('glb.col',S.col);S.decks=mdecks;ls.set('glb.decks',S.decks);
-   const ok=JSON.stringify(merged)===JSON.stringify(rem.col)&&JSON.stringify(mdecks)===JSON.stringify(rem.decks||{})&&rem.ut?true:await push(merged,rem.ut,mdecks);
-   if(ok){done=true;if(before!==JSON.stringify(merged)+JSON.stringify(mdecks)){renderSets();if(S.cur=='__deck')drawDeck(true);else if(S.cur=='__decks')openDecks();else if(S.cur&&S.cur!=='__stats'&&S.cards[S.cur]&&!S.q)drawSet()}}
+   const mdecks=merge(S.decks||{},rem.decks||{}),mov=merge(S.ov||{},rem.ov||{}),ovChanged=JSON.stringify(mov)!==JSON.stringify(S.ov);S.ov=mov;ls.set('glb.ov',S.ov);
+   const before=JSON.stringify(S.col)+JSON.stringify(S.decks);S.col=merged;capCol();ls.set('glb.col',S.col);S.decks=mdecks;ls.set('glb.decks',S.decks);
+   const ok=JSON.stringify(merged)===JSON.stringify(rem.col)&&JSON.stringify(mdecks)===JSON.stringify(rem.decks||{})&&JSON.stringify(mov)===JSON.stringify(rem.ov||{})&&rem.ut?true:await push(merged,rem.ut,mdecks,mov);
+   if(ok){done=true;if(ovChanged){refreshViews();loadPics()}if(ovChanged||before!==JSON.stringify(merged)+JSON.stringify(mdecks)){renderSets();if(S.cur=='__deck')drawDeck(true);else if(S.cur=='__decks')openDecks();else if(S.cur&&S.cur!=='__stats'&&S.cards[S.cur]&&!S.q)drawSet()}}
   }
   if(!done)throw new Error('DB conflict');
-  S.last=Date.now();ls.set('glb.last',S.last);ls.set('glb.pending',0);dot('ok');
+  S.last=Date.now();ls.set('glb.last',S.last);ls.set('glb.pending',0);dot('ok');syncPics().catch(()=>{});
   if(manual)toast('Synced');
  }catch(e){dot('err');const m=authMsg(e);if(/sign in again/i.test(m)){toast(m);}else if(manual)toast('Sync failed. '+m)}
  syncing=false;
@@ -1518,7 +1874,7 @@ async function doSync(manual){
 
 /* ---------- first-launch welcome ---------- */
 function welcome(step='home',msg=''){
- const w=$('#welcome');w.hidden=false;document.body.classList.add('wl');buildWall();
+ const w=$('#welcome');w.hidden=false;document.body.classList.add('wl');buildWall();musStart();
  const field=(id,lbl,type,ac,ph='')=>`<label for="${id}">${lbl}</label><input id="${id}" type="${type}" autocomplete="${ac}" placeholder="${ph}" ${type=='email'?'inputmode="email" autocapitalize="off"':''}>`;
  const back=`<button type="button" class="link" data-w="home">← Back</button>`;
  const err=msg?`<p class="err" role="alert">${esc(msg)}</p>`:'';
@@ -1547,7 +1903,47 @@ function buildWall(){
  for(let r=0;r<rows;r++){const set=urls.slice(r*per,r*per+per);const cards=set.concat(set).map(u=>`<div class="wc"><img src="${esc(im(u,200))}" alt="" decoding="async" onload="this.classList.add('in')" onerror="this.parentNode.remove()"></div>`).join('');h+=`<div class="wrow${r%2?' r':''}" style="--d:${70+r*9}s;animation-delay:-${(r*13)%40}s">${cards}</div>`}
  w.innerHTML=h;
 }
-function closeWelcome(){$('#welcome').hidden=true;document.body.classList.remove('wl');const w=$('#welcome .wall');if(w)w.innerHTML=''}
+
+/* ---------- welcome-screen music: plays only on the sign-in screen, shuffled, looping ---------- */
+const SONGS=[['music/we-are.mp3','We Are!'],['music/pirate-rap.mp3','Pirate Rap'],['music/binks-brew.mp3',"Binks' Brew"]];
+const mus={a:null,order:[],i:-1,on:false,wait:null,fade:null};
+function musShuffle(last){const o=SONGS.map((_,i)=>i);for(let i=o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}if(o.length>1&&o[0]===last)o.push(o.shift());return o}
+function musNext(){
+ if(!mus.on)return;
+ if(++mus.i>=mus.order.length){mus.order=musShuffle(mus.order[mus.order.length-1]);mus.i=0} // new random order each time round, never the same song twice in a row
+ const [src,name]=SONGS[mus.order[mus.i]];mus.a.src=src;mus.a.volume=ls.get('glb.vol',.6);
+ mus.a.play().then(()=>musUi(name)).catch(()=>musWaitTap(name));
+}
+function musWaitTap(name){ // browsers only allow sound after the first tap
+ musUi(name,true);if(mus.wait)return;
+ mus.wait=e=>{if(e&&e.target&&e.target.closest&&e.target.closest('#musBtn'))return;document.removeEventListener('pointerdown',mus.wait,true);document.removeEventListener('keydown',mus.wait,true);mus.wait=null;if(mus.on&&!ls.get('glb.mute',false))mus.a.play().then(()=>musUi(name)).catch(()=>{})};
+ document.addEventListener('pointerdown',mus.wait,true);document.addEventListener('keydown',mus.wait,true);
+}
+function musUi(name,paused){
+ let b=$('#musBtn');if(!b){b=document.createElement('button');b.id='musBtn';b.type='button';$('#welcome').appendChild(b)}
+ const m=ls.get('glb.mute',false);
+ b.innerHTML=`<span class="mi">${m?'🔇':'♪'}</span><span class="mt">${m?'Music off':paused?'Tap anywhere for music':esc(name||'')}</span>`;
+ b.setAttribute('aria-label',m?'Turn music on':'Turn music off');b.classList.toggle('off',m);
+}
+function musStart(){
+ if(mus.on)return;mus.on=true;clearInterval(mus.fade);
+ if(!mus.a){mus.a=new Audio();mus.a.preload='auto';mus.a.addEventListener('ended',musNext);mus.a.addEventListener('error',()=>{if(!mus.on||!mus.a.getAttribute('src'))return;mus.bad=(mus.bad||0)+1;if(mus.bad<SONGS.length*2)musNext();else{const b=$('#musBtn');if(b)b.remove()}});mus.a.addEventListener('playing',()=>{mus.bad=0})}
+ mus.order=musShuffle();mus.i=-1;
+ if(ls.get('glb.mute',false)){musUi('');return}
+ musNext();
+}
+function musStop(){
+ mus.on=false;const b=$('#musBtn');if(b)b.remove();if(!mus.a||mus.a.paused)return;
+ const a=mus.a;clearInterval(mus.fade);mus.fade=setInterval(()=>{a.volume=Math.max(0,a.volume-.06);if(a.volume<=0){clearInterval(mus.fade);a.pause();a.removeAttribute('src');a.load()}},60); // gentle fade out
+}
+document.addEventListener('click',e=>{
+ if(!e.target.closest||!e.target.closest('#musBtn'))return;e.stopPropagation();
+ const m=!ls.get('glb.mute',false);ls.set('glb.mute',m);
+ if(m){mus.a&&mus.a.pause();musUi('')}else{if(mus.a&&mus.a.src&&mus.i>=0){mus.a.volume=ls.get('glb.vol',.6);mus.a.play().then(()=>musUi(SONGS[mus.order[mus.i]][1])).catch(()=>{})}else musNext()}
+},true);
+
+window.__mus=mus;
+function closeWelcome(){musStop();$('#welcome').hidden=true;document.body.classList.remove('wl');const w=$('#welcome .wall');if(w)w.innerHTML=''}
 async function afterSignIn(isNew){
  const local=Object.keys(S.col).length;
  ls.set('glb.setup','account');closeWelcome();applyAcctBtn();
@@ -1562,7 +1958,9 @@ document.addEventListener('submit',e=>{
  if(f.id=='fSignin')busy(f,async()=>{try{const j=await idt('accounts:signInWithPassword',{email,password:pass,returnSecureToken:true});setAcct(j);await afterSignIn(false)}catch(x){welcome('signin',authMsg(x));$('#wEmail').value=email}});
  if(f.id=='fReset')busy(f,async()=>{try{await idt('accounts:sendOobCode',{requestType:'PASSWORD_RESET',email});welcome('sent')}catch(x){welcome('reset',authMsg(x));$('#wEmail').value=email}});
 });
-function applyAcctBtn(){const b=$('#syncBtn');b.querySelector('.t').textContent=S.acct?(S.acct.name||'Account'):'Offline mode';b.title=S.acct?'Signed in as '+S.acct.email:'Using offline mode'}
+function sideAcct(){return S.acct?`<div class="sideacct"><div class="note">Signed in as</div><b>${esc(S.acct.name||S.acct.email)}</b>${S.acct.name?`<div class="note em">${esc(S.acct.email)}</div>`:''}<button class="btn alt" id="sideOut">Sign out / switch account</button></div>`:FB_ON?`<div class="sideacct"><div class="note">Using offline mode</div><button class="btn alt" id="sideIn">Sign in or make an account</button></div>`:'';}
+function updSideAcct(){const el=$('.sideacct');if(el)el.outerHTML=sideAcct()}
+function applyAcctBtn(){updSideAcct();const b=$('#syncBtn');b.querySelector('.t').textContent=S.acct?(S.acct.name||'Account'):'Offline mode';b.title=S.acct?'Signed in as '+S.acct.email:'Using offline mode'}
 
 /* ---------- account screen ---------- */
 function openSync(confirm){
@@ -1570,40 +1968,43 @@ function openSync(confirm){
  const a=S.acct,pend=ls.get('glb.pending',0);
  const top=a?`<h2>${esc(a.name||'Your account')}</h2><p class="note">Signed in as <b>${esc(a.email)}</b>. Your binder saves to your account automatically and shows on every device you sign in on${pend&&!navigator.onLine?' · <b>changes waiting to sync when you\'re back online</b>':''}.</p>
   <p class="note">${S.last?'Last synced '+new Date(S.last).toLocaleString():'Not synced yet'}</p>
-  <div class="row"><button class="btn" id="syncNow">Sync now</button>${confirm=='out'?'<button class="btn red" id="outYes">Sign out of this device</button><button class="btn alt" id="acctBack">Cancel</button>':'<button class="btn alt" id="outAsk">Sign out</button>'}</div>
-  ${confirm=='out'?'<p class="note">Your cards stay safe in your account. This device will forget them until you sign in again.</p>':''}`
+  <div class="row"><button class="btn" id="syncNow">Sync now</button>${confirm=='out'?'<button class="btn red" id="outYes">Sign out</button><button class="btn alt" id="acctBack">Cancel</button>':confirm=='outwarn'?'<button class="btn red" id="outForce">Sign out anyway</button><button class="btn alt" id="acctBack">Cancel</button>':'<button class="btn alt" id="outAsk">Sign out / switch account</button>'}</div>
+  ${confirm=='out'?'<p class="note">Your cards stay safe in your account. This device will forget them until you sign in again, and you go back to the sign-in screen so someone else can sign in.</p>':''}${confirm=='outwarn'?`<p class="err" role="alert">${ls.get('glb.pending',0)||'Some'} change${ls.get('glb.pending',0)==1?' hasn\'t':'s haven\'t'} reached your account yet because there's no internet. Signing out now loses ${ls.get('glb.pending',0)==1?'it':'them'}. Connect and tap Sync now first, or sign out anyway.</p>`:''}`
  :`<h2>Offline mode</h2><p class="note">Your binder is saved on this device only.${FB_ON?' Make a free account to back it up and use it on your other devices. Everything you\'ve added so far comes with you.':''}</p>
   ${FB_ON?'<div class="row"><button class="btn" id="toSignup">Create a free account</button><button class="btn alt" id="toSignin">Sign in</button></div>':''}`;
  const danger=a?`<details class="danger"><summary>Delete account</summary><p class="note">This permanently deletes your account and the binder saved in it. Cards on this device are removed too.</p>${confirm=='del'?'<button class="btn red" id="delYes">Yes, delete my account forever</button> <button class="btn alt" id="acctBack">Cancel</button>':'<button class="btn red" id="delAsk">Delete my account</button>'}</details>`:'';
  d.innerHTML=`<button class="x" data-close aria-label="Close">×</button><div class="pad">${top}
  <hr><h2>Backup</h2><p class="note">Copy this text to keep a backup, or paste one and press Import. Imports add to what you have.</p>
- <textarea id="bk">${esc(JSON.stringify({col:S.col,decks:S.decks}))}</textarea>
+ <textarea id="bk">${esc(JSON.stringify({col:S.col,decks:S.decks,ov:S.ov}))}</textarea>
  <div class="row"><button class="btn alt" id="cpBk">Copy</button><button class="btn alt" id="impBk">Import</button><button class="btn alt" id="dlBk">Download file</button><label class="btn alt" style="display:grid;place-items:center;margin:0;color:var(--ink)">Open file<input type="file" id="fBk" accept=".json,application/json" hidden></label></div>${danger}</div>`;
  if(!d.open)d.showModal();
  if(confirm=='del')d.querySelector('details').open=true;
 }
-function forget(){S.acct=null;S.col={};S.last=0;S.decks={};for(const k of ['glb.acct','glb.col','glb.decks','glb.setup','glb.pending','glb.last'])try{localStorage.removeItem(k)}catch{};dot('');applyAcctBtn();renderSets();if(S.cur&&S.cards[S.cur]&&S.cur!=='__stats')drawSet();$('#dlg').close();welcome()}
+function forget(){$('#side').classList.remove('open');if(S.scanStream)stopCam();S.acct=null;S.col={};S.last=0;S.decks={};S.ov={};S.upic={};refreshViews();for(const k of ['glb.acct','glb.col','glb.decks','glb.ov','glb.picSent','glb.setup','glb.pending','glb.last'])try{localStorage.removeItem(k)}catch{};dot('');applyAcctBtn();renderSets();if(S.cur&&S.cards[S.cur]&&!String(S.cur).startsWith('__'))drawSet();else{const f=S.packs.find(p=>!p.extra)||S.packs[0];if(f)openSet(f.id);else $('#main').innerHTML=''}$('#dlg').close();welcome()}
 async function deleteAccount(){
  if(!navigator.onLine)return toast('Connect to the internet to delete your account');
  try{const t=await token();await fetch(docUrl(),{method:'DELETE',headers:{Authorization:'Bearer '+t}});await idt('accounts:delete',{idToken:t});forget();toast('Your account was deleted')}
  catch(e){toast(authMsg(e))}
 }
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-w],#wOffline,#syncNow,#outAsk,#outYes,#acctBack,#delAsk,#delYes,#toSignup,#toSignin');if(!t)return;
+ const t=e.target.closest('[data-w],#wOffline,#syncNow,#outAsk,#outYes,#outForce,#sideOut,#sideIn,#acctBack,#delAsk,#delYes,#toSignup,#toSignin');if(!t)return;
  if(t.dataset.w)return welcome(t.dataset.w);
  switch(t.id){
   case'wOffline':ls.set('glb.setup','offline');closeWelcome();applyAcctBtn();toast('Offline mode · your binder stays on this device');break;
   case'syncNow':doSync(true).then(()=>{if($('#dlg').open)openSync()});break;
   case'outAsk':openSync('out');break;
   case'acctBack':openSync();break;
-  case'outYes':doSync().finally(forget);break;
+  case'outYes':doSync().finally(()=>{if(ls.get('glb.pending',0)>0)openSync('outwarn');else{forget();toast('Signed out')}});break;
+   case'outForce':forget();toast('Signed out');break;
+   case'sideOut':openSync('out');break;
+   case'sideIn':$('#side').classList.remove('open');welcome('signin');break;
   case'delAsk':openSync('del');break;
   case'delYes':deleteAccount();break;
   case'toSignup':$('#dlg').close();welcome('signup');break;
   case'toSignin':$('#dlg').close();welcome('signin');break;
  }
 });
-function importText(t){try{const o=JSON.parse(t);S.col=merge(S.col,o.col||(o.decks?{}:o));ls.set('glb.col',S.col);if(o.decks){S.decks=merge(S.decks,o.decks);ls.set('glb.decks',S.decks)}renderSets();if(S.cur&&S.cards[S.cur])drawSet();queueSync();toast('Imported')}catch{toast('That backup could not be read')}}
+function importText(t){try{const o=JSON.parse(t);S.col=merge(S.col,o.col||(o.decks?{}:o));capCol();ls.set('glb.col',S.col);if(o.decks){S.decks=merge(S.decks,o.decks);ls.set('glb.decks',S.decks)}if(o.ov){S.ov=merge(S.ov,o.ov);ls.set('glb.ov',S.ov);refreshViews()}renderSets();if(S.cur&&S.cards[S.cur])drawSet();queueSync();toast('Imported')}catch{toast('That backup could not be read')}}
 
 /* ---------- misc ---------- */
 const ICONS={dark:'<svg width="18" height="18" viewBox="0 0 18 18"><path d="M14.5 11.5A6.5 6.5 0 0 1 6.5 3.5a6.5 6.5 0 1 0 8 8z" fill="currentColor"/></svg>',light:'<svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="3.6" fill="currentColor"/><path d="M9 1v2.4M9 14.6V17M1 9h2.4M14.6 9H17M3.3 3.3l1.7 1.7M13 13l1.7 1.7M3.3 14.7L5 13M13 5l1.7-1.7" stroke="currentColor" stroke-width="1.8"/></svg>',auto:'<svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 2a7 7 0 0 1 0 14z" fill="currentColor"/></svg>'};
@@ -1647,7 +2048,7 @@ document.addEventListener('click',e=>{
   case'ownAll':{const l=applyFilters(S.cards[S.cur]||[]);const now=Date.now();for(const c of l)if(!qty(c.id))S.col[key(c.id)]={...(S.col[key(c.id)]||{}),q:1,t:now};ls.set('glb.col',S.col);drawSet();renderSets();queueSync();toast('Marked '+l.length+' cards as owned');break}
   case'cpBk':navigator.clipboard.writeText($('#bk').value).then(()=>toast('Copied'),()=>{$('#bk').select();toast('Select all and copy')});break;
   case'impBk':importText($('#bk').value);break;
-  case'dlBk':{if(window.AndroidBridge){AndroidBridge.share(JSON.stringify({col:S.col,decks:S.decks}));break}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({col:S.col,decks:S.decks})],{type:'application/json'}));a.download='grand-line-binder-backup.json';a.click();break}
+  case'dlBk':{if(window.AndroidBridge){AndroidBridge.share(JSON.stringify({col:S.col,decks:S.decks,ov:S.ov}));break}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({col:S.col,decks:S.decks,ov:S.ov})],{type:'application/json'}));a.download='grand-line-binder-backup.json';a.click();break}
  }
 });
 document.addEventListener('change',e=>{
@@ -1660,7 +2061,7 @@ document.addEventListener('change',e=>{
 $('#dlg').addEventListener('click',e=>{if(e.target==$('#dlg'))$('#dlg').close()});
 let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>search(e.target.value),200)});
 $('#q').addEventListener('keydown',e=>{if(e.key=='Escape'){e.target.value='';search('')}});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){doSync();checkUpdates()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mus.a&&!mus.a.paused){mus.a.pause();mus.bg=1}if(S.scanStream){stopCam();}}else{if(mus.bg&&mus.on&&!ls.get('glb.mute',false))mus.a.play().catch(()=>{});mus.bg=0;doSync();checkUpdates()}});
 
 const narrow=matchMedia('(max-width:420px)');
 function langOpts(){$('#lang').innerHTML=LANGS.map(([v,n])=>`<option value="${v}"${v==S.lang?' selected':''}>${esc(narrow.matches?n.replace(' cards','').replace('English (Asia)','EN Asia').replace('Chinese (Taiwan)','Chinese TW').replace('Chinese (Hong Kong)','Chinese HK'):n)}</option>`).join('')}
