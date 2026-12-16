@@ -53,6 +53,7 @@ select.hbtn{appearance:none;padding-right:14px}
 .wbox .link{color:#f6c343}
 @media(max-width:600px){.wall{--cw:92px;gap:12px}.wrow{gap:12px}.wbox{padding:22px 16px}}
 #welcome[hidden]{display:none}
+.bigimg{position:relative;display:grid}.bigimg>img{grid-area:1/1;width:100%}.bigimg .hi{opacity:0;transition:opacity .2s}.bigimg .hi.ok{opacity:1}.bigimg .lo:not([src]){visibility:hidden}
 #musBtn{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:2;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);padding:8px 14px 8px 10px;border-radius:999px;background:rgba(7,14,34,.72);border:1px solid rgba(246,195,67,.45);color:#f6c343;font:600 13px/1.2 inherit;backdrop-filter:blur(6px);cursor:pointer}
 #musBtn .mi{font-size:17px;width:20px;text-align:center}
 #musBtn .mt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -332,8 +333,10 @@ dialog::backdrop{background:rgba(3,8,20,.75)}
 {
 /* App owner: paste your free Firebase project's Web API key and project ID here (see SETUP-ACCOUNTS.md). Leave blank for offline-only. */
 /* App version: bump this for every release (major.minor.patch). The Android build reads it from here. */
-const APP_VERSION='1.6.2';
+const APP_VERSION='1.7.1';
 const CHANGELOG=[
+ ['1.7.1','2026-12-15',['Faster pictures: cards you have seen before show right away instead of waiting behind new downloads','Tapping a card shows its picture at once and sharpens it a moment later; the card you tapped loads before anything else','Pictures start loading a little further ahead as you scroll']],
+ ['1.7.0','2026-12-15',['The phone\'s Back button now goes back a page (closes a window or the side menu first) instead of closing the app; it only leaves the app from your first page','Browser Back and the Esc key do the same on a computer','Back on the sign-in or create-account form returns to the welcome screen']],
  ['1.6.2','2026-12-15',['Fixed: the scanner said it added a copy when you already had 4','Fixed: sign-in music kept playing after switching to another app; it now pauses and picks up again when you come back','Fixed: signing out now turns the camera off and doesn\'t leave the last person\'s decks or wishlist on screen','The camera also turns off when you leave the app']],
  ['1.6.1','2026-12-15',['New "Sign out / switch account" button at the bottom of the side menu, showing who is signed in','Signing out takes you back to the sign-in screen so someone else can sign in','Warns you before signing out if your latest changes haven\'t reached your account yet']],
  ['1.6.0','2026-12-15',['Music on the sign-in screen: We Are!, Pirate Rap and Binks\' Brew play in a random order and keep looping','Tap the ♪ button in the corner to turn the music off or on (the app remembers); it fades out when you go into your binder']],
@@ -384,8 +387,18 @@ async function imgBlob(src,save=true){
  return null;
 }
 let active=0;const queue=[];
-function pump(){while(active<6&&queue.length){const el=queue.shift();if(!el.isConnected)continue;active++;showImg(el).finally(()=>{active--;pump()})}}
-async function showImg(el){
+/* pictures already saved on the device show at once; only real downloads wait in line (8 at a time),
+   and the picture you tapped (card window) jumps to the front */
+const urgentQ=[];
+function pump(){while(active<8&&(urgentQ.length||queue.length)){const el=urgentQ.length?urgentQ.shift():queue.pop();if(!el.isConnected)continue;active++;netImg(el).finally(()=>{active--;pump()})}} // newest first: what's on screen now beats what you scrolled past
+async function showImg(el,urgent){
+ const src=el.dataset.src;if(!src)return;
+ if(urls.has(src)){el.src=urls.get(src);return}
+ const hit=await cget(src,'img');
+ if(hit){const u=URL.createObjectURL(hit);urls.set(src,u);el.src=u;return}
+ if(urgent){netImg(el);return}queue.push(el);pump(); // the card you tapped never waits for a free slot
+}
+async function netImg(el){
  const src=el.dataset.src;if(!src)return;
  if(urls.has(src)){el.src=urls.get(src);return}
  const b=await imgBlob(src);
@@ -393,8 +406,11 @@ async function showImg(el){
  else if(navigator.onLine){el.src=src}       // let the browser try directly (fallbacks in imgFail)
  else{el.style.opacity=0;el.dataset.wait=1}   // offline and not saved yet: try again when back online
 }
-const io='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);queue.push(e.target)}pump()},{rootMargin:'400px'}):null;
-function watchImgs(root=document){root.querySelectorAll('img[data-src]:not([data-iw])').forEach(el=>{el.dataset.iw=1;io?io.observe(el):(queue.push(el),pump())})}
+// pictures inside the scrolling card area start loading about a screen before they scroll into view
+const ioCb=(es,o)=>{for(const e of es)if(e.isIntersecting){o.unobserve(e.target);showImg(e.target,!!e.target.closest('dialog'))}};
+const io='IntersectionObserver' in window?new IntersectionObserver(ioCb,{rootMargin:'600px'}):null;
+let ioMain=null;function ioFor(el){const m=document.getElementById('main');if(!m||!m.contains(el)||!io)return io;if(!ioMain||ioMain.root!==m)ioMain=new IntersectionObserver(ioCb,{root:m,rootMargin:'900px 0px'});return ioMain}
+function watchImgs(root=document){root.querySelectorAll('img[data-src]:not([data-iw])').forEach(el=>{el.dataset.iw=1;if(el.closest('dialog')||!io)showImg(el,true);else ioFor(el).observe(el)})}
 new MutationObserver(()=>watchImgs()).observe(document.documentElement,{childList:true,subtree:true});
 
 async function net(path){
@@ -427,6 +443,51 @@ function setQty(id,n){
 window.addEventListener('pagehide',()=>ls.set('glb.col',S.col));
 document.addEventListener('click',e=>{const sm=e.target.closest&&e.target.closest('.sgrp>summary');if(!sm)return;const d=sm.parentNode;S.gopen=S.gopen||ls.get('glb.gopen',{});S.gopen[d.dataset.g]=d.open?0:1;ls.set('glb.gopen',S.gopen)},true); // remember the drop-downs you open
 capCol(); // trims any card saved above the limit by an older version
+
+/* ---------- Back button: step back through the pages you visited (phone Back, browser Back, Esc) ---------- */
+const NAV={stack:[],now:null,busy:false};
+function navWrap(name,fn,isRefresh){
+ return function(...a){
+  if(!NAV.busy&&!isRefresh(a)){
+   const k=name+'|'+JSON.stringify(a);
+   if(NAV.now&&NAV.now.k!==k&&!(NAV.now.name=='pickLeader'&&name=='openDeck')){NAV.stack.push(NAV.now);if(NAV.stack.length>40)NAV.stack.shift();navPushHist()}
+   NAV.now={k,name,a};
+  }
+  return fn.apply(this,a);
+ };
+}
+const NAVF={};
+openSet=NAVF.openSet=navWrap('openSet',openSet,a=>!!a[1]&&NAV.now&&NAV.now.name=='openSet'&&NAV.now.a[0]==a[0]);
+openStats=NAVF.openStats=navWrap('openStats',openStats,()=>false);
+openDecks=NAVF.openDecks=navWrap('openDecks',openDecks,()=>false);
+pickLeader=NAVF.pickLeader=navWrap('pickLeader',pickLeader,()=>false);
+openDeck=NAVF.openDeck=navWrap('openDeck',openDeck,a=>NAV.now&&NAV.now.name=='openDeck'&&NAV.now.a[0]==a[0]);
+openWish=NAVF.openWish=navWrap('openWish',openWish,a=>!!a[0]);
+openScanner=NAVF.openScanner=navWrap('openScanner',openScanner,()=>false);
+openStarters=NAVF.openStarters=navWrap('openStarters',openStarters,a=>!!a[0]);
+openStarter=NAVF.openStarter=navWrap('openStarter',openStarter,a=>!!a[1]);
+function navPushHist(){try{history.pushState({glb:NAV.stack.length},'')}catch{}}
+function navReset(){NAV.stack=[];NAV.now=null}
+// returns 1 when Back was used inside the app, 0 when there is nothing left to go back to
+function glbBack(){
+ const d=$('#dlg');if(d&&d.open){d.close();return 1}
+ const sd=$('#side');if(sd&&sd.classList.contains('open')){sd.classList.remove('open');return 1}
+ const w=$('#welcome');if(w&&!w.hidden){const step=w.dataset.step||'home';if(step!=='home'){welcome('home');return 1}return 0}
+ if(S.q&&S.q.trim()){$('#q').value='';search('');return 1}
+ if(S.cur=='__scan'&&S.scanStream)stopCam();
+ const prev=NAV.stack.pop();
+ if(!prev)return 0;
+ if(S.cur=='__scan'&&S.scanStream)stopCam();
+ NAV.busy=true;NAV.now=prev;
+ try{NAVF[prev.name].apply(null,prev.a)}finally{NAV.busy=false}
+ $('#main').scrollTop=0;
+ return 1;
+}
+window.glbBack=glbBack;
+// browser Back button and phone-browser back gesture use the same steps
+addEventListener('popstate',()=>{if(glbBack())navPushHist()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!e.defaultPrevented&&!$('#dlg').open&&!(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)))glbBack()});
+
 function updateRows(id){
  clearTimeout(S.grT);S.grT=setTimeout(()=>{for(const d of document.querySelectorAll('.sgrp')){let o=0,t=0;for(const p of S.packs)if(p.g==d.dataset.g){const c=countSet(p.id);if(c){o+=c[0];t+=c[1]}}const m=d.querySelector('.gmeta');if(m&&t)m.textContent=m.textContent.replace(/ · <?\d+%$/,'')+' · '+(o&&o/t<.01?'<1':Math.round(o/t*100))+'%'}},200);
  for(const pid in S.cards){if(!S.cards[pid].some(c=>c.id==id))continue;const b=document.querySelector('.set[data-set="'+CSS.escape(pid)+'"]');if(!b)continue;const c=countSet(pid);b.querySelector('.note').textContent=c[0]+' / '+c[1];const i=b.querySelector('.bar i');if(i)i.style.width=Math.round(c[0]/c[1]*100)+'%'}
@@ -818,7 +879,7 @@ function openCard(id){
  const kv=[['Card',c.id],['Rarity',c.rarity],['Type',c.category],['Color',(c.colors||[]).join(' / ')],['Cost',c.cost],['Power',c.power],['Counter',c.counter],['Attribute',(c.attributes||[]).join(', ')]].filter(x=>x[1]!=null&&x[1]!=='');
  d.dataset.id=id;
  const up=S.upic[key(id)];
- d.innerHTML=`<button class="x" data-close aria-label="Close">×</button><div class="dlg"><div>${up?`<img src="${up}" alt="${esc(unent(c.name))}">`:c.img_full_url||c.img_url?`<img data-src="${esc(im(c.img_full_url||c.img_url,640))}" data-o="${esc(c.img_full_url||c.img_url)}" alt="${esc(unent(c.name))}" onerror="imgFail(this)">`:'<div class="nopic">No picture yet</div>'}</div>
+ d.innerHTML=`<button class="x" data-close aria-label="Close">×</button><div class="dlg"><div>${up?`<img src="${up}" alt="${esc(unent(c.name))}">`:c.img_full_url||c.img_url?`<div class="bigimg">${urls.has(im(c.img_full_url||c.img_url,330))?`<img class="lo" src="${urls.get(im(c.img_full_url||c.img_url,330))}" alt="">`:`<img class="lo" data-src="${esc(im(c.img_full_url||c.img_url,330))}" alt="">`}<img class="hi" data-src="${esc(im(c.img_full_url||c.img_url,640))}" data-o="${esc(c.img_full_url||c.img_url)}" alt="${esc(unent(c.name))}" onload="this.classList.add('ok')" onerror="imgFail(this)"></div>`:'<div class="nopic">No picture yet</div>'}</div>
  <div><div class="note">${esc(pack?(pack.label||'')+' · '+pack.title:'')}</div><h2>${esc(unent(c.name))}</h2><div class="note">${esc((c.types||[]).join(' / '))}</div>
  <div class="kv">${kv.map(([k,v])=>`<div><small>${k}</small>${esc(v)}</div>`).join('')}</div>
  ${c.effect?`<div class="eff">${esc(unent(c.effect))}</div>`:''}${priceTable(c)}${c.trigger?`<div class="eff" style="margin-top:8px"><b>Trigger</b> ${esc(unent(c.trigger))}</div>`:''}
@@ -1874,7 +1935,7 @@ async function doSync(manual){
 
 /* ---------- first-launch welcome ---------- */
 function welcome(step='home',msg=''){
- const w=$('#welcome');w.hidden=false;document.body.classList.add('wl');buildWall();musStart();
+ const w=$('#welcome');w.hidden=false;w.dataset.step=step;document.body.classList.add('wl');buildWall();musStart();
  const field=(id,lbl,type,ac,ph='')=>`<label for="${id}">${lbl}</label><input id="${id}" type="${type}" autocomplete="${ac}" placeholder="${ph}" ${type=='email'?'inputmode="email" autocapitalize="off"':''}>`;
  const back=`<button type="button" class="link" data-w="home">← Back</button>`;
  const err=msg?`<p class="err" role="alert">${esc(msg)}</p>`:'';
@@ -1980,7 +2041,7 @@ function openSync(confirm){
  if(!d.open)d.showModal();
  if(confirm=='del')d.querySelector('details').open=true;
 }
-function forget(){$('#side').classList.remove('open');if(S.scanStream)stopCam();S.acct=null;S.col={};S.last=0;S.decks={};S.ov={};S.upic={};refreshViews();for(const k of ['glb.acct','glb.col','glb.decks','glb.ov','glb.picSent','glb.setup','glb.pending','glb.last'])try{localStorage.removeItem(k)}catch{};dot('');applyAcctBtn();renderSets();if(S.cur&&S.cards[S.cur]&&!String(S.cur).startsWith('__'))drawSet();else{const f=S.packs.find(p=>!p.extra)||S.packs[0];if(f)openSet(f.id);else $('#main').innerHTML=''}$('#dlg').close();welcome()}
+function forget(){navReset();$('#side').classList.remove('open');if(S.scanStream)stopCam();S.acct=null;S.col={};S.last=0;S.decks={};S.ov={};S.upic={};refreshViews();for(const k of ['glb.acct','glb.col','glb.decks','glb.ov','glb.picSent','glb.setup','glb.pending','glb.last'])try{localStorage.removeItem(k)}catch{};dot('');applyAcctBtn();renderSets();if(S.cur&&S.cards[S.cur]&&!String(S.cur).startsWith('__'))drawSet();else{const f=S.packs.find(p=>!p.extra)||S.packs[0];if(f)openSet(f.id);else $('#main').innerHTML=''}$('#dlg').close();welcome()}
 async function deleteAccount(){
  if(!navigator.onLine)return toast('Connect to the internet to delete your account');
  try{const t=await token();await fetch(docUrl(),{method:'DELETE',headers:{Authorization:'Bearer '+t}});await idt('accounts:delete',{idToken:t});forget();toast('Your account was deleted')}
