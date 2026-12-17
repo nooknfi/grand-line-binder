@@ -53,6 +53,11 @@ select.hbtn{appearance:none;padding-right:14px}
 .wbox .link{color:#f6c343}
 @media(max-width:600px){.wall{--cw:92px;gap:12px}.wrow{gap:12px}.wbox{padding:22px 16px}}
 #welcome[hidden]{display:none}
+.scanres.noshot{grid-template-columns:minmax(0,1fr)!important}
+.tag.tcgv{background:#2b6cb0;max-width:calc(100% - 56px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+.newver{margin:16px 0 8px;padding:14px;border-radius:14px;background:var(--panel2);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.newver .btn{flex:1 1 100%;margin-top:6px}
+.fix .wide{width:100%;margin-top:4px}
+.note.ok{color:var(--ink);background:var(--panel2);padding:8px 10px;border-radius:10px;margin:4px 0}
 .bigimg{position:relative;display:grid}.bigimg>img{grid-area:1/1;width:100%}.bigimg .hi{opacity:0;transition:opacity .2s}.bigimg .hi.ok{opacity:1}.bigimg .lo:not([src]){visibility:hidden}
 #musBtn{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:2;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);padding:8px 14px 8px 10px;border-radius:999px;background:rgba(7,14,34,.72);border:1px solid rgba(246,195,67,.45);color:#f6c343;font:600 13px/1.2 inherit;backdrop-filter:blur(6px);cursor:pointer}
 #musBtn .mi{font-size:17px;width:20px;text-align:center}
@@ -333,8 +338,10 @@ dialog::backdrop{background:rgba(3,8,20,.75)}
 {
 /* App owner: paste your free Firebase project's Web API key and project ID here (see SETUP-ACCOUNTS.md). Leave blank for offline-only. */
 /* App version: bump this for every release (major.minor.patch). The Android build reads it from here. */
-const APP_VERSION='1.8.0';
+const APP_VERSION='1.9.0';
 const CHANGELOG=[
+ ['1.9.0','2026-12-16',['About 1,000 missing versions added automatically: Winner and Tournament Packs, regionals, championship and anniversary sets, deck exclusives and more, with TCGplayer pictures and prices','They sit next to the regular card, marked with a blue tag naming the version, and can be removed from a set like any other card','Added versions count as alt arts in the art filter']],
+ ['1.8.1','2026-12-16',['Add missing versions: the scanner now always offers “Add it as a new version”, even when it finds the card number','The Add a card form fills in the name, rarity, type and set from the number, has a Version choice (alt art, manga, SP, treasure…) and adds a new version next to the existing ones instead of replacing them','Every card window has “Add another version of this card”','Added versions get the real card’s color, cost, power and effect, so they work in search and the deck builder']],
  ['1.8.0','2026-12-16',['New EB-04 · Egghead Crisis section under Extra boosters with every EB04 card (they were sold inside the OP-14 and OP-15 packs)','OP14-EB04 and OP15-EB04 are now simply OP-14 and OP-15 and show only their own cards','Your owned counts, wishlist and decks are unchanged']],
  ['1.7.1','2026-12-15',['Faster pictures: cards you have seen before show right away instead of waiting behind new downloads','Tapping a card shows its picture at once and sharpens it a moment later; the card you tapped loads before anything else','Pictures start loading a little further ahead as you scroll']],
  ['1.7.0','2026-12-15',['The phone\'s Back button now goes back a page (closes a window or the side menu first) instead of closing the app; it only leaves the app from your first page','Browser Back and the Esc key do the same on a computer','Back on the sign-in or create-account form returns to the welcome screen']],
@@ -577,12 +584,12 @@ function useMarket(m){
   const L=lab.toUpperCase();packs.push({id,label:lab,title:e.title,raw:e.title,g:/^OP/.test(L)?'OP':/^PRB/.test(L)?'PRB':/^EB/.test(L)?'EB':/^ST/.test(L)?'ST':'X',n:parseInt((L.match(/\d+/)||[0])[0])+(rel>Date.now()?0.5:0),prefix:(rel>Date.now()?'Coming '+new Date(e.released+'T12:00').toLocaleDateString([], {month:'long',day:'numeric',year:'numeric'}):'New')+' · early card list from TCGplayer, official list not out yet',extra:true,early:true})}}
  S.packs=S.packs.filter(p=>!p.extra).concat(packs).sort((a,b)=>GROUPS.findIndex(x=>x[0]==a.g)-GROUPS.findIndex(x=>x[0]==b.g)||b.n-a.n||String(b.id).localeCompare(a.id));
  for(const k in S.extra)S.cards[k]=S.extra[k];
- renderSets();if(S.cur&&S.cards[S.cur]&&S.cur!=='__stats'&&!S.q)drawSet();
+ refreshViews();renderSets();if(S.cur&&S.cards[S.cur]&&S.cur!=='__stats'&&!S.q)drawSet();
 }
 /* price for one card: exact when TCGplayer has one matching version, a range when several versions share the number */
 function priceOf(c){
  if(!S.M)return null;
- if(c.price!==undefined)return c.price==null?{pid:c.pid}:{v:c.price,lo:c.price,hi:c.price,rows:[[c.pid,'',c.price,null,c.from]],pid:c.pid};
+ if(c.price!==undefined)return c.price==null?{pid:c.pid}:{v:c.price,lo:c.price,hi:c.price,rows:[[c.pid,c.ver||'',c.price,null,c.from]],pid:c.pid};
  if(c.pid&&S.pid[c.pid]){const x=S.pid[c.pid];return x[2]==null?{rows:S.M.p[baseId(c.id)]||[x],pid:c.pid}:{v:x[2],lo:x[2],hi:x[2],rows:S.M.p[baseId(c.id)]||[x],pid:c.pid}}
  const num=baseId(c.id),rows=S.M.p[num];if(!rows)return null;
  const pre=num.split('-')[0],want=pre=='P'?'OP-PR':pre;const same=x=>x[4].replace('-','')==want.replace('-','');
@@ -656,7 +663,7 @@ function splitCombined(list){
   const m=String(p.label).toUpperCase().match(/^(OP|ST|PRB)-?(\d+)-(EB)-?(\d+)$/);
   if(!m){out.push(p);continue}
   const base=m[1]+'-'+m[2].padStart(2,'0'),ex=m[3]+m[4].padStart(2,'0'),exLabel=m[3]+'-'+m[4].padStart(2,'0');
-  out.push({...p,label:base,n:+m[2],drop:ex});
+  out.push({...p,label:base,orig:p.label,n:+m[2],drop:ex});
   if(list.some(q=>String(q.label).toUpperCase()==exLabel))continue;  // that language already has a real EB set
   const v=virt[ex]||(virt[ex]={id:'x-'+ex,label:exLabel,title:EB_NAMES[ex]||'Extra booster',raw:EB_NAMES[ex]||'',g:'EB',n:+m[4],prefix:'EXTRA BOOSTER',keep:ex,from:[],note:''});
   v.from.push(p.id);
@@ -763,10 +770,10 @@ function rarityShort(r){return{Common:'C',Uncommon:'UC',Rare:'R',SuperRare:'SR',
 function tile(c){
  const n=qty(c.id),alt=/_[pt]\d+/.test(c.id)||/Gold|Alternate/.test(c.id.startsWith('DON-')?c.name:''),img=c.img_full_url||c.img_url||'',pt=priceTag(c),up=S.upic&&S.upic[key(c.id)];
  return `<div class="card${n?'':' miss'}" data-id="${esc(c.id)}">
- <button class="img" data-open="${esc(c.id)}" aria-label="${esc(unent(c.name))}"><span class="ph">${esc(c.id.replace(/_u\w+/,''))}<br>${esc(unent(c.name))}</span>${up?`<img src="${up}" alt="" onload="this.previousElementSibling.style.visibility='hidden'">`:img?`<img data-src="${esc(im(img,330))}" data-o="${esc(img)}" alt="" onload="this.previousElementSibling.style.visibility='hidden'" onerror="imgFail(this)">`:''}</button>${up?'<span class="mytag">MY PHOTO</span>':''}
- ${alt?`<span class="tag">${c.id.startsWith('DON-')&&/Gold/.test(c.name)?'GOLD':'ALT ART'}</span>`:''}${(S.col[key(c.id)]||{}).w?'<span class="wtag" title="On your wishlist">♥</span>':''}
+ <button class="img" data-open="${esc(c.id)}" aria-label="${esc(unent(c.name))}"><span class="ph">${esc(c.id.replace(/_u\w+|_tcg\d+/,''))}${c.tcg?'<br>'+esc(c.ver):''}<br>${esc(unent(c.name))}</span>${up?`<img src="${up}" alt="" onload="this.previousElementSibling.style.visibility='hidden'">`:img?`<img data-src="${esc(c.tcgp?tcgImg(c.tcgp,330):im(img,330))}" data-o="${esc(img)}" alt="" onload="this.previousElementSibling.style.visibility='hidden'" onerror="imgFail(this)">`:''}</button>${up?'<span class="mytag">MY PHOTO</span>':''}
+ ${alt?`<span class="tag">${c.id.startsWith('DON-')&&/Gold/.test(c.name)?'GOLD':'ALT ART'}</span>`:c.custom&&VER_TAG[c.ver]?`<span class="tag">${VER_TAG[c.ver]}</span>`:c.tcg?`<span class="tag tcgv" title="${esc(c.ver)}">${esc(shortVer(c.ver))}</span>`:''}${(S.col[key(c.id)]||{}).w?'<span class="wtag" title="On your wishlist">♥</span>':''}
  <button class="own" data-tog="${esc(c.id)}" aria-label="Toggle owned">${n?'<svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" stroke="#fff" stroke-width="2.4" fill="none"/></svg>':''}</button>
- <div class="meta"><div class="id"><span>${esc(c.id.startsWith('DON-')?c.from:c.id.replace(/_p(\d+)/,' ★$1').replace(/_t\d+/,' ★').replace(/_u\w+/,' ✎'))}</span><span>${esc(rarityShort(c.rarity))}</span></div><div class="n">${esc(unent(c.name))}</div>${pt?`<div class="pr">${esc(pt)}</div>`:''}
+ <div class="meta"><div class="id"><span>${esc(c.id.startsWith('DON-')?c.from:c.id.replace(/_p(\d+)/,' ★$1').replace(/_t\d+/,' ★').replace(/_u\w+/,' ✎').replace(/_tcg\d+/,' ◆'))}</span><span>${esc(rarityShort(c.rarity))}</span></div><div class="n">${esc(unent(c.name))}</div>${pt?`<div class="pr">${esc(pt)}</div>`:''}
  <div class="qty"><button data-d="-1" data-q="${esc(c.id)}" aria-label="Remove one">−</button><b>${n}</b><button data-d="1" data-q="${esc(c.id)}" aria-label="Add one"${n>=maxQ(c.id)?' disabled title="Full playset"':''}>+</button></div></div></div>`;
 }
 function refreshCard(id){
@@ -789,8 +796,8 @@ function applyFilters(list){
   if(f.rarity&&c.rarity!=f.rarity)return false;
   if(f.cat&&c.category!=f.cat)return false;
   if(f.from&&c.from&&c.from!=f.from)return false;
-  if(f.art=='base'&&/_p\d/.test(c.id))return false;
-  if(f.art=='alt'&&!/_p\d/.test(c.id))return false;
+  if(f.art=='base'&&/_(p\d|tcg|u)/.test(c.id))return false;
+  if(f.art=='alt'&&!/_(p\d|tcg|u)/.test(c.id))return false;
   if(f.art=='pnum'&&!/^P-/.test(c.id))return false;
   if(f.art=='reprint'&&/^P-/.test(c.id))return false;
   return true;
@@ -843,7 +850,7 @@ const hayCache=new WeakMap();
 function hayOf(c,p){
  let h=hayCache.get(c);if(h)return h;
  const name=norm(unent(c.name)),id=norm(c.id.replace(/_.*/,''));
- const other=norm([p.label,p.label.replace('-',''),(c.types||[]).join(' '),(c.colors||[]).join(' '),c.category,RSH[c.rarity]||c.rarity,(c.attributes||[]).join(' '),c.from||'',/_[pt]\d/.test(c.id)?'alt art parallel':''].join(' '));
+ const other=norm([p.label,p.label.replace('-',''),(c.types||[]).join(' '),(c.colors||[]).join(' '),c.category,RSH[c.rarity]||c.rarity,(c.attributes||[]).join(' '),c.from||'',/_[pt]\d/.test(c.id)?'alt art parallel':'',c.tcg?c.ver+' promo version':'',c.custom&&c.ver?((VERSIONS.find(v=>v[0]==c.ver)||[])[1]||'')+' version':''].join(' '));
  h={name,id,idc:id.replace(/ /g,''),words:(name+' '+other).split(' '),all:' '+name+' '+id+' '+id.replace(/ /g,'')+' '+other+' '};
  hayCache.set(c,h);return h;
 }
@@ -909,11 +916,11 @@ function openCard(id){
  const c=findCard(id);if(!c)return;
  if(c._en&&c.effect==null&&!c._tried){c._tried=1;englishText(c).then(()=>{for(const p in S.cards){const x=S.cards[p].find(y=>y.id==id);if(x){x.effect=c.effect;x.trigger=c.trigger}}if($('#dlg').open&&$('#dlg').dataset.id==id)openCard(id)})}
  const n=qty(id),d=$('#dlg'),pack=S.packs.find(p=>p.id==c.pack_id);
- const kv=[['Card',c.id],['Rarity',c.rarity],['Type',c.category],['Color',(c.colors||[]).join(' / ')],['Cost',c.cost],['Power',c.power],['Counter',c.counter],['Attribute',(c.attributes||[]).join(', ')]].filter(x=>x[1]!=null&&x[1]!=='');
+ const kv=[['Card',c.tcg||c.custom?num(c.id):c.id],...(c.tcg?[['Version',c.ver]]:c.custom&&c.ver?[['Version',(VERSIONS.find(v=>v[0]==c.ver)||[])[1]]]:[]),['Rarity',c.rarity],['Type',c.category],['Color',(c.colors||[]).join(' / ')],['Cost',c.cost],['Power',c.power],['Counter',c.counter],['Attribute',(c.attributes||[]).join(', ')]].filter(x=>x[1]!=null&&x[1]!=='');
  d.dataset.id=id;
  const up=S.upic[key(id)];
- d.innerHTML=`<button class="x" data-close aria-label="Close">×</button><div class="dlg"><div>${up?`<img src="${up}" alt="${esc(unent(c.name))}">`:c.img_full_url||c.img_url?`<div class="bigimg">${urls.has(im(c.img_full_url||c.img_url,330))?`<img class="lo" src="${urls.get(im(c.img_full_url||c.img_url,330))}" alt="">`:`<img class="lo" data-src="${esc(im(c.img_full_url||c.img_url,330))}" alt="">`}<img class="hi" data-src="${esc(im(c.img_full_url||c.img_url,640))}" data-o="${esc(c.img_full_url||c.img_url)}" alt="${esc(unent(c.name))}" onload="this.classList.add('ok')" onerror="imgFail(this)"></div>`:'<div class="nopic">No picture yet</div>'}</div>
- <div><div class="note">${esc(pack?(pack.label||'')+' · '+pack.title:'')}</div><h2>${esc(unent(c.name))}</h2><div class="note">${esc((c.types||[]).join(' / '))}</div>
+ d.innerHTML=`<button class="x" data-close aria-label="Close">×</button><div class="dlg"><div>${up?`<img src="${up}" alt="${esc(unent(c.name))}">`:c.img_full_url||c.img_url?`<div class="bigimg">${(()=>{const lo=c.tcgp?tcgImg(c.tcgp,330):im(c.img_full_url||c.img_url,330);return urls.has(lo)?`<img class="lo" src="${urls.get(lo)}" alt="">`:`<img class="lo" data-src="${esc(lo)}" alt="">`})()}<img class="hi" data-src="${esc(c.tcgp?TCDN(c.tcgp):im(c.img_full_url||c.img_url,640))}" data-o="${esc(c.img_full_url||c.img_url)}" alt="${esc(unent(c.name))}" onload="this.classList.add('ok')" onerror="imgFail(this)"></div>`:'<div class="nopic">No picture yet</div>'}</div>
+ <div><div class="note">${esc(pack?(pack.label||'')+' · '+pack.title:'')}</div><h2>${esc(unent(c.name))}</h2><div class="note">${esc((c.types||[]).join(' / '))}</div>${c.tcg?`<p class="note ok">This version is listed on TCGplayer but not in the official card list yet, so it was added automatically. Not right? Remove it below.</p>`:''}
  <div class="kv">${kv.map(([k,v])=>`<div><small>${k}</small>${esc(v)}</div>`).join('')}</div>
  ${c.effect?`<div class="eff">${esc(unent(c.effect))}</div>`:''}${priceTable(c)}${c.trigger?`<div class="eff" style="margin-top:8px"><b>Trigger</b> ${esc(unent(c.trigger))}</div>`:''}
  <div class="bigqty"><div class="qty"><button data-d="-1" data-q="${esc(id)}" aria-label="Remove one">−</button><b>${n}</b><button data-d="1" data-q="${esc(id)}" aria-label="Add one"${n>=maxQ(id)?' disabled title="Full playset"':''}>+</button></div>
@@ -1036,10 +1043,11 @@ const liveDecks=()=>Object.values(S.decks).filter(d=>!d.del).sort((a,b)=>b.t-a.t
 const num=id=>baseId(id);
 /* one card per card number, preferring the base printing; Leaders and DON!! kept apart */
 function pool(){
- if(S._pool&&S._poolN==Object.keys(S.cards).length)return S._pool;
+ let tot=0;for(const k in S.cards)tot+=(S.cards[k]||[]).length+1;   // rebuild whenever any set's list changed size
+ if(S._pool&&S._poolN===tot)return S._pool;
  const by=new Map();
  for(const p of S.packs){if(p.id=='DON')continue;for(const c of S.cards[p.id]||[]){const n=num(c.id);if(!/^[A-Z]+\d*-\d+$/.test(n))continue;const o=by.get(n);if(!o||(o.id!=n&&c.id==n))by.set(n,{...c,_set:p.label||p.title})}}
- S._pool=[...by.values()];S._poolN=Object.keys(S.cards).length;return S._pool;
+ S._pool=[...by.values()];S._poolN=tot;return S._pool;
 }
 const cardByNum=n=>{const P=pool();if(S._pmapOf!==P){S._pmap=new Map(P.map(c=>[num(c.id),c]));S._pmapOf=P}return S._pmap.get(n)};
 const isBanned=n=>BAN().banned.includes(n);
@@ -1196,7 +1204,7 @@ function buyBtn(items,label='Buy on TCGplayer',cls=''){const ok=items.filter(x=>
 function costOf(list){let v=0,none=0;for(const [c,q] of list){const p=priceOf(c);if(p&&p.v)v+=p.v*q;else none+=q}return{v,none}}
 /* copies owned per card number in the current language (all printings) */
 function ownByNum(){const o={},pre=S.lang+':';for(const k in S.col){const e=S.col[k];if(!(e.q>0)||!k.startsWith(pre))continue;const n=num(k.slice(pre.length));o[n]=(o[n]||0)+e.q}return o}
-async function allCards(){await Promise.all(S.packs.map(p=>loadCards(p.id).catch(()=>{})))}
+async function allCards(){await Promise.all(S.packs.map(p=>loadCards(p.id).catch(()=>{})));refreshViews()} // added versions pick up their real card's details
 
 /* ----- wishlist ----- */
 const wished=id=>!!(S.col[key(id)]||{}).w;
@@ -1501,7 +1509,7 @@ function scanHit(n,auto,id,res){
  const shot=res&&res.card?`<img class="shot" src="${S.shot}" alt="Your photo">`:'';
  const prints=n?printsOf(n):[];
  if(!prints.length){
-  box.innerHTML=`<div class="scanres">${shot}<div><h3>${n?esc(n)+' isn’t in your list':'Couldn’t tell which card this is'}</h3><p class="note">${res?seenText(res.raw):''} Try more light, hold the phone flat above the card, or type the number above.</p>
+  box.innerHTML=`<div class="scanres${shot?'':' noshot'}">${shot}<div><h3>${n?esc(n)+' isn’t in your list':'Couldn’t tell which card this is'}</h3><p class="note">${res?seenText(res.raw):''} Try more light, hold the phone flat above the card, or type the number above.</p>
   ${S.shot?`<button class="btn alt" data-addcard="${esc(n||'')}">Add it as a new card with this photo</button>`:''}</div></div>`;return}
  prints.sort((a,b)=>(b.id==id)-(a.id==id)||(b.id==n)-(a.id==n));
  const pick=prints.find(c=>c.id==id)||prints.find(c=>c.id==n)||prints[0];
@@ -1509,9 +1517,10 @@ function scanHit(n,auto,id,res){
  if(auto)S.lastAdded=n;
  const full=added&&qty(pick.id)>=maxQ(pick.id);
  if(added&&!full){setQty(pick.id,qty(pick.id)+1);S.scanLog.unshift(pick.id)}
- box.innerHTML=`<div class="scanres">${shot}<div><h3>${esc(n)} · ${esc(unent(prints[0].name))}</h3>
+ box.innerHTML=`<div class="scanres${shot?'':' noshot'}">${shot}<div><h3>${esc(n)} · ${esc(unent(prints[0].name))}</h3>
  <p class="note">${res&&res.guess?'<b>Best guess from the picture</b>: check it’s right. ':''}${full?`You already have a full playset (${maxQ(pick.id)}) of this art, so nothing was added. `:added?`Added 1 copy of ${pick.id==n?'the regular art':'the art that matches best'}. `:''}${prints.length>1?'The closest-looking art is first. ':''}Tap + on the art you have.${S.shot?' If the picture online is wrong, tap “Use my photo”.':''}</p></div></div>
- <div class="grid">${prints.map(c=>`<div class="stc">${tile(c)}${S.shot?`<button class="usepic" data-usepic="${esc(c.id)}">Use my photo</button>`:''}</div>`).join('')}</div>`;
+ <div class="grid">${prints.map(c=>`<div class="stc">${tile(c)}${S.shot&&!c.custom?`<button class="usepic" data-usepic="${esc(c.id)}">Use my photo for this art</button>`:''}</div>`).join('')}</div>
+ <div class="newver"><b>Your card isn’t any of these?</b> <span class="note">Different art, manga, SP or a version that’s missing online.</span><button class="btn" data-addcard="${esc(n)}">+ Add it as a new version${S.shot?' with my photo':''}</button></div>`;
  if(navigator.vibrate)try{navigator.vibrate(60)}catch{}
 }
 /* typed numbers in any common form: OP01-016, op1-16, OP01016, op01 016, P-1, st1 12; or a card name */
@@ -1817,11 +1826,15 @@ const isHidden=id=>{const e=S.ov['h:'+key(id)];return!!(e&&e.v)};
 function customFor(pid){
  const out=[];
  for(const k in S.ov){if(!k.startsWith('a:'))continue;const e=S.ov[k];if(e.del||e.set!==pid||e.lang!==S.lang)continue;
-  out.push({id:e.id,name:e.name,rarity:e.rarity||'',category:e.category||'',colors:e.color?[e.color]:[],types:[],pack_id:pid,custom:1,img_full_url:''})}
+  const b=(e.base&&findCard(e.base))||(e.num&&/^[A-Z]+\d*-\d{3}$/.test(e.num)&&cardByNum(e.num))||null;
+  const g={};if(b)for(const k of ['cost','power','counter','life','attribute','attributes','types','effect','trigger','colors','block','block_number'])if(b[k]!==undefined)g[k]=b[k];
+  out.push({...g,id:e.id,name:e.name||(b&&b.name)||'',rarity:e.rarity||(b&&b.rarity)||'',category:e.category||(b&&b.category)||'',colors:e.color?[e.color]:(b&&b.colors)||[],types:(b&&b.types)||[],pack_id:pid,custom:1,ver:e.ver||'',img_url:'',img_full_url:''})}
  return out.sort((a,b)=>a.id.localeCompare(b.id));
 }
-const viewOf=pid=>(S.base[S.lang+':'+pid]||[]).filter(c=>!isHidden(c.id)).concat(customFor(pid));
-const hiddenOf=pid=>(S.base[S.lang+':'+pid]||[]).filter(c=>isHidden(c.id));
+// added versions sit right after the cards with the same number; brand-new numbers go at the end
+const viewOf=pid=>{const list=(S.base[S.lang+':'+pid]||[]).filter(c=>!isHidden(c.id)),add=tcgFor(pid).filter(c=>!isHidden(c.id)).concat(customFor(pid));if(!add.length)return list;
+ const out=list.slice();for(const c of add){const n=num(c.id);let at=-1;for(let i=out.length-1;i>=0;i--)if(num(out[i].id)==n){at=i;break}if(at<0)out.push(c);else out.splice(at+1,0,c)}return out};
+const hiddenOf=pid=>(S.base[S.lang+':'+pid]||[]).concat(tcgFor(pid)).filter(c=>isHidden(c.id));
 function refreshViews(){for(const pid in S.cards){const bk=S.lang+':'+pid;if(S.base[bk]){S.cards[pid]=S.vw[bk]=viewOf(pid)}}}
 function redraw(){renderSets();if(S.cur&&S.cards[S.cur]&&!S.q)drawSet();else if(S.cur=='__std')openStarter(S.stg,true);else if(S.cur=='__wish')openWish(true)}
 function hideCard(id,on){S.ov['h:'+key(id)]={v:on?1:0,t:Date.now()};saveOv();refreshViews();if($('#dlg').open)$('#dlg').close();redraw();toast(on?'Removed from this set. Find it again under the “Hidden” filter.':'Card is back in the set')}
@@ -1836,34 +1849,89 @@ async function picFrom(file){
  const card=await cardFrom(img);return shotOf(card);
 }
 /* ----- add a card that is missing from a set ----- */
+const VERSIONS=[['','Regular'],['alt','Alt art / parallel'],['manga','Manga art'],['sp','SP (special)'],['tr','Treasure rare'],['reprint','Reprint'],['promo','Promo version'],['other','Other version']];
+const VER_TAG={alt:'ALT ART',manga:'MANGA',sp:'SP',tr:'TREASURE',reprint:'REPRINT',promo:'PROMO',other:'VERSION'};
+// the section a card number lives in (e.g. EB04-023 -> EB-04)
+function setOfNum(n){
+ const pre=String(n).split('-')[0].replace(/(\D+)0*(\d+)/,'$1$2'),has=p=>(S.cards[p.id]||[]).some(c=>num(c.id)==n&&!c.custom);
+ const own=S.packs.find(p=>String(p.label).replace(/-/g,'').replace(/(\D+)0*(\d+)/,'$1$2').toUpperCase()==pre&&has(p)); // OP01-016 -> OP-01, EB04-023 -> EB-04
+ if(own)return own.id;
+ const first=S.packs.find(p=>(S.cards[p.id]||[]).some(c=>c.id==n));if(first)return first.id;   // where the regular art is
+ const any=S.packs.find(has);return any?any.id:null;
+}
+function addFill(n){ // fill name, rarity, type and set from the card with this number
+ const b=n&&cardByNum(n);if(!b)return false;
+ const f=(id,v)=>{const el=$(id);if(el&&v&&(!el.value||el.dataset.auto))el.value=v,el.dataset.auto=1};
+ f('#acName',unent(b.name));f('#acRar',rarityShort(b.rarity));f('#acCat',b.category);
+ const st=setOfNum(n);if(st){const el=$('#acSet');if(el&&(!el.dataset.touched))el.value=st}
+ const k=printsOf(n).filter(c=>!c.custom).length,h=$('#acHint');
+ if(h){h.hidden=false;h.innerHTML=`Found <b>${esc(n)} · ${esc(unent(b.name))}</b> (${k} version${k==1?'':'s'} already listed). This adds <b>another version</b> next to ${k==1?'it':'them'}. Nothing gets replaced.`}
+ if(!$('#acVer').value&&k)$('#acVer').value='alt';
+ return true;
+}
 function openAddCard(pre={}){
  const dl=$('#dlg');dl.dataset.id='';
- const sets=S.packs.filter(p=>!p.extra),cur=pre.set||(S.cards[S.cur]?S.cur:(sets[0]||{}).id);
+ const sets=S.packs.filter(p=>!p.extra),cur=pre.set||(pre.num&&setOfNum(pre.num))||(S.cards[S.cur]?S.cur:(sets[0]||{}).id);
  S.newPic=pre.pic||null;
- const guess=pre.num?cardByNum(pre.num):null;
- dl.innerHTML=`<button class="x" data-close aria-label="Close">×</button><div class="pad"><h2>Add a card</h2>
- <p class="note">For a card that’s missing or listed wrong. It’s added to your binder only.</p>
+ dl.innerHTML=`<button class="x" data-close aria-label="Close">×</button><div class="pad"><h2>${pre.num?'Add a version of '+esc(pre.num):'Add a card'}</h2>
+ <p class="note">For a card or art that’s missing from the list. It’s added to your binder${S.acct?' (and synced)':''} and never replaces a card that’s already there.</p>
  <div class="addc"><div class="addpic">${S.newPic?`<img src="${S.newPic}" alt="">`:'<span>No picture yet</span>'}<label class="btn alt">${S.newPic?'Change picture':'Add a picture'}<input type="file" accept="image/*" id="acPic" hidden></label></div>
  <div class="addf">
-  <label for="acSet">Set</label><select id="acSet">${sets.map(p=>`<option value="${esc(p.id)}"${p.id==cur?' selected':''}>${esc((p.label?p.label+' · ':'')+p.title)}</option>`).join('')}</select>
-  <label for="acNum">Card number</label><input id="acNum" value="${esc(pre.num||'')}" placeholder="e.g. OP01-016" autocapitalize="characters">
-  <label for="acName">Name</label><input id="acName" value="${esc(guess?unent(guess.name):'')}" placeholder="Card name">
-  <div class="two"><div><label for="acRar">Rarity</label><select id="acRar">${['','C','UC','R','SR','SEC','L','SP','TR','P'].map(r=>`<option${guess&&rarityShort(guess.rarity)==r?' selected':''}>${r}</option>`).join('')}</select></div>
-  <div><label for="acCat">Type</label><select id="acCat">${['','Leader','Character','Event','Stage','DON!!'].map(r=>`<option${guess&&guess.category==r?' selected':''}>${r}</option>`).join('')}</select></div></div>
+  <label for="acNum">Card number</label><input id="acNum" value="${esc(pre.num||'')}" placeholder="e.g. EB04-023" autocapitalize="characters">
+  <p class="note ok" id="acHint" hidden></p>
+  <label for="acVer">Version</label><select id="acVer">${VERSIONS.map(([v,l])=>`<option value="${v}"${(pre.ver||'')==v?' selected':''}>${l}</option>`).join('')}</select>
+  <label for="acName">Name</label><input id="acName" value="" placeholder="Card name">
+  <div class="two"><div><label for="acRar">Rarity</label><select id="acRar">${['','C','UC','R','SR','SEC','L','SP','TR','P'].map(r=>`<option>${r}</option>`).join('')}</select></div>
+  <div><label for="acCat">Type</label><select id="acCat">${['','Leader','Character','Event','Stage','DON!!'].map(r=>`<option>${r}</option>`).join('')}</select></div></div>
+  <label for="acSet">Show it in set</label><select id="acSet">${sets.map(p=>`<option value="${esc(p.id)}"${p.id==cur?' selected':''}>${esc((p.label?p.label+' · ':'')+p.title)}</option>`).join('')}</select>
   <p class="err" id="acErr" hidden></p>
   <div class="row brow"><button class="btn" id="acSave">Add card</button></div></div></div></div>`;
  if(!dl.open)dl.showModal();
+ const go=()=>{const n=(parseTyped($('#acNum').value)[0]||$('#acNum').value).toUpperCase().trim();if(!addFill(n)){const h=$('#acHint');if(h)h.hidden=true}};
+ $('#acNum').addEventListener('input',go);$('#acSet').addEventListener('change',e=>e.target.dataset.touched=1);
+ for(const id of ['#acName','#acRar','#acCat'])$(id).addEventListener('input',e=>delete e.target.dataset.auto);
+ if(pre.num){go();allCards().then(()=>{if($('#acNum'))go()})}
 }
 async function saveAddCard(){
- const name=$('#acName').value.trim(),n=$('#acNum').value.toUpperCase().replace(/\s+/g,'').trim(),set=$('#acSet').value,err=$('#acErr');
+ const name=$('#acName').value.trim(),typed=$('#acNum').value,n=(parseTyped(typed)[0]&&!/-$/.test(parseTyped(typed)[0])?parseTyped(typed)[0]:typed.toUpperCase().replace(/\s+/g,'').trim()),set=$('#acSet').value,err=$('#acErr'),ver=$('#acVer').value;
  if(!name&&!n){err.hidden=false;err.textContent='Give the card a name or a number.';return}
  const cid=Date.now().toString(36)+Math.random().toString(36).slice(2,5),id=(/^[A-Z]+\d*-\d{3}$/.test(n)?n:'X')+'_u'+cid;
- S.ov['a:'+cid]={id,set,lang:S.lang,num:n,name:name||n,rarity:$('#acRar').value,category:$('#acCat').value,t:Date.now()};saveOv();
+ const b=/^[A-Z]+\d*-\d{3}$/.test(n)?cardByNum(n):null;
+ S.ov['a:'+cid]={id,set,lang:S.lang,num:n,name:name||n,rarity:$('#acRar').value,category:$('#acCat').value,ver,base:b?b.id:'',t:Date.now()};saveOv();
  if(S.newPic)await setPic(id,S.newPic);
  await loadCards(set);refreshViews();$('#dlg').close();
- if(S.cur=='__scan'){toast('Card added to your binder');setQty(id,1)}else{openSet(set,true);toast('Card added')}
+ if(S.cur=='__scan'){toast('New version added to your binder');setQty(id,1);const h=$('#scanHit');if(h&&n)scanHit(n,false,id)}else{openSet(set,true);toast('Card added')}
 }
 function deleteCustom(id){for(const k in S.ov)if(k.startsWith('a:')&&S.ov[k].id==id){S.ov[k]={...S.ov[k],del:1,t:Date.now()}}saveOv();setQty(id,0);refreshViews();$('#dlg').close();redraw();toast('Card deleted')}
+
+/* ---------- versions TCGplayer lists that the official card list doesn't (Winner/Tournament packs, regionals, deck exclusives…) ----------
+   For each card number and each product line, if TCGplayer has more named versions than the card list, the extra ones are added
+   next to the card with TCGplayer's picture, name and price. They can be removed like any other card. */
+const groupCode=pid=>{const P=S.packs.find(p=>p.id==pid);if(!P)return '';if(P.g=='PROMO')return 'OPPR';return String(P.orig||P.label).replace(/-/g,'').toUpperCase()};
+const numPre=n=>String(n).split('-')[0].replace(/(\D+)0*(\d+)/,'$1$2').toUpperCase();
+let TX={key:null,by:{}};
+function tcgExtras(){
+ if(!S.M||!NATIVE_EN.includes(S.lang)||ls.get('glb.tcgx',1)===0)return {};
+ const files=S.packs.filter(p=>!p.extra&&!p.from);
+ if(files.some(p=>!(S.files||{})[p.id]))return {};          // wait until every set is loaded, so nothing shows twice
+ const key=S.M.updated+'|'+files.length;if(TX.key===key)return TX.by;
+ const alts={},home={};
+ for(const p of files){const g=groupCode(p.id);for(const c of S.files[p.id]){const n=num(c.id);if(c.id.includes('_')){const a=alts[n]||(alts[n]={});a[g]=(a[g]||0)+1}}}
+ for(const p of S.packs){if(p.extra)continue;const pre=String(p.label).replace(/-/g,'').replace(/(\D+)0*(\d+)/,'$1$2').toUpperCase();
+  for(const c of shareOf(p.id)){if(c.id.includes('_'))continue;if(!home[c.id]||numPre(c.id)==pre)home[c.id]={pid:p.id,c}}}
+ const by={};
+ for(const n in S.M.p){const h=home[n];if(!h)continue;const groups={};
+  for(const r of S.M.p[n]){let l=String(r[1]||'').replace(n+' · ','');if(l==n)l='';if(!l)continue;const g=String(r[4]).replace(/-/g,'').toUpperCase();(groups[g]||(groups[g]=[])).push([r,l])}
+  for(const g in groups){const L=groups[g],extra=L.length-((alts[n]||{})[g]||0);if(extra<=0)continue;
+   L.sort((a,b)=>b[0][0]-a[0][0]);   // the newest products are the ones the official list hasn't caught up with
+   for(const [r,l] of L.slice(0,extra)){const b=h.c,gp={};for(const k of ['cost','power','counter','life','attribute','attributes','types','effect','trigger','colors','block','block_number','category'])if(b[k]!==undefined)gp[k]=b[k];
+    (by[h.pid]||(by[h.pid]=[])).push({...gp,id:n+'_tcg'+r[0],name:b.name,rarity:b.rarity,pack_id:h.pid,img_full_url:TCDN(r[0]),tcgp:r[0],price:r[2],pid:r[0],from:r[4],ver:l,tcg:1})}}}
+ TX={key,by};return by;
+}
+const tcgFor=pid=>(tcgExtras()[pid]||[]);
+// short tag for a version name: "Winner Pack 2026 Vol. 3" -> "Winner Pack", "Tournament Pack 2026" -> "Tournament"
+function shortVer(v){const w=String(v).replace(/[-·]/g,' ').split(/\s+/).filter(x=>x&&!/^(vol\.?|\d+|-)$/i.test(x));let out='';for(const x of w){const t=out?out+' '+x:x;if(t.length>12)break;out=t}return out||String(v).slice(0,10)}
+
 /* fix-it panel inside the card window */
 function fixPanel(c){
  const has=!!S.upic[key(c.id)];
@@ -1871,10 +1939,12 @@ function fixPanel(c){
  <div class="row brow"><label class="btn alt">${has?'Change my picture':'Use my own picture'}<input type="file" accept="image/*" data-picfor="${esc(c.id)}" hidden></label>
  ${has?`<button class="btn alt" data-picdel="${esc(c.id)}">Remove my picture</button>`:''}
  ${c.custom?`<button class="btn alt" data-cdel="${esc(c.id)}">Delete this card</button>`:isHidden(c.id)?`<button class="btn alt" data-unhide="${esc(c.id)}">Put back in the set</button>`:`<button class="btn alt" data-hide="${esc(c.id)}">Remove from this set</button>`}</div>
+ <button class="btn alt wide" data-addver="${esc(num(c.id))}">+ Add another version of ${esc(num(c.id))} (different art)</button>
  <p class="note">These changes only affect your binder${S.acct?' and sync to your other devices':''}. Removed cards stay under the set’s “Hidden” filter in case you change your mind.</p></details>`;
 }
 document.addEventListener('click',e=>{
- const t=e.target.closest('[data-hide],[data-unhide],[data-picdel],[data-cdel],#addCardBtn,#acSave');if(!t)return;
+ const t=e.target.closest('[data-hide],[data-unhide],[data-picdel],[data-cdel],[data-addver],#addCardBtn,#acSave');if(!t)return;
+ if(t.dataset.addver)return openAddCard({num:t.dataset.addver,ver:'alt'});
  if(t.dataset.hide)return hideCard(t.dataset.hide,true);
  if(t.dataset.unhide)return hideCard(t.dataset.unhide,false);
  if(t.dataset.picdel)return delPic(t.dataset.picdel).then(()=>toast('Back to the normal picture'));
@@ -2177,7 +2247,7 @@ async function start(){
  loadEnglishIndex();
  const todo=S.packs.filter(p=>!S.cards[p.id]);let n=0;
  await Promise.all(Array.from({length:6},async()=>{while(todo.length){await loadCards(todo.shift().id).catch(()=>{});if(++n%12==0)renderSets()}}));
- renderSets();doneAll();
+ refreshViews();renderSets();if(S.cur&&S.cards[S.cur]&&!String(S.cur).startsWith('__')&&!S.q)drawSet();doneAll();
  // lowest priority: full English effect text for every set, so it's there offline too
  if(!NATIVE_EN.includes(S.lang)&&S.en){await loadEnglishIndex();S.enLate=1;const left=S.packs.filter(p=>!p.extra&&!S.enDone[String(p.id).slice(-3)]);await Promise.all(Array.from({length:4},async()=>{while(left.length)await enForPack(left.shift().id).catch(()=>{})}))}
  checkUpdates();
