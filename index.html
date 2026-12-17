@@ -333,8 +333,9 @@ dialog::backdrop{background:rgba(3,8,20,.75)}
 {
 /* App owner: paste your free Firebase project's Web API key and project ID here (see SETUP-ACCOUNTS.md). Leave blank for offline-only. */
 /* App version: bump this for every release (major.minor.patch). The Android build reads it from here. */
-const APP_VERSION='1.7.1';
+const APP_VERSION='1.8.0';
 const CHANGELOG=[
+ ['1.8.0','2026-12-16',['New EB-04 · Egghead Crisis section under Extra boosters with every EB04 card (they were sold inside the OP-14 and OP-15 packs)','OP14-EB04 and OP15-EB04 are now simply OP-14 and OP-15 and show only their own cards','Your owned counts, wishlist and decks are unchanged']],
  ['1.7.1','2026-12-15',['Faster pictures: cards you have seen before show right away instead of waiting behind new downloads','Tapping a card shows its picture at once and sharpens it a moment later; the card you tapped loads before anything else','Pictures start loading a little further ahead as you scroll']],
  ['1.7.0','2026-12-15',['The phone\'s Back button now goes back a page (closes a window or the side menu first) instead of closing the app; it only leaves the app from your first page','Browser Back and the Esc key do the same on a computer','Back on the sign-in or create-account form returns to the welcome screen']],
  ['1.6.2','2026-12-15',['Fixed: the scanner said it added a copy when you already had 4','Fixed: sign-in music kept playing after switching to another app; it now pauses and picks up again when you come back','Fixed: signing out now turns the camera off and doesn\'t leave the last person\'s decks or wishlist on screen','The camera also turns off when you leave the app']],
@@ -631,7 +632,8 @@ function loadEnglishIndex(){
   for(const[id,c]of Object.entries(ai))if(!S.en[id])S.en[id]={...c,src:'english-asia'};
   for(const[id,c]of Object.entries(ei))if(!S.en[id]||S.en[id].src!='english')S.en[id]={...S.en[id],...c,src:'english',effect:S.en[id]&&S.en[id].src=='english'?S.en[id].effect:undefined};
   S.enIdx=1;
-  for(const pid in S.raw){S.cards[pid]=S.raw[pid].map(eng);cput('m:'+S.lang+':'+pid,{gen:S.gen[S.lang]||0,raw:S.raw[pid],cards:S.cards[pid]})}
+  S.files=S.files||{};for(const pid in S.raw){S.files[pid]=S.raw[pid].map(eng);cput('m:'+S.lang+':'+pid,{gen:S.gen[S.lang]||0,raw:S.raw[pid],cards:S.files[pid]})}
+  for(const p of S.packs)if(S.cards[p.id]&&!(S.extra&&S.extra[p.id])){const bk=S.lang+':'+p.id;S.base[bk]=shareOf(p.id);S.cards[p.id]=S.vw[bk]=viewOf(p.id)}
   if(S.cur&&S.cur!=='__stats'&&!S.q&&S.cards[S.cur])drawSet();
  }));
 }
@@ -645,10 +647,27 @@ async function englishText(c){
  if(NATIVE_EN.includes(S.lang)||!c._en||c._en._done)return;
  try{const d=await data(c._en.src+'/data/'+c._en.pack_id+'.json');const arr=Array.isArray(d)?d:Object.values(d);const m=arr.find(x=>x.id==c.id)||arr.find(x=>x.id==baseId(c.id));if(m){c.effect=m.effect;c.trigger=m.trigger}}catch{}
 }
+/* Some extra boosters were sold inside booster packs (English OP14-EB04 and OP15-EB04).
+   Their cards still say EB04, so they get their own EB-04 section and the packs keep only their own cards. */
+const EB_NAMES={EB04:'EGGHEAD CRISIS'};
+function splitCombined(list){
+ const out=[],virt={};
+ for(const p of list){
+  const m=String(p.label).toUpperCase().match(/^(OP|ST|PRB)-?(\d+)-(EB)-?(\d+)$/);
+  if(!m){out.push(p);continue}
+  const base=m[1]+'-'+m[2].padStart(2,'0'),ex=m[3]+m[4].padStart(2,'0'),exLabel=m[3]+'-'+m[4].padStart(2,'0');
+  out.push({...p,label:base,n:+m[2],drop:ex});
+  if(list.some(q=>String(q.label).toUpperCase()==exLabel))continue;  // that language already has a real EB set
+  const v=virt[ex]||(virt[ex]={id:'x-'+ex,label:exLabel,title:EB_NAMES[ex]||'Extra booster',raw:EB_NAMES[ex]||'',g:'EB',n:+m[4],prefix:'EXTRA BOOSTER',keep:ex,from:[],note:''});
+  v.from.push(p.id);
+ }
+ for(const v of Object.values(virt)){v.note='Sold inside the '+v.from.map(id=>out.find(q=>q.id==id).label).join(' and ')+' booster packs';out.push(v)}
+ return out;
+}
 async function loadPacks(force){
  await loadEnglish();
  const p=await data(S.lang+'/packs.json',force);
- S.packs=Object.values(p).map(packInfo).sort((a,b)=>GROUPS.findIndex(x=>x[0]==a.g)-GROUPS.findIndex(x=>x[0]==b.g)||b.n-a.n||String(b.id).localeCompare(a.id));
+ S.packs=splitCombined(Object.values(p).map(packInfo)).sort((a,b)=>GROUPS.findIndex(x=>x[0]==a.g)-GROUPS.findIndex(x=>x[0]==b.g)||b.n-a.n||String(b.id).localeCompare(a.id));
  return S.packs;
 }
 /* each set shown = the official list minus cards you removed, plus cards you added */
@@ -660,13 +679,27 @@ async function loadCards(pid,force){
 async function loadCardsRaw(pid,force){
  if(S.extra&&S.extra[pid])return S.cards[pid]=S.extra[pid];
  if(S.cards[pid]&&!force)return S.cards[pid];
+ const P=S.packs.find(p=>p.id==pid);
+ if(P&&P.from)await Promise.all(P.from.map(x=>loadFile(x,force)));else await loadFile(pid,force);
+ return S.cards[pid]=shareOf(pid);
+}
+// the cards a section shows from the official files (OP-14 without its EB04 cards, EB-04 with only them)
+function shareOf(pid){
+ const P=S.packs.find(p=>p.id==pid);
+ if(P&&P.from)return P.from.flatMap(x=>S.files[x]||[]).filter(c=>c.id.startsWith(P.keep)).sort((a,b)=>a.id.localeCompare(b.id,'en',{numeric:true})); // card-number order across both packs
+ const all=S.files[pid]||[];
+ return P&&P.drop?all.filter(c=>!c.id.startsWith(P.drop)):all;
+}
+async function loadFile(pid,force){
+ S.files=S.files||{};
+ if(S.files[pid]&&!force)return S.files[pid];
  const native=NATIVE_EN.includes(S.lang),mk='m:'+S.lang+':'+pid;
- if(!native&&!force){const m=await cget(mk);if(m&&m.gen==(S.gen[S.lang]||0)){S.raw[pid]=m.raw;return S.cards[pid]=m.cards}}
+ if(!native&&!force){const m=await cget(mk);if(m&&m.gen==(S.gen[S.lang]||0)){S.raw[pid]=m.raw;return S.files[pid]=m.cards}}
  const [c]=await Promise.all([data(S.lang+'/data/'+pid+'.json',force),S.enIdx&&!force?0:enForPack(pid)]);
  S.raw[pid]=Array.isArray(c)?c:Object.values(c);
- S.cards[pid]=S.raw[pid].map(eng);
- if(!native)cput(mk,{gen:S.gen[S.lang]||0,raw:S.raw[pid],cards:S.cards[pid]});
- return S.cards[pid];
+ S.files[pid]=S.raw[pid].map(eng);
+ if(!native)cput(mk,{gen:S.gen[S.lang]||0,raw:S.raw[pid],cards:S.files[pid]});
+ return S.files[pid];
 }
 
 /* ---------- auto update: compare manifest timestamp ---------- */
@@ -797,7 +830,7 @@ function drawSet(){
  const all=S.filter.own=='hid'?hid:S.cards[pid]||[],l=applyFilters(all);
  if(p.g=='PROMO'&&(S.filter.sort||'id')=='id')l.sort((a,b)=>(/^P-/.test(b.id)?1:0)-(/^P-/.test(a.id)?1:0));
  const main=$('#main'),st=main.scrollTop;
- main.innerHTML=`<div class="hero"><div><div class="sub">${esc(p.prefix)}</div><h1>${esc(p.label&&!p.title.toUpperCase().includes(p.label.toUpperCase())?p.label+' · ':'')}${esc(p.title)}</h1><div class="sub" id="heroCount"></div></div>
+ main.innerHTML=`<div class="hero"><div><div class="sub">${esc(p.prefix)}</div><h1>${esc(p.label&&!p.title.toUpperCase().includes(p.label.toUpperCase())?p.label+' · ':'')}${esc(p.title)}</h1>${p.note?`<div class="sub">${esc(p.note)}</div>`:''}<div class="sub" id="heroCount"></div></div>
  <div class="big"><button class="btn alt" id="saveSet"><span class="lg">Save pictures offline</span><span class="sm">Save offline</span></button><button class="btn alt" id="addCardBtn"><span class="lg">+ Add a card</span><span class="sm">+ Card</span></button><button class="btn alt" id="ownAll"><span class="lg">Mark all owned</span><span class="sm">Own all</span></button><div class="ring" id="ring"><span>0%</span></div></div></div>
  ${filterBar(S.cards[pid]||[],hid.length)}${S.filter.own=='hid'?'<p class="note">Cards you removed from this set. Open one and tap “Put back in the set” to restore it.</p>':''}<div class="grid" id="grid">${l.map(tile).join('')||'<div class="empty">No cards match these filters.</div>'}</div>`;
  main.scrollTop=st;renderHeroCounts();
@@ -2128,7 +2161,7 @@ const narrow=matchMedia('(max-width:420px)');
 function langOpts(){$('#lang').innerHTML=LANGS.map(([v,n])=>`<option value="${v}"${v==S.lang?' selected':''}>${esc(narrow.matches?n.replace(' cards','').replace('English (Asia)','EN Asia').replace('Chinese (Taiwan)','Chinese TW').replace('Chinese (Hong Kong)','Chinese HK'):n)}</option>`).join('')}
 narrow.addEventListener&&narrow.addEventListener('change',langOpts);
 async function switchLang(l){
- S.lang=l;ls.set('glb.lang',l);S.cards={};S.raw={};S.cur=null;S.index={};S.en=null;S.enIdx=0;S.enLate=0;enFull=null;
+ S.lang=l;ls.set('glb.lang',l);S.cards={};S.raw={};S.files={};S.base={};S.vw={};S.cur=null;S.index={};S.en=null;S.enIdx=0;S.enLate=0;enFull=null;
  $('#sets').innerHTML='<div class="loading"><i class="spin"></i>Loading sets…</div>';
  await start();
 }
