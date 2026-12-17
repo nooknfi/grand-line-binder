@@ -338,8 +338,9 @@ dialog::backdrop{background:rgba(3,8,20,.75)}
 {
 /* App owner: paste your free Firebase project's Web API key and project ID here (see SETUP-ACCOUNTS.md). Leave blank for offline-only. */
 /* App version: bump this for every release (major.minor.patch). The Android build reads it from here. */
-const APP_VERSION='1.9.0';
+const APP_VERSION='1.9.1';
 const CHANGELOG=[
+ ['1.9.1','2026-12-16',['Fixed: the color filter had disappeared from most sets after the last update; it’s back','New: Sort by color']],
  ['1.9.0','2026-12-16',['About 1,000 missing versions added automatically: Winner and Tournament Packs, regionals, championship and anniversary sets, deck exclusives and more, with TCGplayer pictures and prices','They sit next to the regular card, marked with a blue tag naming the version, and can be removed from a set like any other card','Added versions count as alt arts in the art filter']],
  ['1.8.1','2026-12-16',['Add missing versions: the scanner now always offers “Add it as a new version”, even when it finds the card number','The Add a card form fills in the name, rarity, type and set from the number, has a Version choice (alt art, manga, SP, treasure…) and adds a new version next to the existing ones instead of replacing them','Every card window has “Add another version of this card”','Added versions get the real card’s color, cost, power and effect, so they work in search and the deck builder']],
  ['1.8.0','2026-12-16',['New EB-04 · Egghead Crisis section under Extra boosters with every EB04 card (they were sold inside the OP-14 and OP-15 packs)','OP14-EB04 and OP15-EB04 are now simply OP-14 and OP-15 and show only their own cards','Your owned counts, wishlist and decks are unchanged']],
@@ -786,7 +787,7 @@ function findCard(id){for(const p in S.cards){const c=S.cards[p].find(x=>x.id==i
 
 /* ---------- set view ---------- */
 function applyFilters(list){
- const f=S.filter;
+ const f=S.filter,fromOk=list.length&&list.every(c=>c.from)&&list.some(c=>c.from==f.from); // the "from" choice only applies on the DON!! page
  let l=list.filter(c=>{
   const n=qty(c.id);
   if(f.own=='own'&&!n)return false;
@@ -795,7 +796,7 @@ function applyFilters(list){
   if(f.color&&!(c.colors||[]).includes(f.color))return false;
   if(f.rarity&&c.rarity!=f.rarity)return false;
   if(f.cat&&c.category!=f.cat)return false;
-  if(f.from&&c.from&&c.from!=f.from)return false;
+  if(fromOk&&f.from&&c.from!=f.from)return false;
   if(f.art=='base'&&/_(p\d|tcg|u)/.test(c.id))return false;
   if(f.art=='alt'&&!/_(p\d|tcg|u)/.test(c.id))return false;
   if(f.art=='pnum'&&!/^P-/.test(c.id))return false;
@@ -803,6 +804,7 @@ function applyFilters(list){
   return true;
  });
  if(f.sort=='name')l.sort((a,b)=>unent(a.name).localeCompare(unent(b.name)));
+ else if(f.sort=='color'){const ci=c=>{const k=(c.colors||[]).map(x=>COLORS.indexOf(x)).filter(x=>x>=0);return k.length?Math.min(...k)*10+k.length:999};l.sort((a,b)=>ci(a)-ci(b)||a.id.localeCompare(b.id,'en',{numeric:true}))} // red, green, blue, purple, black, yellow; two-color cards after the single-color ones
  else if(f.sort=='cost')l.sort((a,b)=>(a.cost??99)-(b.cost??99));
  else if(f.sort=='qty')l.sort((a,b)=>qty(b.id)-qty(a.id));
  else if(f.sort=='price')l.sort((a,b)=>((priceOf(b)||{}).v||0)-((priceOf(a)||{}).v||0));
@@ -813,9 +815,9 @@ function filterBar(list,nHid){
  const ch=(k,v,t)=>`<button class="chip${f[k]==v?' on':''}" data-f="${k}" data-v="${v}">${t}</button>`;
  const sel=(k,opts,t)=>`<select class="chip" data-fs="${k}" aria-label="${t}"><option value="">${t}</option>${opts.map(o=>`<option${f[k]==o?' selected':''} value="${esc(o)}">${esc(o)}</option>`).join('')}</select>`;
  return `<div class="filters">${ch('own','all','All')}${ch('own','own','Owned')}${ch('own','miss','Missing')}${ch('own','dupe','Duplicates')}${nHid?ch('own','hid','Hidden ('+nHid+')'):''}
- ${list.some(c=>c.from)?sel('from',[...new Set(list.map(c=>c.from))],'From any set'):sel('color',COLORS,'Any color')}${sel('rarity',rar,'Any rarity')}${sel('cat',cats,'Any type')}
+ ${list.length&&list.every(c=>c.from)?sel('from',[...new Set(list.map(c=>c.from))],'From any set'):sel('color',COLORS,'Any color')}${sel('rarity',rar,'Any rarity')}${sel('cat',cats,'Any type')}
  <select class="chip" data-fs="art" aria-label="Art"><option value="">All arts</option><option value="base"${f.art=='base'?' selected':''}>Base only</option><option value="alt"${f.art=='alt'?' selected':''}>Alt arts only</option>${list.some(c=>/^P-/.test(c.id))?`<option value="pnum"${f.art=='pnum'?' selected':''}>P- numbered promos</option><option value="reprint"${f.art=='reprint'?' selected':''}>Promo versions of set cards</option>`:''}</select>
- <select class="chip" data-fs="sort" aria-label="Sort"><option value="id">Sort: number</option><option value="name"${f.sort=='name'?' selected':''}>Sort: name</option><option value="cost"${f.sort=='cost'?' selected':''}>Sort: cost</option><option value="qty"${f.sort=='qty'?' selected':''}>Sort: quantity</option><option value="price"${f.sort=='price'?' selected':''}>Sort: price</option></select></div>`;
+ <select class="chip" data-fs="sort" aria-label="Sort"><option value="id">Sort: number</option><option value="name"${f.sort=='name'?' selected':''}>Sort: name</option><option value="color"${f.sort=='color'?' selected':''}>Sort: color</option><option value="cost"${f.sort=='cost'?' selected':''}>Sort: cost</option><option value="qty"${f.sort=='qty'?' selected':''}>Sort: quantity</option><option value="price"${f.sort=='price'?' selected':''}>Sort: price</option></select></div>`;
 }
 function renderHeroCounts(){
  if(!S.cur||!S.cards[S.cur])return;
