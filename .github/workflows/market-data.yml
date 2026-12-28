@@ -19,6 +19,7 @@ jobs:
       - run: npm install --no-save sharp@0.33.5
       - run: node scripts/build-art.mjs
         continue-on-error: true
+        timeout-minutes: 35
       - name: Save changes
         run: |
           git config user.name "binder-bot"
