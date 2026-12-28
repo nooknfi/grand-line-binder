@@ -25,4 +25,5 @@ jobs:
           git config user.email "binder-bot@users.noreply.github.com"
           git add market/market.json
           [ -f market/art.json ] && git add market/art.json
-          git diff --cached --quiet || (git commit -m "Update prices and cards" && git push)
+          # catch up with anything saved since this run started (another run, or your own uploads), then save
+          git diff --cached --quiet || (git commit -m "Update prices and cards" && git pull --rebase -X theirs origin main && git push)
