@@ -17,8 +17,13 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 /**
  * Grand Line Binder: wraps the same index.html used by the web page.
@@ -95,7 +100,7 @@ public class MainActivity extends Activity {
         });
 
         if (savedInstanceState != null) web.restoreState(savedInstanceState);
-        else web.loadUrl("file:///android_asset/index.html");
+        else loadPage();
     }
 
     @Override
@@ -135,7 +140,66 @@ public class MainActivity extends Activity {
             v -> { if (!"1".equals(v)) MainActivity.super.onBackPressed(); });
     }
 
+    /* ---------- updates without reinstalling ----------
+       The page can download the newest index.html from GitHub and save it here (Update button).
+       The saved copy is used only while it's newer than the one built into the app, so installing
+       a newer APK always takes over again. Relative files (music) still come from the app. */
+    private static final String SAVED = "page.html";
+    private static final Pattern VER = Pattern.compile("APP_VERSION='(\\d+)\\.(\\d+)\\.(\\d+)'");
+
+    private static int versionOf(String html) {
+        Matcher m = VER.matcher(html);
+        return m.find() ? Integer.parseInt(m.group(1)) * 10000 + Integer.parseInt(m.group(2)) * 100 + Integer.parseInt(m.group(3)) : 0;
+    }
+
+    private String read(InputStream in) throws Exception {
+        try (InputStream i = in; ByteArrayOutputStream o = new ByteArrayOutputStream()) {
+            byte[] b = new byte[65536]; int n;
+            while ((n = i.read(b)) > 0) o.write(b, 0, n);
+            return new String(o.toByteArray(), StandardCharsets.UTF_8);
+        }
+    }
+
+    private void loadPage() {
+        try {
+            File f = new File(getFilesDir(), SAVED);
+            if (f.exists()) {
+                String html = read(new java.io.FileInputStream(f));
+                int builtIn = versionOf(read(getAssets().open("index.html")));
+                if (versionOf(html) > builtIn) {
+                    web.loadDataWithBaseURL("file:///android_asset/index.html", html, "text/html", "utf-8", null);
+                    return;
+                }
+                f.delete(); // the app itself is newer now
+            }
+        } catch (Exception e) { /* fall back to the built-in page */ }
+        web.loadUrl("file:///android_asset/index.html");
+    }
+
     private class Bridge {
+        /** Saves a newer index.html downloaded from GitHub. Returns false if it doesn't look like the app. */
+        @JavascriptInterface
+        public boolean savePage(String html) {
+            if (html == null || html.length() < 100000 || !html.contains("Grand Line Binder") || versionOf(html) == 0) return false;
+            try {
+                File tmp = new File(getFilesDir(), SAVED + ".tmp");
+                try (FileOutputStream o = new FileOutputStream(tmp)) { o.write(html.getBytes(StandardCharsets.UTF_8)); }
+                return tmp.renameTo(new File(getFilesDir(), SAVED));
+            } catch (Exception e) { return false; }
+        }
+
+        /** Opens the newest page (after savePage). */
+        @JavascriptInterface
+        public void reloadPage() { runOnUiThread(MainActivity.this::loadPage); }
+
+        /** Goes back to the page built into the app. */
+        @JavascriptInterface
+        public void resetPage() { new File(getFilesDir(), SAVED).delete(); runOnUiThread(MainActivity.this::loadPage); }
+
+        /** Lets the page know this app can update itself. */
+        @JavascriptInterface
+        public int updater() { return 1; }
+
         @JavascriptInterface
         public void share(String text) {
             Intent i = new Intent(Intent.ACTION_SEND);
