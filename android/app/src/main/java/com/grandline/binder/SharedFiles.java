@@ -11,7 +11,7 @@ import android.provider.OpenableColumns;
 import java.io.File;
 import java.io.FileNotFoundException;
 
-/** Lets other apps read deck pictures the user chose to share (files in cache/shared only). */
+/** Lets other apps read deck pictures the user chose to share, and lets the camera app save a photo (files in cache/shared only). */
 public class SharedFiles extends ContentProvider {
     public static final String AUTHORITY = "com.grandline.binder.shared";
 
@@ -26,10 +26,14 @@ public class SharedFiles extends ContentProvider {
 
     @Override
     public ParcelFileDescriptor openFile(Uri uri, String mode) throws FileNotFoundException {
-        return ParcelFileDescriptor.open(fileFor(uri), ParcelFileDescriptor.MODE_READ_ONLY);
+        File f = fileFor(uri);
+        // the camera app may write the photo it takes (capture-*.jpg); everything else is read-only
+        if (mode != null && mode.contains("w") && f.getName().startsWith("capture-"))
+            return ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_WRITE | ParcelFileDescriptor.MODE_TRUNCATE);
+        return ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_ONLY);
     }
 
-    @Override public String getType(Uri uri) { return "image/png"; }
+    @Override public String getType(Uri uri) { return String.valueOf(uri.getLastPathSegment()).endsWith(".jpg") ? "image/jpeg" : "image/png"; }
 
     @Override
     public Cursor query(Uri uri, String[] projection, String sel, String[] args, String sort) {

@@ -1,6 +1,8 @@
 package com.grandline.binder;
 
 import android.Manifest;
+import android.content.ClipData;
+import android.provider.MediaStore;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
@@ -35,6 +37,7 @@ public class MainActivity extends Activity {
     private WebView web;
     private ValueCallback<Uri[]> fileCallback;
     private PermissionRequest pendingCamera;
+    private Uri cameraUri;   // where the camera app saves a photo taken from a file picker
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -80,7 +83,11 @@ public class MainActivity extends Activity {
                 try {
                     Intent i = params.createIntent();
                     i.addCategory(Intent.CATEGORY_OPENABLE);
-                    startActivityForResult(Intent.createChooser(i, "Choose a file"), REQ_FILE);
+                    Intent cam = cameraIntent(params);
+                    if (cam != null && params.isCaptureEnabled()) { startActivityForResult(cam, REQ_FILE); return true; } // "Take a photo"
+                    Intent chooser = Intent.createChooser(i, "Choose a file");
+                    if (cam != null) chooser.putExtra(Intent.EXTRA_INITIAL_INTENTS, new Intent[]{cam});           // offer the camera too
+                    startActivityForResult(chooser, REQ_FILE);
                 } catch (Exception e) {
                     fileCallback = null;
                     return false;
@@ -103,6 +110,25 @@ public class MainActivity extends Activity {
         else loadPage();
     }
 
+    /** Camera app intent that saves a full-size photo for a picture file picker (null if not possible). */
+    private Intent cameraIntent(WebChromeClient.FileChooserParams params) {
+        boolean images = false;
+        for (String t : params.getAcceptTypes()) if (t == null || t.isEmpty() || t.startsWith("image")) images = true;
+        if (!images || checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) return null;
+        try {
+            File dir = new File(getCacheDir(), "shared");
+            dir.mkdirs();
+            File f = new File(dir, "capture-" + System.currentTimeMillis() + ".jpg");
+            f.createNewFile();
+            cameraUri = Uri.parse("content://" + SharedFiles.AUTHORITY + "/" + f.getName());
+            Intent cam = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+            cam.putExtra(MediaStore.EXTRA_OUTPUT, cameraUri);
+            cam.setClipData(ClipData.newRawUri("", cameraUri));
+            cam.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            return cam.resolveActivity(getPackageManager()) != null ? cam : null;
+        } catch (Exception e) { return null; }
+    }
+
     @Override
     public void onRequestPermissionsResult(int code, String[] perms, int[] results) {
         if (code == REQ_CAMERA && pendingCamera != null) {
@@ -116,7 +142,13 @@ public class MainActivity extends Activity {
     @Override
     protected void onActivityResult(int code, int result, Intent data) {
         if (code == REQ_FILE && fileCallback != null) {
-            fileCallback.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(result, data));
+            Uri[] picked = WebChromeClient.FileChooserParams.parseResult(result, data);
+            if (result == RESULT_OK && (picked == null || picked.length == 0) && cameraUri != null) {
+                File shot = new File(new File(getCacheDir(), "shared"), cameraUri.getLastPathSegment());
+                if (shot.length() > 0) picked = new Uri[]{cameraUri};   // a photo taken with the camera app
+            }
+            cameraUri = null;
+            fileCallback.onReceiveValue(picked);
             fileCallback = null;
             return;
         }
