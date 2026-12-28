@@ -55,6 +55,36 @@ select.hbtn{appearance:none;padding-right:14px}
 #welcome[hidden]{display:none}
 .scanres.noshot{grid-template-columns:minmax(0,1fr)!important}
 .tag.tcgv{background:#2b6cb0;max-width:calc(100% - 56px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+.bsctl{background:var(--panel);border-radius:16px;padding:14px 16px;margin:6px 0 14px}.bsctl .chips{margin:6px 0 10px}
+.bsctl .btn.dis{opacity:.5;pointer-events:none}
+.bsmsg{margin:10px 0 4px;font-weight:600}.bsmsg .bar{margin-top:6px}
+.bspages{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scroll-snap-type:x mandatory}
+.bspage{position:relative;flex:0 0 min(92%,520px);scroll-snap-align:start;border-radius:12px;overflow:hidden;background:#000}
+.bspage img,.bspage svg{display:block;width:100%;height:auto}.bspage svg{position:absolute;inset:0;height:100%}
+.bspage polygon{fill:rgba(0,0,0,.12);stroke-width:5;stroke:#9aa3b5}.bspage text{font:700 46px system-ui;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:6px;text-anchor:middle;dominant-baseline:middle}
+.bspage .b-ok polygon{stroke:#2fa36b}.bspage .b-warn polygon{stroke:#f0b429;fill:rgba(240,180,41,.18)}.bspage .b-bad polygon{stroke:#e5484d;fill:rgba(229,72,77,.2)}.bspage .b-mute polygon{stroke:#666;fill:rgba(0,0,0,.45)}.bspage g{cursor:pointer}
+.bspno{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.6);color:#fff;font-size:12.5px;padding:3px 8px;border-radius:8px}
+.bsrev h2{margin:6px 0 2px}.bssum{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.bssum span,.bsst{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--panel2)}
+.ok{color:#2fa36b}.warn{color:#d69a00}.bad{color:#e5484d}.mute{color:var(--mute)}
+.bssum .ok,.bsst.ok{background:rgba(47,163,107,.14)}.bssum .warn,.bsst.warn{background:rgba(240,180,41,.18)}.bssum .bad,.bsst.bad{background:rgba(229,72,77,.15)}
+.bslist{display:grid;gap:12px;margin:10px 0 90px}
+.bsrow{background:var(--panel);border-radius:16px;padding:12px;border:2px solid transparent;transition:border-color .3s}.bsrow.s-warn{border-color:rgba(240,180,41,.55)}.bsrow.s-bad{border-color:rgba(229,72,77,.55)}.bsrow.off{opacity:.55}.bsrow.flash{border-color:var(--gold)}
+.bshead{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px}.bshead .bsst{justify-self:start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bsno{font-weight:700;font-size:13.5px}.bsinc{display:flex;align-items:center;gap:6px;font-weight:700}.bsinc input{width:20px;height:20px}
+.bsbody{display:grid;grid-template-columns:minmax(0,92px) minmax(0,92px) minmax(0,1fr);gap:10px;margin-top:10px;align-items:start}
+.bsbody figure{margin:0}.bsbody figure img,.bsnone{width:100%;aspect-ratio:600/838;object-fit:cover;border-radius:7px;background:var(--panel2);display:block}.bsnone{display:grid;place-items:center;font-size:28px;color:var(--mute)}
+.bsbody figcaption{font-size:11.5px;color:var(--mute);text-align:center;margin-top:3px}
+.bsname{font-weight:700;line-height:1.25}.bscount{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}.bscount button{width:36px;height:36px;border-radius:10px;border:0;background:var(--panel2);color:var(--goldink);font-size:20px;font-weight:700;cursor:pointer}.bscount button:disabled{opacity:.35}
+.bswarn{color:#d69a00;font-size:13px;margin:6px 0 0}
+.bsvers{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px}.bsv{flex:0 0 72px;border:2px solid transparent;background:var(--panel2);border-radius:9px;padding:3px;cursor:pointer;color:var(--ink)}.bsv.on{border-color:var(--gold)}.bsv img{width:100%;aspect-ratio:600/838;object-fit:cover;border-radius:6px;display:block;background:var(--panel)}.bsv span{display:block;font-size:11px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bsfix{display:flex;gap:8px;margin-top:10px}.bsfix input{flex:1;min-width:0;font-size:16px;padding:9px 12px;border-radius:10px;border:1px solid var(--line,rgba(127,127,127,.3));background:var(--bg);color:var(--ink)}
+.bsbar{position:sticky;bottom:0;display:flex;gap:10px;justify-content:flex-end;padding:12px;margin:0 -4px;background:linear-gradient(transparent,var(--bg) 30%);z-index:3}.bsbar .btn{min-height:46px}.bsbar [data-bsgo2]{flex:1;max-width:360px}
+.bsdone{background:rgba(47,163,107,.14);border-radius:16px;padding:14px 16px;margin:6px 0 14px}.bsdone h3{margin:0 0 4px}
+@media(max-width:420px){.bsbody{grid-template-columns:minmax(0,78px) minmax(0,78px) minmax(0,1fr)}}
+#updBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;width:min(560px,calc(100% - 20px));display:flex;align-items:center;gap:8px;padding:10px 10px 10px 14px;border-radius:16px;background:var(--panel);box-shadow:0 10px 30px rgba(0,0,0,.35);border:1px solid var(--gold)}
+#updBar>div{flex:1;min-width:0;display:flex;flex-direction:column}#updBar .note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#updBar .x{position:static;flex:none}
+@media(max-width:480px){#updBar{flex-wrap:wrap;padding-right:46px}#updBar>div{flex:1 1 100%}#updBar .btn{flex:1}#updBar .x{position:absolute;top:6px;right:6px}}
+.updbox{background:var(--panel2);border-radius:12px;padding:10px 14px;margin:8px 0}.updbox p{margin:4px 0}.updnotes{margin:6px 0 10px;padding-left:20px}.updnotes li{margin:3px 0}
+button.sidever{width:100%;background:none;border:0;cursor:pointer;font:inherit;font-size:11.5px}button.sidever:hover{color:var(--ink)}
 .newver{margin:16px 0 8px;padding:14px;border-radius:14px;background:var(--panel2);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.newver .btn{flex:1 1 100%;margin-top:6px}
 .fix .wide{width:100%;margin-top:4px}
 .note.ok{color:var(--ink);background:var(--panel2);padding:8px 10px;border-radius:10px;margin:4px 0}
@@ -325,6 +355,7 @@ dialog::backdrop{background:rgba(3,8,20,.75)}
  <button class="set decklink" data-wl=""><div class="row"><span class="lbl">WISHLIST & MISSING</span><span class="note" id="wishN"></span></div><div class="nm">What to buy next</div></button>
  <button class="set decklink" data-stp=""><div class="row"><span class="lbl">STARTER DECKS</span><span class="note" id="stN"></span></div><div class="nm">Boxes you own and what's inside</div></button>
  <button class="set decklink" data-scan=""><div class="row"><span class="lbl">SCAN CARDS</span></div><div class="nm">Add cards with your camera</div></button>
+  <button class="set decklink" data-bscan=""><div class="row"><span class="lbl">SCAN A BINDER PAGE</span></div><div class="nm">Add a whole page at once, check it first</div></button>
  <div id="sets"><div class="loading"><i class="spin"></i>Loading sets…</div></div>
  <p class="note" style="padding:10px 8px" id="dataInfo"></p>
 </aside>
@@ -338,8 +369,10 @@ dialog::backdrop{background:rgba(3,8,20,.75)}
 {
 /* App owner: paste your free Firebase project's Web API key and project ID here (see SETUP-ACCOUNTS.md). Leave blank for offline-only. */
 /* App version: bump this for every release (major.minor.patch). The Android build reads it from here. */
-const APP_VERSION='1.9.1';
+const APP_VERSION='1.11.0';
 const CHANGELOG=[
+ ['1.11.0','2026-12-27',['Smarter scanning: cards are recognised by their picture as well as their number, so a card with a hidden or unreadable number can still be found, the right version (alt art) is picked from the picture, and a card whose number and picture disagree is flagged for you to check','New: Update button. The app checks your GitHub page for a newer version and updates in seconds with Update now, without reinstalling','Check for updates any time from the side menu (under the version number) or Collection > About']],
+ ['1.10.0','2026-12-27',['New: Scan a binder page. Photograph a whole page (4, 9 or 12 pockets, or several pages) and the app reads every pocket at once','A review screen shows each pocket with your photo, the card it found and how sure it is; fix the version, type a card in, change counts or untick anything. Nothing is added until you tap Add','Empty pockets are skipped, the 4-copy limit is checked across all pockets, and Undo puts everything back']],
  ['1.9.1','2026-12-16',['Fixed: the color filter had disappeared from most sets after the last update; it’s back','New: Sort by color']],
  ['1.9.0','2026-12-16',['About 1,000 missing versions added automatically: Winner and Tournament Packs, regionals, championship and anniversary sets, deck exclusives and more, with TCGplayer pictures and prices','They sit next to the regular card, marked with a blue tag naming the version, and can be removed from a set like any other card','Added versions count as alt arts in the art filter']],
  ['1.8.1','2026-12-16',['Add missing versions: the scanner now always offers “Add it as a new version”, even when it finds the card number','The Add a card form fills in the name, rarity, type and set from the number, has a Version choice (alt art, manga, SP, treasure…) and adds a new version next to the existing ones instead of replacing them','Every card window has “Add another version of this card”','Added versions get the real card’s color, cost, power and effect, so they work in search and the deck builder']],
@@ -473,6 +506,7 @@ pickLeader=NAVF.pickLeader=navWrap('pickLeader',pickLeader,()=>false);
 openDeck=NAVF.openDeck=navWrap('openDeck',openDeck,a=>NAV.now&&NAV.now.name=='openDeck'&&NAV.now.a[0]==a[0]);
 openWish=NAVF.openWish=navWrap('openWish',openWish,a=>!!a[0]);
 openScanner=NAVF.openScanner=navWrap('openScanner',openScanner,()=>false);
+openBinderScan=NAVF.openBinderScan=navWrap('openBinderScan',openBinderScan,()=>false);
 openStarters=NAVF.openStarters=navWrap('openStarters',openStarters,a=>!!a[0]);
 openStarter=NAVF.openStarter=navWrap('openStarter',openStarter,a=>!!a[1]);
 function navPushHist(){try{history.pushState({glb:NAV.stack.length},'')}catch{}}
@@ -758,7 +792,7 @@ function renderSets(){
   h+='</details>';
  }
 
- $('#sets').innerHTML=(h||'<p class="note">No sets found.</p>')+sideAcct()+`<span class="sidever">Grand Line Binder v${APP_VERSION}</span>`;
+ $('#sets').innerHTML=(h||'<p class="note">No sets found.</p>')+sideAcct()+`<button class="sidever" data-upd="check">Grand Line Binder v${APP_VERSION} · Check for updates</button>`;
  let u=0,t=0;for(const k in S.col)if(k.startsWith(S.lang+':')&&S.col[k].q>0){u++;t+=S.col[k].q}
  $('#totOwned').textContent=u;$('#totCopies').textContent=t;
  $('#langName').textContent=(LANGS.find(l=>l[0]==S.lang)||[,''])[1];
@@ -874,7 +908,7 @@ function scoreCard(h,toks,phrase,fuzzy){
 }
 async function search(q){
  S.q=q;
- if(!q.trim()){const back=S.sFrom||S.cur||ls.get('glb.cur',null);S.sFrom=null;S.sScope='all';if(back&&back!=='__stats'&&S.packs.some(p=>p.id==back))openSet(back,true);else if(back=='__stats')openStats();else if(back=='__deck')openDeck(S.dk);else if(back=='__wish')openWish();else if(back=='__st')openStarters();else if(back=='__std')openStarter(S.stg);else if(back=='__scan')openScanner();else if(back=='__decks'||back=='__leader')openDecks();return}
+ if(!q.trim()){const back=S.sFrom||S.cur||ls.get('glb.cur',null);S.sFrom=null;S.sScope='all';if(back&&back!=='__stats'&&S.packs.some(p=>p.id==back))openSet(back,true);else if(back=='__stats')openStats();else if(back=='__deck')openDeck(S.dk);else if(back=='__wish')openWish();else if(back=='__st')openStarters();else if(back=='__std')openStarter(S.stg);else if(back=='__scan')openScanner();else if(back=='__bscan')openBinderScan();else if(back=='__decks'||back=='__leader')openDecks();return}
  if(S.sFrom==null){S.sFrom=S.cur||null;S.sScope='all'}
  $('#main').innerHTML='<div class="loading"><i class="spin"></i>Searching every set…</div>';
  await S.allLoaded;   // search runs over the sets already saved on the device: no extra download
@@ -957,10 +991,11 @@ async function openStats(){
  <h3>Everything you own</h3><p class="note">${Object.entries(allLangs).map(([l,n])=>esc((LN.find(x=>x[0]==l)||[,l])[1])+': '+n).join(' · ')||'None yet'}</p>
  <h3>Offline</h3><p class="note">Card lists for every set are saved on this device automatically. Pictures are saved as you view them; save them all ahead of time to browse everything with no internet (about 35 KB per card, ${Math.round(total*0.035)} MB for all ${total} cards).</p>
  <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" id="saveAll">Save all pictures offline</button><button class="btn alt" id="saveOwned">Save pictures of my cards</button><button class="btn alt" id="chkBtn">Check for new cards now</button><button class="btn alt" id="expBtn">Export / import</button><button class="btn alt" id="impApp">Import from another app</button></div>
- <h3>About</h3><p class="note">Grand Line Binder <b>v${APP_VERSION}</b> · ${CHANGELOG[0][1]}</p>
+ <h3>About</h3><p class="note">Grand Line Binder <b>v${APP_VERSION}</b> · ${CHANGELOG[0][1]}</p><div id="updBox" class="updbox"></div>
  <details class="whatsnew"><summary class="note">What’s new</summary>${CHANGELOG.map(([v,d,l])=>`<p class="note"><b>v${v}</b> · ${d}</p><ul class="note">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</details>
  <h3>Progress by set</h3>${rows.filter(r=>r[2]).map(([p,o,n])=>`<div class="prog"><b>${esc(p.label||p.title)}</b><div class="bar"><i style="width:${o/n*100}%"></i></div><span class="note">${o} / ${n}</span></div>`).join('')}
 `;
+ updBox();
 }
 
 /* Official banned list + tournament meta decks. Shared by the daily data bot and the Android app. */
@@ -1490,14 +1525,31 @@ async function cardFrom(img){
  return centerCard(big);
 }
 /* reads a straightened card both ways up, then falls back to the picture when only part of the number was read */
+const ART_OK=.8; // picture distance below which a match counts as a good guess (test photos: right card 0.02-0.5, wrong cards 1.1+)
 async function identify(card,quick){
- let raw='';
+ let raw='';const hasArt=await loadArt();
  for(const c of [card,rot180(card)]){
   const r=await readNum(c,quick);raw+=r.text+' ';
-  if(r.n){let b=null;try{b=await bestMatch(c,r.n)}catch{}return{n:b?b.n:r.n,id:b&&b.id,card:c,raw}}
+  if(r.n){
+   if(hasArt){ // the number decides the card; the picture picks the version and double-checks the number
+    const n=r.n,ps=printsOf(n).map(p=>p.id),vr=artRank(c,ps,ps.length),top=artTop(c,4),own=vr[0];
+    if(own||!ps.length){
+     if(top[0]&&own&&num(top[0].id)!==n&&top[0].d<own.d*.55&&top[0].d<ART_OK)return{n,id:own.id,card:c,raw,disagree:top[0],alts:top,vr};
+     return{n,id:own?own.id:null,card:c,raw,alts:top,vr};
+    }
+   }
+   let b=null;try{b=await bestMatch(c,r.n)}catch{}return{n:b?b.n:r.n,id:b&&b.id,card:c,raw};
+  }
   if(quick)break;
  }
  const part=partialNums(raw);
+ if(hasArt){ // no number: recognise the card by its picture
+  const top=artTop(card,5);let pick=part.length?top.find(t=>part.includes(num(t.id))&&t.d<ART_OK*1.3):null;
+  if(!pick&&top[0]&&top[0].d<ART_OK&&(!top[1]||top[0].d<top[1].d*.85))pick=top[0];
+  if(pick)return{n:num(pick.id),id:pick.id,card,raw,guess:true,byArt:true,alts:top};
+  if(part.length){const b=await bestAmong(card,part).catch(()=>null);if(b)return{n:b.n,id:b.id,card,raw,guess:true,alts:top}}
+  return{n:null,card,raw,alts:top};
+ }
  if(part.length){const b=await bestAmong(card,part).catch(()=>null);if(b)return{n:b.n,id:b.id,card,raw,guess:true}}
  return{n:null,card,raw};
 }
@@ -1934,6 +1986,292 @@ const tcgFor=pid=>(tcgExtras()[pid]||[]);
 // short tag for a version name: "Winner Pack 2026 Vol. 3" -> "Winner Pack", "Tournament Pack 2026" -> "Tournament"
 function shortVer(v){const w=String(v).replace(/[-·]/g,' ').split(/\s+/).filter(x=>x&&!/^(vol\.?|\d+|-)$/i.test(x));let out='';for(const x of w){const t=out?out+' '+x:x;if(t.length>12)break;out=t}return out||String(v).slice(0,10)}
 
+/* ---------- recognising cards by their picture ----------
+   market/art.json (built by the GitHub bot) holds a 174-byte fingerprint of every card's art.
+   The recipe must match scripts/build-art.mjs. */
+const REPO_RAW='https://raw.githubusercontent.com/nooknfi/grand-line-binder/main/';
+const ART={ids:null,fp:null,ix:null,loading:null,size:174};
+function loadArt(){
+ if(ART.ids)return Promise.resolve(true);if(ART.loading)return ART.loading;
+ return ART.loading=(async()=>{
+  let a=await cget('art').catch(()=>null);
+  if(!a||Date.now()-(a.got||0)>3*864e5){try{const r=await fetch(REPO_RAW+'market/art.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.ids&&j.fp){a={...j,got:Date.now()};cput('art',a)}}}catch{}}
+  if(!a||!a.ids)return false;
+  const bin=atob(a.fp),fp=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)fp[i]=bin.charCodeAt(i);
+  ART.ids=a.ids;ART.fp=fp;ART.size=a.size||174;ART.ix=new Map(a.ids.map((id,i)=>[id,i]));return true;
+ })().catch(()=>false).finally(()=>{ART.loading=null});
+}
+function artFp(card){
+ const W=240,H=336,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';
+ // two steps down keeps the shrink close to the one the bot uses
+ const m=document.createElement('canvas');m.width=480;m.height=672;const mx=m.getContext('2d');mx.imageSmoothingQuality='high';mx.drawImage(card,0,0,480,672);x.drawImage(m,0,0,W,H);
+ const px=x.getImageData(0,0,W,H).data,S=60,T=84,g=new Float64Array(S*T),cr=new Float64Array(S*T*3);
+ for(let y=0;y<T;y++)for(let xx=0;xx<S;xx++){let r=0,gg=0,b=0;for(let a=0;a<4;a++)for(let d=0;d<4;d++){const i=((y*4+a)*W+(xx*4+d))*4;r+=px[i];gg+=px[i+1];b+=px[i+2]}r/=16;gg/=16;b/=16;const k=y*S+xx;g[k]=r*.3+gg*.59+b*.11;cr[k*3]=r;cr[k*3+1]=gg;cr[k*3+2]=b}
+ const out=new Uint8Array(174),cells=[];
+ for(let by=0;by<12;by++)for(let bx=0;bx<13;bx++){let s=0;for(let y=0;y<4;y++)for(let q=0;q<4;q++)s+=g[(4+by*4+y)*S+4+bx*4+q];cells.push(s/16)}
+ const mn=cells.reduce((a,b)=>a+b)/cells.length,sd=Math.sqrt(cells.reduce((a,b)=>a+(b-mn)**2,0)/cells.length)||1;
+ cells.forEach((v,i)=>out[i]=Math.max(0,Math.min(255,Math.round((v-mn)/sd*40)+128)));
+ let o=156;for(let cy=0;cy<3;cy++)for(let cx=0;cx<3;cx++){let r=0,gg=0,b=0;for(let y=4+cy*16;y<4+cy*16+16;y++)for(let q=4+Math.round(cx*52/3);q<4+Math.round((cx+1)*52/3);q++){const k=(y*S+q)*3;r+=cr[k];gg+=cr[k+1];b+=cr[k+2]}const t=r+gg+b||1;out[o++]=Math.round(r/t*255);out[o++]=Math.round(gg/t*255)}
+ return out;
+}
+function artDist(f,i){const p=ART.fp,o=i*ART.size;let dg=0,dc=0;for(let k=0;k<156;k++){const d=f[k]-p[o+k];dg+=d*d}for(let k=156;k<174;k++){const d=f[k]-p[o+k];dc+=d*d}return dg/156/1600+dc/18/65025*40}
+// closest cards by picture (both ways up); ids limits the search, e.g. to the versions of one number
+function artRank(card,ids,n=8){
+ if(!ART.ids)return[];const fs=[artFp(card),artFp(rot180(card))],L=[];
+ const each=i=>{const d=Math.min(artDist(fs[0],i),artDist(fs[1],i));L.push({id:ART.ids[i],d})};
+ if(ids){for(const id of ids){const i=ART.ix.get(id);if(i!=null)each(i)}}else for(let i=0;i<ART.ids.length;i++)each(i);
+ return L.sort((a,b)=>a.d-b.d).slice(0,n);
+}
+// best different card numbers by picture, for "it also looks like…" suggestions
+function artTop(card,n=5){const out=[],seen=new Set();for(const r of artRank(card,null,60)){const k=num(r.id);if(seen.has(k))continue;seen.add(k);out.push(r);if(out.length>=n)break}return out}
+
+/* ---------- app updates from GitHub: "Update now" ----------
+   Checks the index.html on GitHub. In the Android app the new page is saved and opened straight away
+   (no reinstall); on GitHub Pages a refresh is enough; a copy opened from a file downloads the new file. */
+const vnum=v=>String(v).split('.').reduce((a,x)=>a*1000+(+x||0),0);
+const UPD={v:null,html:null,notes:[],checking:false,last:ls.get('glb.updchk',0)};
+const canSelfUpdate=()=>{try{return !!(window.AndroidBridge&&AndroidBridge.updater&&AndroidBridge.updater())}catch{return false}};
+const APK_URL='https://github.com/nooknfi/grand-line-binder/releases/latest/download/GrandLineBinder.apk';
+async function checkAppUpdate(manual){
+ if(UPD.checking)return;if(!manual&&Date.now()-UPD.last<6*3600e3)return;
+ UPD.checking=true;updBox();
+ try{
+  const r=await fetch(REPO_RAW+'index.html?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;
+  const html=await r.text(),m=html.match(/APP_VERSION='(\d+\.\d+\.\d+)'/);if(!m||!html.includes('Grand Line Binder'))throw 0;
+  UPD.last=Date.now();ls.set('glb.updchk',UPD.last);
+  if(vnum(m[1])>vnum(APP_VERSION)){UPD.v=m[1];UPD.html=html;UPD.notes=notesFrom(html,APP_VERSION);if(manual||ls.get('glb.updskip','')!==UPD.v)showUpdBar()}
+  else{UPD.v=null;UPD.html=null;if(manual)toast(`You have the latest version (v${APP_VERSION})`)}
+ }catch{if(manual)toast('Couldn’t check for updates. Check your internet connection.')}
+ finally{UPD.checking=false;updBox()}
+}
+// the new version's "What's new" lines, read from its changelog
+function notesFrom(html,since){const i=html.indexOf('const CHANGELOG=[');if(i<0)return[];const part=html.slice(i,i+30000),out=[];
+ for(const m of part.matchAll(/\['(\d+\.\d+\.\d+)','[^']*',\[((?:\s*'(?:\\.|[^'\\])*'\s*,?)*)\]\]/g)){if(vnum(m[1])<=vnum(since))break;for(const t of m[2].matchAll(/'((?:\\.|[^'\\])*)'/g))out.push(t[1].replace(/\\'/g,"'"))}
+ return out.slice(0,8)}
+function showUpdBar(){let b=$('#updBar');if(!b){b=document.createElement('div');b.id='updBar';b.setAttribute('role','status');document.body.appendChild(b)}
+ b.innerHTML=`<div><b>Update available: v${esc(UPD.v)}</b><span class="note">${esc(UPD.notes[0]||'New features and fixes')}</span></div><button class="btn alt" data-upd="notes">What’s new</button><button class="btn" data-upd="go">Update now</button><button class="x" data-upd="later" aria-label="Not now">×</button>`}
+function updBox(){const b=$('#updBox');if(!b)return;
+ b.innerHTML=UPD.v?`<p><b>v${esc(UPD.v)} is available.</b></p>${UPD.notes.length?`<ul class="updnotes">${UPD.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>`:''}<div class="row brow"><button class="btn" data-upd="go">Update now</button></div>`
+ :`<p class="note">${UPD.checking?'Checking GitHub for a newer version…':UPD.last?'You have the latest version. Last checked '+new Date(UPD.last).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'.':'Updates come from your GitHub page.'}</p><div class="row brow"><button class="btn alt" data-upd="check"${UPD.checking?' disabled':''}>Check for updates</button>${window.AndroidBridge&&!canSelfUpdate()?`<a class="btn alt" href="${APK_URL}">Get the latest app</a>`:''}</div>`}
+async function applyUpd(){
+ if(!UPD.html)return;
+ try{ls.set('glb.col',S.col)}catch{}
+ if(canSelfUpdate()){
+  if(AndroidBridge.savePage(UPD.html)){toast('Updating…');setTimeout(()=>AndroidBridge.reloadPage(),400)}
+  else toast('That update couldn’t be installed. Please try again later.');
+  return;
+ }
+ if(window.AndroidBridge){location.href=APK_URL;toast('Downloading the latest app…');return} // older app without the updater
+ if(/github\.io$/.test(location.hostname)){location.reload();return}
+ // a copy opened from a file on this computer: save the new index.html over the old one
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([UPD.html],{type:'text/html'}));a.download='index.html';document.body.appendChild(a);a.click();a.remove();
+ const dl=$('#dlg');dl.innerHTML=`<button class="x" data-close aria-label="Close">×</button><div class="pad"><h2>Almost done</h2><p>The new <b>index.html</b> (v${esc(UPD.v)}) is downloading.</p><ol class="updsteps"><li>Move it into your Grand Line Binder folder and replace the old index.html.</li><li>Open it again. Your cards and decks are kept.</li></ol><p class="note">Tip: put your page on GitHub Pages and it updates itself. See “04 Build, release and update steps”.</p></div>`;if(!dl.open)dl.showModal();
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-upd]');if(!t)return;const k=t.dataset.upd;
+ if(k=='check')return checkAppUpdate(true);
+ if(k=='go')return applyUpd();
+ if(k=='later'){ls.set('glb.updskip',UPD.v||'');const b=$('#updBar');if(b)b.remove();return}
+ if(k=='notes'){const dl=$('#dlg');dl.innerHTML=`<button class="x" data-close aria-label="Close">×</button><div class="pad"><h2>What’s new in v${esc(UPD.v)}</h2><ul class="updnotes">${UPD.notes.map(n=>`<li>${esc(n)}</li>`).join('')||'<li>New features and fixes</li>'}</ul><div class="row brow"><button class="btn" data-upd="go">Update now</button></div></div>`;if(!dl.open)dl.showModal()}
+});
+
+/* ---------- Binder page scan: photograph a whole binder page, check everything, then add ----------
+   This is the only part of the app that asks before changing anything: nothing is added until "Add" on the review screen. */
+const BS={pages:[],items:[],busy:false,stop:false,undo:null,done:null,tab:'all'};
+const GRIDS=[['auto','Auto'],['3x3','9 pockets'],['2x2','4 pockets'],['3x4','12 pockets (tall)'],['4x3','12 pockets (wide)']];
+const bsGrid=()=>ls.get('glb.bsgrid','auto');
+// every card-shaped outline in the photo (pockets of one page are about the same size)
+function findCards(cv,can){
+ const src=cv.imread(can),g=new cv.Mat(),e=new cv.Mat(),cs=new cv.MatVector(),h=new cv.Mat(),k=cv.Mat.ones(3,3,cv.CV_8U),A=can.width*can.height;let best=[];
+ try{
+  cv.cvtColor(src,g,cv.COLOR_RGBA2GRAY);cv.GaussianBlur(g,g,new cv.Size(5,5),0);
+  const scan=()=>{const out=[];cv.findContours(e,cs,h,cv.RETR_LIST,cv.CHAIN_APPROX_SIMPLE);
+   for(let i=0;i<cs.size();i++){const c=cs.get(i),a=cv.contourArea(c);
+    if(a>A*.012&&a<A*.45){const q=orderPts(rectPts(cv.minAreaRect(c))),w=(dist2(q[0],q[1])+dist2(q[3],q[2]))/2,hh=(dist2(q[0],q[3])+dist2(q[1],q[2]))/2,ar=w/hh,fill=a/(w*hh);
+     if(ar>.6&&ar<.86&&fill>.8)out.push({q,a,w,h:hh,cx:(q[0].x+q[2].x)/2,cy:(q[0].y+q[2].y)/2})}
+    c.delete()}
+   return keepCards(out)};
+  for(const [lo,hi] of [[30,100],[60,180],[15,50]]){cv.Canny(g,e,lo,hi);cv.dilate(e,e,k);const r=scan();if(r.length>best.length)best=r}
+  for(const t of [cv.THRESH_BINARY,cv.THRESH_BINARY_INV]){cv.threshold(g,e,0,255,t+cv.THRESH_OTSU);cv.morphologyEx(e,e,cv.MORPH_CLOSE,k);const r=scan();if(r.length>best.length)best=r}
+ }finally{[src,g,e,cs,h,k].forEach(m=>m.delete())}
+ return best;
+}
+function keepCards(L){
+ if(L.length<2)return[];
+ let ref=null,top=0;for(const b of L){const n=L.filter(o=>o.a>b.a*.65&&o.a<b.a*1.5).length;if(n>top||(n==top&&b.a>ref.a)){top=n;ref=b}}
+ const same=L.filter(o=>o.a>ref.a*.6&&o.a<ref.a*1.6).sort((a,b)=>b.a-a.a),kept=[];
+ for(const b of same)if(!kept.some(o=>Math.abs(o.cx-b.cx)<o.w*.5&&Math.abs(o.cy-b.cy)<o.h*.5))kept.push(b);
+ // reading order: rows top to bottom, left to right
+ kept.sort((a,b)=>a.cy-b.cy);const rows=[];for(const b of kept){const r=rows.find(r=>Math.abs(r[0].cy-b.cy)<b.h*.5);r?r.push(b):rows.push([b])}
+ return rows.flatMap(r=>r.sort((a,b)=>a.cx-b.cx));
+}
+// pockets sit in a grid: work out the rows and columns from the cards that were found and add any pocket that was missed (glare, empty sleeve)
+function fillGrid(f){
+ const w=f.map(b=>b.w).sort((a,b)=>a-b)[f.length>>1],h=f.map(b=>b.h).sort((a,b)=>a-b)[f.length>>1];
+ const ang=Math.atan2(...f.map(b=>[b.q[1].y-b.q[0].y,b.q[1].x-b.q[0].x]).reduce((s,v)=>[s[0]+v[0],s[1]+v[1]],[0,0]));
+ const cos=Math.cos(-ang),sin=Math.sin(-ang),rot=b=>({u:b.cx*cos-b.cy*sin,v:b.cx*sin+b.cy*cos});   // undo the page's tilt before grouping
+ const P=f.map(b=>({b,...rot(b)})),group=(key,tol)=>{const g=[];for(const p of [...P].sort((a,b)=>a[key]-b[key])){const last=g[g.length-1];if(last&&Math.abs(p[key]-last.c)<tol){last.m.push(p);last.c=last.m.reduce((s,x)=>s+x[key],0)/last.m.length}else g.push({c:p[key],m:[p]})}return g};
+ const R=group('v',h*.5),C=group('u',w*.5);
+ if(R.length*C.length>20||R.length*C.length<=f.length)return f;
+ const out=[];
+ for(const r of R)for(const c of C){
+  const hit=P.find(p=>Math.abs(p.v-r.c)<h*.5&&Math.abs(p.u-c.c)<w*.5);
+  if(hit){out.push(hit.b);continue}
+  const cx=c.c*Math.cos(ang)-r.c*Math.sin(ang),cy=c.c*Math.sin(ang)+r.c*Math.cos(ang),dx=[Math.cos(ang),Math.sin(ang)],dy=[-Math.sin(ang),Math.cos(ang)];
+  const pt=(a,b)=>({x:cx+dx[0]*a*w/2+dy[0]*b*h/2,y:cy+dx[1]*a*w/2+dy[1]*b*h/2});
+  out.push({q:[pt(-1,-1),pt(1,-1),pt(1,1),pt(-1,1)],w,h,cx,cy,a:w*h,filled:true});
+ }
+ return out;
+}
+// the binder page itself (largest four-sided shape), to straighten it before cutting it into pockets
+function findPage(cv,can){
+ const src=cv.imread(can),g=new cv.Mat(),e=new cv.Mat(),cs=new cv.MatVector(),h=new cv.Mat(),k=cv.Mat.ones(5,5,cv.CV_8U),A=can.width*can.height;let best=null;
+ try{cv.cvtColor(src,g,cv.COLOR_RGBA2GRAY);cv.GaussianBlur(g,g,new cv.Size(5,5),0);
+  for(const [lo,hi] of [[30,100],[60,180]]){cv.Canny(g,e,lo,hi);cv.dilate(e,e,k);cv.findContours(e,cs,h,cv.RETR_EXTERNAL,cv.CHAIN_APPROX_SIMPLE);
+   for(let i=0;i<cs.size();i++){const c=cs.get(i),a=cv.contourArea(c);if(a>A*.35&&a<A*.98&&(!best||a>best.a)){const ap=new cv.Mat();cv.approxPolyDP(c,ap,.03*cv.arcLength(c,true),true);if(ap.rows==4&&cv.isContourConvex(ap)){const p=[];for(let j=0;j<4;j++)p.push({x:ap.data32S[j*2],y:ap.data32S[j*2+1]});const s=p.map(q=>q.x+q.y),d=p.map(q=>q.y-q.x);best={a,q:[p[s.indexOf(Math.min(...s))],p[d.indexOf(Math.min(...d))],p[s.indexOf(Math.max(...s))],p[d.indexOf(Math.max(...d))]]}}ap.delete()}c.delete()}
+   if(best)break}
+ }finally{[src,g,e,cs,h,k].forEach(m=>m.delete())}
+ return best&&best.q;
+}
+const cardRatio=600/838;
+function isEmptyPocket(c){const t=document.createElement('canvas');t.width=24;t.height=34;const x=t.getContext('2d',{willReadFrequently:true});x.drawImage(c,0,0,24,34);const p=x.getImageData(0,0,24,34).data;let m=0,n=0,v=0;for(let i=0;i<p.length;i+=4){m+=p[i]*.3+p[i+1]*.59+p[i+2]*.11;n++}m/=n;for(let i=0;i<p.length;i+=4){const y=p[i]*.3+p[i+1]*.59+p[i+2]*.11;v+=(y-m)**2}return Math.sqrt(v/n)<14}
+// cut a photo into pockets: card outlines first, then a straightened page grid, then the whole photo as a grid
+async function pocketsFrom(img,grid){
+ const big=toCanvas(img,3200),cv=await getCV(),vw=toCanvas(big,1400),vs=vw.width/big.width;
+ if(cv&&grid=='auto'){try{const sc=1000/Math.max(big.width,big.height),sm=toCanvas(big,1000),f=findCards(cv,sm);
+  if(f.length>=2&&f.length<=20){const Q=fillGrid(f).map(b=>b.q.map(p=>({x:p.x/sc,y:p.y/sc})));return{view:vw,how:'cards',cells:Q.map(q=>({box:q.map(p=>({x:p.x*vs,y:p.y*vs})),card:warpTo(cv,big,q,...cardSize(q))}))}}}catch(e){}}
+ const [cols,rows]=(grid=='auto'?'3x3':grid).split('x').map(Number);
+ let page=big,view=vw,how='grid';
+ if(cv){try{const sc=800/Math.max(big.width,big.height),sm=toCanvas(big,800),q=findPage(cv,sm);if(q){const Q=q.map(p=>({x:p.x/sc,y:p.y/sc}));page=warpTo(cv,big,Q,cols*700,Math.round(rows*700/cardRatio));view=toCanvas(page,1400);how='page'}}catch(e){}}
+ const cw=page.width/cols,ch=page.height/rows,ks=view.width/page.width,cells=[];
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
+  const x0=c*cw,y0=r*ch,cell=document.createElement('canvas');cell.width=Math.round(cw);cell.height=Math.round(ch);cell.getContext('2d').drawImage(page,x0,y0,cw,ch,0,0,cell.width,cell.height);
+  let card=null;
+  if(cv){try{const sc=600/Math.max(cell.width,cell.height),sm=toCanvas(cell,600),q=findQuad(cv,sm);if(q){const Q=q.map(p=>({x:p.x/sc,y:p.y/sc}));card=warpTo(cv,cell,Q,...cardSize(Q))}}catch(e){}}
+  if(!card){const ins=.04;const c2=document.createElement('canvas');c2.width=Math.round(cell.width*(1-2*ins));c2.height=Math.round(cell.height*(1-2*ins));c2.getContext('2d').drawImage(cell,cell.width*ins,cell.height*ins,c2.width,c2.height,0,0,c2.width,c2.height);card=centerCard(c2)}
+  cells.push({box:[{x:x0*ks,y:y0*ks},{x:(x0+cw)*ks,y:y0*ks},{x:(x0+cw)*ks,y:(y0+ch)*ks},{x:x0*ks,y:(y0+ch)*ks}],card});
+ }
+ return{view,how,cells};
+}
+// how sure the picture is about which version (alt art) it is
+async function versionScores(card,n){
+ const t=thumbOf(card),ps=printsOf(n),ths=await Promise.all(ps.map(c=>cardThumb(c).catch(()=>null))),out=[];
+ ps.forEach((c,i)=>{const th=ths[i];if(!th)return;let d=0;for(let j=0;j<t.length;j++)d+=(t[j]-th[j])**2;out.push({id:c.id,d:d/t.length})});
+ return out.sort((a,b)=>a.d-b.d);
+}
+const smallShot=c=>{const o=document.createElement('canvas');o.width=240;o.height=Math.round(240/cardRatio);o.getContext('2d').drawImage(c,0,0,o.width,o.height);return o.toDataURL('image/jpeg',.8)};
+async function readPocket(card){
+ if(isEmptyPocket(card))return{st:'empty'};
+ const res=await identify(card,false),shot=smallShot(res.card||card);
+ const A=res.alts||[],a0=A[0],a1=A[1],alts=a0&&(a0.d<1||!a1||a0.d<a1.d*.8)?A.filter(a=>a.d<Math.max(1,a0.d*1.25)).map(a=>a.id):[],ad=(res.alts||[]).map(a=>+a.d.toFixed(3)); // only suggest cards that look reasonably close
+ if(!res.n)return{st:'none',shot,raw:res.raw,alts,ad};
+ const ps=printsOf(res.n);let id=res.id||(ps[0]&&ps[0].id),st=res.guess?'guess':'sure';
+ if(res.disagree)st='check';
+ else if(!res.guess&&ps.length>1){const sc=res.vr&&res.vr.length>1?res.vr:await versionScores(res.card||card,res.n).catch(()=>[]);if(sc.length>=2&&sc[0].d*1.35<sc[1].d)id=sc[0].id;else{st='ver';if(sc[0])id=sc[0].id}}
+ return{st,n:res.n,id,shot,raw:res.raw,alts,ad,byArt:!!res.byArt,dis:res.disagree&&res.disagree.id};
+}
+async function bsAddPhotos(files){
+ if(BS.busy||!files.length)return;BS.busy=true;BS.stop=false;BS.done=null;
+ try{await getOcr()}catch{BS.busy=false;bsMsg('Could not load the card reader. Check your internet connection.');return}
+ await S.allLoaded;
+ for(const f of files){if(BS.stop)break;
+  const img=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=URL.createObjectURL(f)});
+  if(!img){toast('That photo could not be opened');continue}
+  const pno=BS.pages.length+1;bsMsg(`Page ${pno}: finding the pockets…`,0);
+  const P=await pocketsFrom(img,bsGrid());
+  const page={no:pno,img:P.view.toDataURL('image/jpeg',.82),w:P.view.width,h:P.view.height,how:P.how,boxes:P.cells.map(c=>c.box)};BS.pages.push(page);drawBS();
+  for(let i=0;i<P.cells.length;i++){if(BS.stop)break;
+   bsMsg(`Page ${pno}: reading pocket ${i+1} of ${P.cells.length}…`,(i)/P.cells.length);
+   let r;try{r=await readPocket(P.cells[i].card)}catch(e){r={st:'none',shot:smallShot(P.cells[i].card)}}
+   BS.items.push({key:pno+'-'+(i+1),page:pno,pocket:i+1,add:1,on:r.st!=='none'&&r.st!=='empty',...r});drawBS();
+  }
+ }
+ BS.busy=false;bsMsg(BS.stop?'Stopped. Check what was read below.':'');drawBS();
+}
+function bsMsg(t,p){S.bsMsg=t;S.bsP=p;const m=$('#bsMsg');if(m){m.hidden=!t;m.querySelector('span').textContent=t||'';const b=m.querySelector('i');if(b)b.style.width=p==null?'100%':Math.round(p*100)+'%'}}
+const verLabel=(c,short)=>c.tcg?(short?shortVer(c.ver):c.ver):/_p\d/.test(c.id)?(short?'Alt '+c.id.split('_p')[1]:'Alt art'):/_r\d/.test(c.id)?'Reprint':c.custom?(short?'Mine':'Your added version'):(short?'Regular':'Regular art');
+const BS_ST={sure:['Sure','ok'],ver:['Check the version','warn'],guess:['Best guess','warn'],art:['Matched by picture','warn'],check:['Number and picture differ','warn'],none:['Not found','bad'],fixed:['Changed by you','ok'],empty:['Empty pocket','mute']};
+// total each card would reach with every ticked pocket added
+function bsPlan(){const add={};for(const it of BS.items)if(it.on&&it.id)add[it.id]=(add[it.id]||0)+it.add;const plan=[];for(const id in add){const have=qty(id),mx=maxQ(id),to=Math.min(mx,have+add[id]);plan.push({id,have,want:add[id],to,gain:to-have})}return plan}
+function openBinderScan(){
+ S.cur='__bscan';renderSets();$('#side').classList.remove('open');drawBS();
+}
+function drawBS(){
+ if(S.cur!=='__bscan')return;
+ const items=BS.items.filter(i=>i.st!=='empty'),empty=BS.items.length-items.length,need=items.filter(i=>i.st=='ver'||i.st=='guess'||i.st=='none'||i.st=='check'),plan=bsPlan(),gain=plan.reduce((a,p)=>a+p.gain,0),g=bsGrid();
+ const st=i=>BS_ST[i.st=='guess'&&i.byArt?'art':i.st]||BS_ST.sure;
+ const pageImg=p=>`<div class="bspage"><img src="${p.img}" alt="Page ${p.no}"><svg viewBox="0 0 ${p.w} ${p.h}" preserveAspectRatio="none">${p.boxes.map((b,k)=>{const it=BS.items.find(x=>x.key==p.no+'-'+(k+1)),cl=it?st(it)[1]:'wait';return `<g class="b-${cl}" data-bsgo="${p.no}-${k+1}"><polygon points="${b.map(q=>q.x.toFixed(0)+','+q.y.toFixed(0)).join(' ')}"/><text x="${((b[0].x+b[2].x)/2).toFixed(0)}" y="${((b[0].y+b[2].y)/2).toFixed(0)}">${k+1}</text></g>`}).join('')}</svg><div class="bspno">Page ${p.no}</div></div>`;
+ const vers=it=>{const ps=it.n?printsOf(it.n):[];if(ps.length<2)return'';return `<div class="bsvers" role="group" aria-label="Version">${ps.slice(0,12).map(c=>{const u=c.tcgp?tcgImg(c.tcgp,200):im(c.img_full_url||c.img_url,200);return `<button class="bsv${c.id==it.id?' on':''}" data-bsver="${esc(it.key)}" data-id="${esc(c.id)}" title="${esc(c.ver||c.id)}"><img data-src="${esc(u)}" alt=""><span>${esc(verLabel(c,1))}</span></button>`}).join('')}</div>`};
+ const sugg=it=>{if(!['guess','none','check'].includes(it.st)||!it.alts||!it.alts.length)return'';const L=it.alts.filter(a=>num(a)!==it.n).map(findCard).filter(Boolean).slice(0,4);if(!L.length)return'';
+  return `<div class="bssug"><div class="note">${it.st=='check'?'The picture looks more like':it.st=='none'?'Is it one of these? (by picture)':'The picture also looks like'}:</div><div class="bsvers">${L.map(c=>`<button class="bsv" data-bspick="${esc(it.key)}" data-id="${esc(c.id)}"><img data-src="${esc(c.tcgp?tcgImg(c.tcgp,200):im(c.img_full_url||c.img_url,200))}" alt=""><span>${esc(num(c.id))}</span></button>`).join('')}</div></div>`};
+ const row=it=>{const c=it.id&&findCard(it.id),[lab,cl]=st(it),p=plan.find(x=>x.id==it.id),mx=it.id?maxQ(it.id):4,have=it.id?qty(it.id):0;
+  const u=c?(c.tcgp?tcgImg(c.tcgp,330):im(c.img_full_url||c.img_url,330)):'',up=c&&S.ov['p:'+key(c.id)]?'':'';
+  return `<div class="bsrow s-${cl}${it.on?'':' off'}" id="bs-${esc(it.key)}">
+  <div class="bshead"><span class="bsno">${BS.pages.length>1?'Page '+it.page+' · ':''}Pocket ${it.pocket}</span><span class="bsst ${cl}">${lab}</span>${it.id?`<label class="bsinc"><input type="checkbox" data-bson="${esc(it.key)}"${it.on?' checked':''}> Add</label>`:''}</div>
+  <div class="bsbody"><figure><img src="${it.shot}" alt="Your photo"><figcaption>Your photo</figcaption></figure>
+   <figure>${c?`<img data-src="${esc(u)}" data-o="${esc(c.img_full_url||c.img_url||'')}" alt="" onerror="imgFail(this)">`:'<div class="bsnone">?</div>'}<figcaption>${c?'Match':'No match'}</figcaption></figure>
+   <div class="bsinfo">${c?`<div class="bsname">${esc(num(c.id))} · ${esc(unent(c.name))}</div><div class="note">${esc(verLabel(c))}${c.rarity?' · '+esc(rarityShort(c.rarity)):''}</div>`:`<div class="bsname">Couldn’t tell which card this is</div><div class="note">${it.raw?'It read “'+esc(String(it.raw).replace(/\s+/g,' ').trim().slice(0,40))+'”. ':''}Type the number or name below.</div>`}
+    ${c?`<div class="bscount"><button data-bsq="${esc(it.key)}" data-d="-1" aria-label="One less"${it.add<=1?' disabled':''}>−</button><b>${it.add}</b><button data-bsq="${esc(it.key)}" data-d="1" aria-label="One more"${it.add>=mx?' disabled':''}>+</button><span class="note">You have ${have} → ${p&&it.on?p.to:have}${mx==4?' (max 4)':' (max '+mx+')'}</span></div>
+    ${p&&it.on&&p.gain<p.want?`<p class="bswarn">${p.have>=mx?`You already have ${mx}. Nothing will be added for this card.`:`Only ${p.gain} more will fit (max ${mx}).`}</p>`:''}`:''}
+   </div></div>${vers(it)}${sugg(it)}
+  <div class="bsfix"><input data-bstype="${esc(it.key)}" placeholder="${c?'Wrong card? Type the number or name':'Type the number or name, e.g. OP01-016'}" autocapitalize="characters"><button class="btn alt" data-bsfind="${esc(it.key)}">Find</button></div><div class="bspick" id="bsp-${esc(it.key)}"></div></div>`};
+ const list=BS.tab=='check'?need:items;
+ $('#main').innerHTML=`<div class="hero"><div><div class="sub">Add a whole binder page at once</div><h1>Scan a binder page</h1><div class="sub">Take a photo of a binder page, flat and in good light. The app reads every pocket, then shows you everything to check. <b>Nothing is added until you tap Add.</b></div></div></div>
+ ${BS.done?`<div class="bsdone"><h3>Added ${BS.done.n} card${BS.done.n==1?'':'s'} to your binder</h3><p class="note">${BS.done.lines}</p><div class="row brow"><button class="btn alt" data-bsundo>Undo</button><button class="btn" data-bsnew>Scan another page</button></div></div>`:''}
+ <div class="bsctl"><div class="note">Page type</div><div class="chips">${GRIDS.map(([v,l])=>`<button class="chip${g==v?' on':''}" data-bsgrid="${v}">${l}</button>`).join('')}</div>
+  <div class="row brow"><label class="btn${BS.busy?' dis':''}">Take a photo<input type="file" accept="image/*" capture="environment" id="bsCam" hidden${BS.busy?' disabled':''}></label><label class="btn alt${BS.busy?' dis':''}">Choose photos<input type="file" accept="image/*" multiple id="bsFiles" hidden${BS.busy?' disabled':''}></label>${BS.busy?'<button class="btn alt" data-bsstop>Stop</button>':''}</div>
+  <div class="bsmsg" id="bsMsg"${S.bsMsg?'':' hidden'}><span>${esc(S.bsMsg||'')}</span><div class="bar"><i style="width:${S.bsP==null?100:Math.round(S.bsP*100)}%"></i></div></div>
+  <p class="note">Tips: whole page in the photo, phone held flat, no glare on the sleeves. You can add several pages before checking.</p></div>
+ ${BS.pages.length?`<div class="bspages">${BS.pages.map(pageImg).join('')}</div>`:''}
+ ${items.length||empty?`<div class="bsrev"><h2>Check before adding</h2><p class="note">Nothing has changed yet. Fix anything that’s wrong, untick what you don’t want, then tap Add.</p>
+  <div class="bssum"><span class="ok">${items.filter(i=>i.st=='sure'||i.st=='fixed').length} sure</span><span class="warn">${need.filter(i=>i.st!='none').length} to check</span><span class="bad">${items.filter(i=>i.st=='none').length} not found</span>${empty?`<span class="mute">${empty} empty pocket${empty==1?'':'s'} skipped</span>`:''}</div>
+  <div class="chips"><button class="chip${BS.tab=='all'?' on':''}" data-bstab="all">All (${items.length})</button><button class="chip${BS.tab=='check'?' on':''}" data-bstab="check">Needs a look (${need.length})</button></div>
+  <div class="bslist">${list.map(row).join('')||'<p class="note">Nothing to check here.</p>'}</div></div>
+  <div class="bsbar"><button class="btn alt" data-bscancel>Start over</button><button class="btn" data-bsgo2${gain?'':' disabled'}>${gain?`Add ${gain} card${gain==1?'':'s'} to my binder`:'Nothing to add'}</button></div>`:''}`;
+ watchImgs($('#main'));
+}
+function bsFind(k){
+ const it=BS.items.find(i=>i.key==k),inp=document.querySelector(`[data-bstype="${CSS.escape(k)}"]`),box=$('#bsp-'+CSS.escape(k));if(!it||!inp||!box)return;
+ const v=inp.value.trim();if(!v)return;const nums=parseTyped(v);let hits=[];
+ if(nums.length==1&&!nums[0].endsWith('-')){const ps=printsOf(nums[0]);if(ps.length){const reg=ps.find(c=>c.id==nums[0])||ps[0];return bsChoose(k,reg.id)}} // exact number: regular art, the other versions show in the row
+ else if(nums.length)for(const n of nums)hits.push(...(n.endsWith('-')?pool().filter(c=>num(c.id).startsWith(n)).slice(0,30):printsOf(n)));
+ else{const q=norm(v);hits=pool().filter(c=>norm(unent(c.name)).includes(q)).slice(0,30)}
+ hits.sort((a,b)=>(a.id.includes('_')-b.id.includes('_'))||a.id.localeCompare(b.id,'en',{numeric:true}));
+ if(hits.length==1){bsChoose(k,hits[0].id);return}
+ box.innerHTML=hits.length?`<p class="note">Tap the right card:</p><div class="bsvers">${hits.slice(0,30).map(c=>`<button class="bsv" data-bspick="${esc(k)}" data-id="${esc(c.id)}"><img data-src="${esc(c.tcgp?tcgImg(c.tcgp,200):im(c.img_full_url||c.img_url,200))}" alt=""><span>${esc(num(c.id))}${/_/.test(c.id)?' ◆':''}</span></button>`).join('')}</div>`:`<p class="note">No card matches “${esc(v)}”.</p>`;
+ watchImgs(box);
+}
+function bsChoose(k,id){const it=BS.items.find(i=>i.key==k);if(!it)return;it.id=id;it.n=num(id);it.st='fixed';it.on=true;it.add=Math.min(it.add||1,maxQ(id));drawBS();const el=$('#bs-'+CSS.escape(k));if(el)el.scrollIntoView({block:'center'})}
+function bsConfirm(){
+ const plan=bsPlan().filter(p=>p.gain>0);if(!plan.length)return;
+ BS.undo=plan.map(p=>[p.id,p.have]);
+ for(const p of plan)setQty(p.id,p.to);
+ const n=plan.reduce((a,p)=>a+p.gain,0);
+ BS.done={n,lines:plan.slice(0,12).map(p=>{const c=findCard(p.id);return `${esc(num(p.id))} ${esc(c?unent(c.name):'')} +${p.gain}`}).join(' · ')+(plan.length>12?` · and ${plan.length-12} more`:'')};
+ BS.items=[];BS.pages=[];BS.tab='all';S.bsMsg='';drawBS();toast(`Added ${n} card${n==1?'':'s'}`);$('#main').scrollTop=0;
+}
+document.addEventListener('change',e=>{
+ const t=e.target;if(!t||S.cur!=='__bscan')return;
+ if(t.id=='bsCam'||t.id=='bsFiles'){const f=[...t.files];t.value='';bsAddPhotos(f)}
+ else if(t.dataset.bson){const it=BS.items.find(i=>i.key==t.dataset.bson);if(it){it.on=t.checked;drawBS()}}
+});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target&&e.target.dataset&&e.target.dataset.bstype){e.preventDefault();bsFind(e.target.dataset.bstype)}});
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-bscan],[data-bsgrid],[data-bsq],[data-bsver],[data-bspick],[data-bsfind],[data-bstab],[data-bsgo],[data-bsgo2],[data-bscancel],[data-bsundo],[data-bsnew],[data-bsstop]');if(!t)return;
+ if(t.dataset.bscan!==undefined)return openBinderScan();
+ if(t.dataset.bsgrid){ls.set('glb.bsgrid',t.dataset.bsgrid);return drawBS()}
+ if(t.dataset.bsq){const it=BS.items.find(i=>i.key==t.dataset.bsq);if(it){it.add=Math.max(1,Math.min(maxQ(it.id),it.add+(+t.dataset.d)));drawBS()}return}
+ if(t.dataset.bsver){const it=BS.items.find(i=>i.key==t.dataset.bsver);if(it){it.id=t.dataset.id;if(it.st=='ver'||it.st=='guess')it.st='fixed';it.on=true;drawBS()}return}
+ if(t.dataset.bspick)return bsChoose(t.dataset.bspick,t.dataset.id);
+ if(t.dataset.bsfind)return bsFind(t.dataset.bsfind);
+ if(t.dataset.bstab){BS.tab=t.dataset.bstab;return drawBS()}
+ if(t.dataset.bsgo){const el=$('#bs-'+CSS.escape(t.dataset.bsgo));if(el){if(BS.tab=='check'&&el.hidden)BS.tab='all';el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1200)}return}
+ if(t.dataset.bsgo2!==undefined)return bsConfirm();
+ if(t.dataset.bscancel!==undefined){if(BS.busy)BS.stop=true;BS.items=[];BS.pages=[];BS.tab='all';S.bsMsg='';return drawBS()}
+ if(t.dataset.bsundo!==undefined){if(BS.undo){for(const [id,q] of BS.undo)setQty(id,q);toast('Undone. Your counts are back to how they were.')}BS.undo=null;BS.done=null;return drawBS()}
+ if(t.dataset.bsnew!==undefined){BS.done=null;BS.undo=null;return drawBS()}
+ if(t.dataset.bsstop!==undefined){BS.stop=true;bsMsg('Stopping after this pocket…')}
+});
+
 /* fix-it panel inside the card window */
 function fixPanel(c){
  const has=!!S.upic[key(c.id)];
@@ -2108,7 +2446,7 @@ document.addEventListener('click',e=>{
  if(m){mus.a&&mus.a.pause();musUi('')}else{if(mus.a&&mus.a.src&&mus.i>=0){mus.a.volume=ls.get('glb.vol',.6);mus.a.play().then(()=>musUi(SONGS[mus.order[mus.i]][1])).catch(()=>{})}else musNext()}
 },true);
 
-window.__mus=mus;
+window.__mus=mus;window.__bs=BS;
 function closeWelcome(){musStop();$('#welcome').hidden=true;document.body.classList.remove('wl');const w=$('#welcome .wall');if(w)w.innerHTML=''}
 async function afterSignIn(isNew){
  const local=Object.keys(S.col).length;
@@ -2259,7 +2597,8 @@ applyAcctBtn();if(!ls.get('glb.setup',''))welcome();else if(S.acct)doSync();
 start();
 sharedDeckFromHash();window.addEventListener('hashchange',sharedDeckFromHash);
 {const pv=ls.get('glb.ver','');if(pv&&pv!==APP_VERSION)setTimeout(()=>toast(`Updated to v${APP_VERSION} · see What’s new under Collection`),1500);ls.set('glb.ver',APP_VERSION)}
-setInterval(()=>{checkUpdates();doSync();loadMarket()},20*60e3);
+setInterval(()=>{checkUpdates();doSync();loadMarket();checkAppUpdate(false)},20*60e3);
+setTimeout(()=>checkAppUpdate(false),8000);
 }
 </script>
 </body>
