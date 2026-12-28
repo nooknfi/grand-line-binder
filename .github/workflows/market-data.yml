@@ -4,7 +4,7 @@ on:
     - cron: '23 */6 * * *'   # every 6 hours
   workflow_dispatch:
   push:
-    paths: ['scripts/build-market.mjs']
+    paths: ['scripts/build-market.mjs', 'scripts/build-art.mjs']
 permissions:
   contents: write
 jobs:
@@ -15,9 +15,14 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
       - run: node scripts/build-market.mjs
+      # card picture fingerprints for scanning (only new cards are processed after the first run)
+      - run: npm install --no-save sharp@0.33.5
+      - run: node scripts/build-art.mjs
+        continue-on-error: true
       - name: Save changes
         run: |
           git config user.name "binder-bot"
           git config user.email "binder-bot@users.noreply.github.com"
           git add market/market.json
+          [ -f market/art.json ] && git add market/art.json
           git diff --cached --quiet || (git commit -m "Update prices and cards" && git push)
