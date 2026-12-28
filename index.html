@@ -375,8 +375,9 @@ dialog::backdrop{background:rgba(3,8,20,.75)}
 {
 /* App owner: paste your free Firebase project's Web API key and project ID here (see SETUP-ACCOUNTS.md). Leave blank for offline-only. */
 /* App version: bump this for every release (major.minor.patch). The Android build reads it from here. */
-const APP_VERSION='1.11.2';
+const APP_VERSION='1.11.3';
 const CHANGELOG=[
+ ['1.11.3','2026-12-28',['The tick circle now remembers your count: untick a card by mistake and tick it again to get the same number of copies back (it also says how many it put back)']],
  ['1.11.2','2026-12-27',['Full code check: the music button on the sign-in screen now uses the app’s font (its font setting was being ignored)','Small clean-ups found by the check; no change to how anything works']],
  ['1.11.1','2026-12-27',['Fixed: Take a photo on the binder page scan opened the gallery instead of the camera. It now opens a camera inside the app with full-resolution photos','You can take several pages in a row; each one is read while you turn to the next']],
  ['1.11.0','2026-12-27',['Smarter scanning: cards are recognised by their picture as well as their number, so a card with a hidden or unreadable number can still be found, the right version (alt art) is picked from the picture, and a card whose number and picture disagree is flagged for you to check','New: Update button. The app checks your GitHub page for a newer version and updates in seconds with Update now, without reinstalling','Check for updates any time from the side menu (under the version number) or Collection > About']],
@@ -483,12 +484,21 @@ const maxQ=id=>String(id).startsWith('DON-')?10:4; // 4 = a full playset; DON!! 
 const qty=id=>Math.min(maxQ(id),(S.col[key(id)]||{}).q||0);
 function capCol(){let ch=0;const now=Date.now();for(const k in S.col){if(k.startsWith('box:'))continue;const m=k.startsWith('don:')?10:4,o=S.col[k];if((o.q||0)>m){S.col[k]={...o,q:m,t:now};ch++}}if(ch)ls.set('glb.col',S.col);return ch}
 let saveT=null;
-function setQty(id,n){
+function setQty(id,n,how){
  const mx=maxQ(id);if((n|0)>mx){toast(mx==4?'4 copies is a full playset — that\'s the most you can track':'10 is the most DON!! cards you can track');if(qty(id)>=mx)return}
  n=Math.max(0,Math.min(mx,n|0));
- S.col[key(id)]={...(S.col[key(id)]||{}),q:n,t:Date.now()};
+ const o={...(S.col[key(id)]||{}),q:n,t:Date.now()};
+ // "was" remembers how many you had when the circle took the card off, so tapping it again puts them back
+ if(how=='off'){const had=qty(id);if(had>0)o.was=had}else delete o.was;
+ S.col[key(id)]=o;
  clearTimeout(saveT);saveT=setTimeout(()=>ls.set('glb.col',S.col),150);
  refreshCard(id);updateRows(id);renderHeroCounts();queueSync();
+}
+// the circle / "I have this card": off remembers the count, on puts that count back
+function togOwn(id){
+ const n=qty(id),was=(S.col[key(id)]||{}).was|0;
+ if(n){setQty(id,0,'off');toast(n>1?`Removed. Tap the circle again to put back your ${n} copies`:'Removed. Tap the circle again to put it back');return}
+ const back=Math.min(maxQ(id),was||1);setQty(id,back);if(was>1)toast(`Put back your ${back} copies`);
 }
 window.addEventListener('pagehide',()=>ls.set('glb.col',S.col));
 document.addEventListener('click',e=>{const sm=e.target.closest&&e.target.closest('.sgrp>summary');if(!sm)return;const d=sm.parentNode;S.gopen=S.gopen||ls.get('glb.gopen',{});S.gopen[d.dataset.g]=d.open?0:1;ls.set('glb.gopen',S.gopen)},true); // remember the drop-downs you open
@@ -2576,7 +2586,7 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('button,[data-close]');if(!t)return;
  if(t.dataset.set)return openSet(t.dataset.set);
  if(t.dataset.q)return setQty(t.dataset.q,qty(t.dataset.q)+ +t.dataset.d);
- if(t.dataset.tog)return setQty(t.dataset.tog,qty(t.dataset.tog)?0:1);
+ if(t.dataset.tog)return togOwn(t.dataset.tog);
  if(t.dataset.open)return openCard(t.dataset.open);
  if(t.hasAttribute('data-close'))return $('#dlg').close();
  if(t.dataset.scope){S.sScope=t.dataset.scope;S.sShow=240;return drawSearch()}
