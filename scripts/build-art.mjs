@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import sharp from 'sharp';
 const SRCS = ['https://raw.githubusercontent.com/buhbbl/punk-records/main/', 'https://cdn.jsdelivr.net/gh/buhbbl/punk-records@main/'];
-const OUT = 'market/art.json', FP = 174, PER_RUN = +(process.env.ART_MAX || 8000), LOCAL = process.env.ART_LOCAL || '';
+const OUT = 'market/art.json', FP = 174, PER_RUN = +(process.env.ART_MAX || 8000), BUDGET = +(process.env.ART_MINUTES || 25) * 60000, T0 = Date.now(), LOCAL = process.env.ART_LOCAL || '';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const LOG = [];
 const say = (...a) => { const t = a.join(' '); console.log(t); LOG.push(t); };
@@ -41,7 +41,7 @@ async function fpOf(buf) { const { data, info } = await sharp(buf).removeAlpha()
 async function imgBuf(url) {
   if (LOCAL) return fs.readFileSync(LOCAL + '/' + url);
   const tries = ['https://wsrv.nl/?url=' + encodeURIComponent(url) + '&w=330&output=png', url];
-  for (const u of tries) for (let i = 0; i < 2; i++) { try { const r = await fetch(u, { signal: AbortSignal.timeout(20000) }); if (r.ok) return Buffer.from(await r.arrayBuffer()); } catch {} await sleep(800); }
+  for (const u of tries) { try { const r = await fetch(u, { signal: AbortSignal.timeout(15000) }); if (r.ok) return Buffer.from(await r.arrayBuffer()); } catch {} await sleep(300); }
   return null;
 }
 async function main() {
@@ -59,15 +59,14 @@ async function main() {
   const have = new Map(); const ob = Buffer.from(old.fp || '', 'base64'); (old.ids || []).forEach((id, i) => have.set(id, ob.subarray(i * FP, (i + 1) * FP)));
   const todo = cards.filter(c => !have.has(c.id)).slice(0, PER_RUN);
   say(cards.length, 'cards,', have.size, 'already done,', todo.length, 'to do now');
-  let done = 0, fail = 0, i = 0, firstErr = '';
-  await Promise.all(Array.from({ length: 6 }, async () => { while (i < todo.length) { const c = todo[i++]; const b = await imgBuf(c.url); if (!b) { fail++; firstErr = firstErr || 'could not download ' + c.url; continue; } try { have.set(c.id, Buffer.from(await fpOf(b))); done++; } catch (e) { fail++; firstErr = firstErr || 'could not read picture ' + c.id + ': ' + String(e.message || e).slice(0, 80); } if ((done + fail) % 500 == 0) say(done + fail, '/', todo.length); } }));
-  const ids = [...have.keys()].filter(id => seen.has(id)).sort();
-  const fp = Buffer.concat(ids.map(id => have.get(id))).toString('base64');
+  let done = 0, fail = 0, i = 0, firstErr = '', outOfTime = false;
+  const save = () => { const ids = [...have.keys()].filter(id => seen.has(id)).sort(); fs.mkdirSync('market', { recursive: true }); fs.writeFileSync(OUT, JSON.stringify({ v: 1, updated: new Date().toISOString(), size: FP, ids, fp: Buffer.concat(ids.map(id => have.get(id))).toString('base64') })); return ids; };
+  await Promise.all(Array.from({ length: 8 }, async () => { while (i < todo.length) { if (Date.now() - T0 > BUDGET) { outOfTime = true; return; } const c = todo[i++]; const b = await imgBuf(c.url); if (!b) { fail++; firstErr = firstErr || 'could not download ' + c.url; continue; } try { have.set(c.id, Buffer.from(await fpOf(b))); done++; } catch (e) { fail++; firstErr = firstErr || 'could not read picture ' + c.id + ': ' + String(e.message || e).slice(0, 80); } if ((done + fail) % 250 == 0) { say(done + fail, '/', todo.length, 'in', Math.round((Date.now() - T0) / 60000), 'min'); if (done) save(); } } }));
+  if (outOfTime) say('time limit reached; the rest will be done on the next runs');
   if (firstErr) say('first problem:', firstErr);
-  if (!done && ids.length == (old.ids || []).length) { say('nothing new to save', fail ? `(${fail} pictures failed)` : ''); report(fail ? 'nothing saved' : 'up to date'); return; }
-  fs.mkdirSync('market', { recursive: true });
-  fs.writeFileSync(OUT, JSON.stringify({ v: 1, updated: new Date().toISOString(), size: FP, ids, fp }));
-  say('saved', ids.length, 'fingerprints (' + done, 'new,', fail, 'failed)');
+  if (!done) { say('nothing new to save', fail ? `(${fail} pictures failed)` : ''); report(fail ? 'nothing saved' : 'up to date'); return; }
+  const ids = save();
+  say('saved', ids.length, 'fingerprints (' + done, 'new,', fail, 'failed)' + (outOfTime ? ', more next run' : ''));
   report(`${ids.length} cards`);
 }
 if (process.argv[1] && process.argv[1].endsWith('build-art.mjs')) main().catch(e => { say('stopped:', String(e && e.stack || e).slice(0, 600)); report('stopped with an error'); process.exit(1); });
