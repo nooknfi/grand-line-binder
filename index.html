@@ -85,11 +85,17 @@ select.hbtn{appearance:none;padding-right:14px}
 @media(max-width:480px){#updBar{flex-wrap:wrap;padding-right:46px}#updBar>div{flex:1 1 100%}#updBar .btn{flex:1}#updBar .x{position:absolute;top:6px;right:6px}}
 .updbox{background:var(--panel2);border-radius:12px;padding:10px 14px;margin:8px 0}.updbox p{margin:4px 0}.updnotes{margin:6px 0 10px;padding-left:20px}.updnotes li{margin:3px 0}
 button.sidever{width:100%;background:none;border:0;cursor:pointer;font:inherit;font-size:11.5px}button.sidever:hover{color:var(--ink)}
+#bsCamUI{position:fixed;inset:0;z-index:80;background:#000;display:grid}#bsCamUI video{width:100%;height:100%;object-fit:contain;grid-area:1/1}
+#bsCamUI.flash::after{content:'';position:absolute;inset:0;background:#fff;opacity:.7}
+.bsguide{grid-area:1/1;align-self:center;justify-self:center;width:min(92vw,66vh);aspect-ratio:3/4;border:3px dashed rgba(255,255,255,.75);border-radius:14px;box-shadow:0 0 0 100vmax rgba(0,0,0,.25);pointer-events:none}
+.bscamtop{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;text-align:center}.bscamtop span{display:inline-block;background:rgba(0,0,0,.6);color:#fff;padding:8px 14px;border-radius:12px;font-weight:600;font-size:14px}
+.bscambar{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 18px;gap:12px}.bscambar .btn{justify-self:start}.bscambar .chip{justify-self:end}
+.bscambar .shut{width:76px;height:76px;border-radius:50%;border:5px solid #fff;background:rgba(255,255,255,.35);cursor:pointer}.bscambar .shut:active{background:#fff}
 .newver{margin:16px 0 8px;padding:14px;border-radius:14px;background:var(--panel2);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.newver .btn{flex:1 1 100%;margin-top:6px}
 .fix .wide{width:100%;margin-top:4px}
 .note.ok{color:var(--ink);background:var(--panel2);padding:8px 10px;border-radius:10px;margin:4px 0}
 .bigimg{position:relative;display:grid}.bigimg>img{grid-area:1/1;width:100%}.bigimg .hi{opacity:0;transition:opacity .2s}.bigimg .hi.ok{opacity:1}.bigimg .lo:not([src]){visibility:hidden}
-#musBtn{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:2;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);padding:8px 14px 8px 10px;border-radius:999px;background:rgba(7,14,34,.72);border:1px solid rgba(246,195,67,.45);color:#f6c343;font:600 13px/1.2 inherit;backdrop-filter:blur(6px);cursor:pointer}
+#musBtn{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:2;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);padding:8px 14px 8px 10px;border-radius:999px;background:rgba(7,14,34,.72);border:1px solid rgba(246,195,67,.45);color:#f6c343;font-family:inherit;font-weight:600;font-size:13px;line-height:1.2;backdrop-filter:blur(6px);cursor:pointer}
 #musBtn .mi{font-size:17px;width:20px;text-align:center}
 #musBtn .mt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #musBtn.off{color:#c9d1e3;border-color:rgba(255,255,255,.25)}
@@ -369,8 +375,10 @@ dialog::backdrop{background:rgba(3,8,20,.75)}
 {
 /* App owner: paste your free Firebase project's Web API key and project ID here (see SETUP-ACCOUNTS.md). Leave blank for offline-only. */
 /* App version: bump this for every release (major.minor.patch). The Android build reads it from here. */
-const APP_VERSION='1.11.0';
+const APP_VERSION='1.11.2';
 const CHANGELOG=[
+ ['1.11.2','2026-12-27',['Full code check: the music button on the sign-in screen now uses the app’s font (its font setting was being ignored)','Small clean-ups found by the check; no change to how anything works']],
+ ['1.11.1','2026-12-27',['Fixed: Take a photo on the binder page scan opened the gallery instead of the camera. It now opens a camera inside the app with full-resolution photos','You can take several pages in a row; each one is read while you turn to the next']],
  ['1.11.0','2026-12-27',['Smarter scanning: cards are recognised by their picture as well as their number, so a card with a hidden or unreadable number can still be found, the right version (alt art) is picked from the picture, and a card whose number and picture disagree is flagged for you to check','New: Update button. The app checks your GitHub page for a newer version and updates in seconds with Update now, without reinstalling','Check for updates any time from the side menu (under the version number) or Collection > About']],
  ['1.10.0','2026-12-27',['New: Scan a binder page. Photograph a whole page (4, 9 or 12 pockets, or several pages) and the app reads every pocket at once','A review screen shows each pocket with your photo, the card it found and how sure it is; fix the version, type a card in, change counts or untick anything. Nothing is added until you tap Add','Empty pockets are skipped, the 4-copy limit is checked across all pockets, and Undo puts everything back']],
  ['1.9.1','2026-12-16',['Fixed: the color filter had disappeared from most sets after the last update; it’s back','New: Sort by color']],
@@ -513,6 +521,7 @@ function navPushHist(){try{history.pushState({glb:NAV.stack.length},'')}catch{}}
 function navReset(){NAV.stack=[];NAV.now=null}
 // returns 1 when Back was used inside the app, 0 when there is nothing left to go back to
 function glbBack(){
+ if(BS.cam){bsCloseCam();return 1}
  const d=$('#dlg');if(d&&d.open){d.close();return 1}
  const sd=$('#side');if(sd&&sd.classList.contains('open')){sd.classList.remove('open');return 1}
  const w=$('#welcome');if(w&&!w.hidden){const step=w.dataset.step||'home';if(step!=='home'){welcome('home');return 1}return 0}
@@ -1695,7 +1704,7 @@ document.addEventListener('click',e=>{
 
 /* ----- import a collection from another app (CSV) ----- */
 function parseCSV(t){
- t=String(t).replace(/^﻿/,'');const first=t.split(/\r?\n/)[0]||'';
+ t=String(t).replace(/^\uFEFF/,'');const first=t.split(/\r?\n/)[0]||'';
  const del=[',',';','\t'].sort((a,b)=>first.split(b).length-first.split(a).length)[0];
  const rows=[];let row=[],f='',q=false;
  for(let i=0;i<t.length;i++){const ch=t[i];
@@ -2170,10 +2179,10 @@ async function readPocket(card){
  return{st,n:res.n,id,shot,raw:res.raw,alts,ad,byArt:!!res.byArt,dis:res.disagree&&res.disagree.id};
 }
 async function bsAddPhotos(files){
- if(BS.busy||!files.length)return;BS.busy=true;BS.stop=false;BS.done=null;
+ BS.queue=(BS.queue||[]).concat([...files]);if(BS.busy||!BS.queue.length)return;BS.busy=true;BS.stop=false;BS.done=null;
  try{await getOcr()}catch{BS.busy=false;bsMsg('Could not load the card reader. Check your internet connection.');return}
  await S.allLoaded;
- for(const f of files){if(BS.stop)break;
+ while(BS.queue.length){const f=BS.queue.shift();if(BS.stop){BS.queue=[];break}
   const img=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=URL.createObjectURL(f)});
   if(!img){toast('That photo could not be opened');continue}
   const pno=BS.pages.length+1;bsMsg(`Page ${pno}: finding the pockets…`,0);
@@ -2187,6 +2196,39 @@ async function bsAddPhotos(files){
  }
  BS.busy=false;bsMsg(BS.stop?'Stopped. Check what was read below.':'');drawBS();
 }
+
+/* ----- in-app camera for binder pages: full-resolution photos, several pages in a row ----- */
+async function bsOpenCam(){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return $('#bsCam').click();
+ let st;try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:4096},height:{ideal:3072}},audio:false})}
+ catch(e){if(/NotAllowed|Permission/i.test(e.name+e.message)&&!(location.protocol=='file:'&&!window.AndroidBridge))toast('Camera permission was denied. Allow the camera for this app, or use Choose photos.');return $('#bsCam').click()}
+ BS.cam=st;BS.shots=0;
+ const o=document.createElement('div');o.id='bsCamUI';o.innerHTML=`<video id="bsCamV" playsinline muted autoplay></video><div class="bsguide"></div>
+  <div class="bscamtop"><span id="bsCamMsg">Fit the whole page inside the frame, phone flat above it</span></div>
+  <div class="bscambar"><button class="btn alt" data-bscamx>Done</button><button class="shut" data-bsshoot aria-label="Take the picture"></button><button class="chip" data-bstorch hidden>Light</button></div>`;
+ document.body.appendChild(o);const v=$('#bsCamV');v.srcObject=st;await v.play().catch(()=>{});
+ const tr=st.getVideoTracks()[0],cap=tr&&tr.getCapabilities?tr.getCapabilities():{};
+ if(cap.torch)o.querySelector('[data-bstorch]').hidden=false;
+ try{if(cap.focusMode&&cap.focusMode.includes('continuous'))await tr.applyConstraints({advanced:[{focusMode:'continuous'}]})}catch{}
+}
+function bsCloseCam(){if(BS.cam){BS.cam.getTracks().forEach(t=>t.stop());BS.cam=null}const o=$('#bsCamUI');if(o)o.remove();BS.torch=false}
+async function bsShoot(){
+ if(!BS.cam||BS.shooting)return;BS.shooting=true;const msg=$('#bsCamMsg'),v=$('#bsCamV');msg.textContent='Hold still…';
+ try{
+  let blob=null;const tr=BS.cam.getVideoTracks()[0];
+  if(window.ImageCapture){try{blob=await new ImageCapture(tr).takePhoto()}catch{}}       // full sensor resolution where the phone allows it
+  if(!blob){const c=frameOf(v);blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.92))}
+  if(!blob)throw 0;
+  BS.shots++;const o=$('#bsCamUI');o.classList.add('flash');setTimeout(()=>o.classList.remove('flash'),180);
+  msg.textContent=`Page ${BS.shots} taken ✓  Turn the page and take the next, or tap Done.`;
+  bsAddPhotos([blob]);
+ }catch{msg.textContent='Couldn’t take the picture. Try again.'}
+ finally{BS.shooting=false}
+}
+async function bsTorch(){const tr=BS.cam&&BS.cam.getVideoTracks()[0];if(!tr)return;BS.torch=!BS.torch;try{await tr.applyConstraints({advanced:[{torch:BS.torch}]});document.querySelector('[data-bstorch]').classList.toggle('on',BS.torch)}catch{}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-bscam],[data-bscamx],[data-bsshoot],[data-bstorch]');if(!t)return;
+ if(t.dataset.bscam!==undefined)return bsOpenCam();if(t.dataset.bscamx!==undefined){bsCloseCam();const r=$('.bsrev')||$('.bsmsg');if(r)r.scrollIntoView({block:'start'});return}
+ if(t.dataset.bsshoot!==undefined)return bsShoot();if(t.dataset.bstorch!==undefined)return bsTorch()});
 function bsMsg(t,p){S.bsMsg=t;S.bsP=p;const m=$('#bsMsg');if(m){m.hidden=!t;m.querySelector('span').textContent=t||'';const b=m.querySelector('i');if(b)b.style.width=p==null?'100%':Math.round(p*100)+'%'}}
 const verLabel=(c,short)=>c.tcg?(short?shortVer(c.ver):c.ver):/_p\d/.test(c.id)?(short?'Alt '+c.id.split('_p')[1]:'Alt art'):/_r\d/.test(c.id)?'Reprint':c.custom?(short?'Mine':'Your added version'):(short?'Regular':'Regular art');
 const BS_ST={sure:['Sure','ok'],ver:['Check the version','warn'],guess:['Best guess','warn'],art:['Matched by picture','warn'],check:['Number and picture differ','warn'],none:['Not found','bad'],fixed:['Changed by you','ok'],empty:['Empty pocket','mute']};
@@ -2204,7 +2246,7 @@ function drawBS(){
  const sugg=it=>{if(!['guess','none','check'].includes(it.st)||!it.alts||!it.alts.length)return'';const L=it.alts.filter(a=>num(a)!==it.n).map(findCard).filter(Boolean).slice(0,4);if(!L.length)return'';
   return `<div class="bssug"><div class="note">${it.st=='check'?'The picture looks more like':it.st=='none'?'Is it one of these? (by picture)':'The picture also looks like'}:</div><div class="bsvers">${L.map(c=>`<button class="bsv" data-bspick="${esc(it.key)}" data-id="${esc(c.id)}"><img data-src="${esc(c.tcgp?tcgImg(c.tcgp,200):im(c.img_full_url||c.img_url,200))}" alt=""><span>${esc(num(c.id))}</span></button>`).join('')}</div></div>`};
  const row=it=>{const c=it.id&&findCard(it.id),[lab,cl]=st(it),p=plan.find(x=>x.id==it.id),mx=it.id?maxQ(it.id):4,have=it.id?qty(it.id):0;
-  const u=c?(c.tcgp?tcgImg(c.tcgp,330):im(c.img_full_url||c.img_url,330)):'',up=c&&S.ov['p:'+key(c.id)]?'':'';
+  const u=c?(c.tcgp?tcgImg(c.tcgp,330):im(c.img_full_url||c.img_url,330)):'';
   return `<div class="bsrow s-${cl}${it.on?'':' off'}" id="bs-${esc(it.key)}">
   <div class="bshead"><span class="bsno">${BS.pages.length>1?'Page '+it.page+' · ':''}Pocket ${it.pocket}</span><span class="bsst ${cl}">${lab}</span>${it.id?`<label class="bsinc"><input type="checkbox" data-bson="${esc(it.key)}"${it.on?' checked':''}> Add</label>`:''}</div>
   <div class="bsbody"><figure><img src="${it.shot}" alt="Your photo"><figcaption>Your photo</figcaption></figure>
@@ -2218,7 +2260,7 @@ function drawBS(){
  $('#main').innerHTML=`<div class="hero"><div><div class="sub">Add a whole binder page at once</div><h1>Scan a binder page</h1><div class="sub">Take a photo of a binder page, flat and in good light. The app reads every pocket, then shows you everything to check. <b>Nothing is added until you tap Add.</b></div></div></div>
  ${BS.done?`<div class="bsdone"><h3>Added ${BS.done.n} card${BS.done.n==1?'':'s'} to your binder</h3><p class="note">${BS.done.lines}</p><div class="row brow"><button class="btn alt" data-bsundo>Undo</button><button class="btn" data-bsnew>Scan another page</button></div></div>`:''}
  <div class="bsctl"><div class="note">Page type</div><div class="chips">${GRIDS.map(([v,l])=>`<button class="chip${g==v?' on':''}" data-bsgrid="${v}">${l}</button>`).join('')}</div>
-  <div class="row brow"><label class="btn${BS.busy?' dis':''}">Take a photo<input type="file" accept="image/*" capture="environment" id="bsCam" hidden${BS.busy?' disabled':''}></label><label class="btn alt${BS.busy?' dis':''}">Choose photos<input type="file" accept="image/*" multiple id="bsFiles" hidden${BS.busy?' disabled':''}></label>${BS.busy?'<button class="btn alt" data-bsstop>Stop</button>':''}</div>
+  <div class="row brow"><button class="btn" data-bscam>Take a photo</button><input type="file" accept="image/*" capture="environment" id="bsCam" hidden><label class="btn alt${BS.busy?' dis':''}">Choose photos<input type="file" accept="image/*" multiple id="bsFiles" hidden${BS.busy?' disabled':''}></label>${BS.busy?'<button class="btn alt" data-bsstop>Stop</button>':''}</div>
   <div class="bsmsg" id="bsMsg"${S.bsMsg?'':' hidden'}><span>${esc(S.bsMsg||'')}</span><div class="bar"><i style="width:${S.bsP==null?100:Math.round(S.bsP*100)}%"></i></div></div>
   <p class="note">Tips: whole page in the photo, phone held flat, no glare on the sleeves. You can add several pages before checking.</p></div>
  ${BS.pages.length?`<div class="bspages">${BS.pages.map(pageImg).join('')}</div>`:''}
@@ -2565,7 +2607,7 @@ document.addEventListener('change',e=>{
 $('#dlg').addEventListener('click',e=>{if(e.target==$('#dlg'))$('#dlg').close()});
 let qt;$('#q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>search(e.target.value),200)});
 $('#q').addEventListener('keydown',e=>{if(e.key=='Escape'){e.target.value='';search('')}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(mus.a&&!mus.a.paused){mus.a.pause();mus.bg=1}if(S.scanStream){stopCam();}}else{if(mus.bg&&mus.on&&!ls.get('glb.mute',false))mus.a.play().catch(()=>{});mus.bg=0;doSync();checkUpdates()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(BS.cam)bsCloseCam();if(mus.a&&!mus.a.paused){mus.a.pause();mus.bg=1}if(S.scanStream){stopCam();}}else{if(mus.bg&&mus.on&&!ls.get('glb.mute',false))mus.a.play().catch(()=>{});mus.bg=0;doSync();checkUpdates()}});
 
 const narrow=matchMedia('(max-width:420px)');
 function langOpts(){$('#lang').innerHTML=LANGS.map(([v,n])=>`<option value="${v}"${v==S.lang?' selected':''}>${esc(narrow.matches?n.replace(' cards','').replace('English (Asia)','EN Asia').replace('Chinese (Taiwan)','Chinese TW').replace('Chinese (Hong Kong)','Chinese HK'):n)}</option>`).join('')}
