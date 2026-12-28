@@ -3,6 +3,8 @@ on:
   push:
     paths: ['index.html', 'music/**', 'android/**', '.github/workflows/build-apk.yml']
   workflow_dispatch:
+permissions:
+  contents: write   # to publish each APK as a Release (permanent download link)
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,8 +25,21 @@ jobs:
           echo "Android SDK: $ANDROID_HOME"
           gradle :app:assembleRelease --no-daemon --stacktrace
       - name: Name the APK with its version
-        run: cp android/app/build/outputs/apk/release/*.apk "GrandLineBinder-v${APP_VERSION}.apk"
+        run: |
+          cp android/app/build/outputs/apk/release/*.apk "GrandLineBinder-v${APP_VERSION}.apk"
+          cp android/app/build/outputs/apk/release/*.apk GrandLineBinder.apk
       - uses: actions/upload-artifact@v4
         with:
           name: GrandLineBinder-v${{ env.APP_VERSION }}
           path: GrandLineBinder-v*.apk
+      # direct link for the app's "Get the latest app" button:
+      # https://github.com/nooknfi/grand-line-binder/releases/latest/download/GrandLineBinder.apk
+      - name: Publish as the latest Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ env.APP_VERSION }}
+          name: Grand Line Binder v${{ env.APP_VERSION }}
+          files: |
+            GrandLineBinder.apk
+            GrandLineBinder-v${{ env.APP_VERSION }}.apk
+          make_latest: true
